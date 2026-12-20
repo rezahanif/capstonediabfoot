@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="580" viewBox="0 0 1040 580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1040" height="580" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1040" height="6" fill="#0F4C81"/>
+
+  <text x="82" y="42" font-size="22" font-weight="700" fill="#111827">TEST-03: FSR Repeatability — Coefficient of Variation (CV%) Comparison</text>
+  <text x="82" y="66" font-size="13.5" fill="#4B5563">Multi-session repeatability comparison across Batches 1–5 (n=5 each) &amp; combined aggregate (5x, n=25)</text>
+
+  <!-- Legend -->
+  <g transform="translate(82, 84)">
+    <rect x="0" y="0" width="14" height="12" rx="2" fill="#0F4C81"/>
+    <text x="20" y="10.5" font-size="12" fill="#374151">Sample CV % (Batch 1)</text>
+    <rect x="165" y="0" width="14" height="12" rx="2" fill="#60A5FA"/>
+    <text x="185" y="10.5" font-size="12" fill="#374151">Pop CV % (Batch 1)</text>
+    <rect x="315" y="0" width="14" height="12" rx="2" fill="#D97706"/>
+    <text x="335" y="10.5" font-size="12" fill="#374151">Sample CV % (Batches 2–5)</text>
+    <rect x="505" y="0" width="14" height="12" rx="2" fill="#FBBF24"/>
+    <text x="525" y="10.5" font-size="12" fill="#374151">Pop CV % (Batches 2–5)</text>
+    <line x1="678" y1="6" x2="706" y2="6" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+    <text x="713" y="10.5" font-size="12" font-weight="600" fill="#B91C1C">Target Limit: 10.00%</text>
+  </g>
+  <rect x="82" y="112" width="916" height="350" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="82" y1="462.0" x2="998" y2="462.0" stroke="#9CA3AF" stroke-width="1"/>
+  <text x="72" y="466.0" text-anchor="end" font-size="12" fill="#4B5563">0%</text>
+  <line x1="82" y1="403.7" x2="998" y2="403.7" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72" y="407.7" text-anchor="end" font-size="12" fill="#4B5563">2%</text>
+  <line x1="82" y1="345.3" x2="998" y2="345.3" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72" y="349.3" text-anchor="end" font-size="12" fill="#4B5563">4%</text>
+  <line x1="82" y1="287.0" x2="998" y2="287.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72" y="291.0" text-anchor="end" font-size="12" fill="#4B5563">6%</text>
+  <line x1="82" y1="228.7" x2="998" y2="228.7" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72" y="232.7" text-anchor="end" font-size="12" fill="#4B5563">8%</text>
+  <line x1="82" y1="170.3" x2="998" y2="170.3" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72" y="174.3" text-anchor="end" font-size="12" fill="#4B5563">10%</text>
+  <line x1="82" y1="112.0" x2="998" y2="112.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72" y="116.0" text-anchor="end" font-size="12" fill="#4B5563">12%</text>
+  <text x="26" y="287.0" transform="rotate(-90 26 287.0)" text-anchor="middle" font-size="13" font-weight="600" fill="#374151">Coefficient of Variation (%)</text>
+  <rect x="82" y="170.3" width="916" height="58.3" fill="#FEF3C7" fill-opacity="0.45"/>
+  <line x1="845.3" y1="112" x2="845.3" y2="462" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <rect x="118.3" y="285.0" width="36" height="177.0" rx="3" fill="#0F4C81"/>
+  <text x="136.3" y="303.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">6.07%</text>
+  <rect x="162.3" y="303.7" width="36" height="158.3" rx="3" fill="#60A5FA"/>
+  <text x="180.3" y="321.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0C2D48">5.43%</text>
+  <text x="158.3" y="484" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Batch 1</text>
+  <text x="158.3" y="501" text-anchor="middle" font-size="10.5" fill="#6B7280">n=5 | Margin 1.65x</text>
+  <text x="158.3" y="517" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">PASSED</text>
+  <rect x="271.0" y="188.6" width="36" height="273.4" rx="3" fill="#D97706"/>
+  <text x="289.0" y="206.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9.37%</text>
+  <rect x="315.0" y="217.5" width="36" height="244.5" rx="3" fill="#FBBF24"/>
+  <text x="333.0" y="235.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#451A03">8.38%</text>
+  <text x="311.0" y="484" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Batch 2</text>
+  <text x="311.0" y="501" text-anchor="middle" font-size="10.5" fill="#6B7280">n=5 | Margin 1.07x</text>
+  <text x="311.0" y="517" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">PASSED</text>
+  <rect x="423.7" y="195.1" width="36" height="266.9" rx="3" fill="#D97706"/>
+  <text x="441.7" y="213.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9.15%</text>
+  <rect x="467.7" y="223.3" width="36" height="238.7" rx="3" fill="#FBBF24"/>
+  <text x="485.7" y="241.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#451A03">8.18%</text>
+  <text x="463.7" y="484" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Batch 3</text>
+  <text x="463.7" y="501" text-anchor="middle" font-size="10.5" fill="#6B7280">n=5 | Margin 1.09x</text>
+  <text x="463.7" y="517" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">PASSED</text>
+  <rect x="576.3" y="200.1" width="36" height="261.9" rx="3" fill="#D97706"/>
+  <text x="594.3" y="218.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">8.98%</text>
+  <rect x="620.3" y="227.7" width="36" height="234.3" rx="3" fill="#FBBF24"/>
+  <text x="638.3" y="245.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#451A03">8.03%</text>
+  <text x="616.3" y="484" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Batch 4</text>
+  <text x="616.3" y="501" text-anchor="middle" font-size="10.5" fill="#6B7280">n=5 | Margin 1.11x</text>
+  <text x="616.3" y="517" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">PASSED</text>
+  <rect x="729.0" y="183.1" width="36" height="278.9" rx="3" fill="#D97706"/>
+  <text x="747.0" y="201.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9.56%</text>
+  <rect x="773.0" y="212.6" width="36" height="249.4" rx="3" fill="#FBBF24"/>
+  <text x="791.0" y="230.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#451A03">8.55%</text>
+  <text x="769.0" y="484" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Batch 5</text>
+  <text x="769.0" y="501" text-anchor="middle" font-size="10.5" fill="#6B7280">n=5 | Margin 1.05x</text>
+  <text x="769.0" y="517" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">PASSED</text>
+  <rect x="881.7" y="194.7" width="36" height="267.3" rx="3" fill="#7C3AED"/>
+  <text x="899.7" y="212.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">9.16%</text>
+  <rect x="925.7" y="200.1" width="36" height="261.9" rx="3" fill="#C4B5FD"/>
+  <text x="943.7" y="218.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3B0764">8.98%</text>
+  <text x="921.7" y="484" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">Combined 5x</text>
+  <text x="921.7" y="501" text-anchor="middle" font-size="10.5" fill="#6B7280">n=25 | Margin 1.09x</text>
+  <text x="921.7" y="517" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">PASSED</text>
+  <line x1="82" y1="170.3" x2="998" y2="170.3" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <rect x="858.0" y="145.3" width="132" height="20" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="0.9"/>
+  <text x="924.0" y="159.3" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">Limit: 10.00% CV</text>
+  <text x="82" y="550" font-size="11" fill="#6B7280">Reference load: 2.15 kg / 477.3 kPa · Left Smart Insole · Piezoresistive FSR (Repeat Load Cyclic Bench) · Conversion: 222.0 kPa/kg.</text>
+  <text x="82" y="567" font-size="11" fill="#9CA3AF">Sessions evaluated independently (Batches 1–5, n=5 each) alongside pooled 5-session aggregate (n=25).</text>
+</svg>

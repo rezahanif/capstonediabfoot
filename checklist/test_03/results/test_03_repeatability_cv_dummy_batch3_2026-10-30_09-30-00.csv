@@ -1,0 +1,6 @@
+trial_idx,ref_weight_kg,measured_weight_kg,measured_pressure_kpa,deviation_from_mean_kg,deviation_from_ref_kg,side
+1,2.15,2.31,512.82,0.118,0.160,Left
+2,2.15,2.43,539.46,0.238,0.280,Left
+3,2.15,2.07,459.54,-0.122,-0.080,Left
+4,2.15,1.92,426.24,-0.272,-0.230,Left
+5,2.15,2.23,495.06,0.038,0.080,Left

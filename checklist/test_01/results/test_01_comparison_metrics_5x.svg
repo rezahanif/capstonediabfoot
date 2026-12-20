@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1040" height="560" fill="#ffffff"/>
+  <rect x="0" y="0" width="1040" height="6" fill="#0f766e"/>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="42" font-size="22" font-weight="700" fill="#0f172a">TEST-01: NTC Thermistor MAE &amp; RMSE Comparison (5 Sessions)</text>
+  <text x="80" y="66" font-size="13" fill="#475569">Batches 1–5 (n=6 each) &amp; Combined 5x (n=30) · Smart Insole Left</text>
+  <line x1="80.0" y1="450.0" x2="1000.0" y2="450.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="454.0" font-size="12" fill="#64748b" text-anchor="end">0.0</text>
+  <line x1="80.0" y1="396.9" x2="1000.0" y2="396.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="400.9" font-size="12" fill="#64748b" text-anchor="end">0.2</text>
+  <line x1="80.0" y1="343.8" x2="1000.0" y2="343.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="347.8" font-size="12" fill="#64748b" text-anchor="end">0.4</text>
+  <line x1="80.0" y1="290.8" x2="1000.0" y2="290.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="294.8" font-size="12" fill="#64748b" text-anchor="end">0.6</text>
+  <line x1="80.0" y1="237.7" x2="1000.0" y2="237.7" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="241.7" font-size="12" fill="#64748b" text-anchor="end">0.8</text>
+  <line x1="80.0" y1="184.6" x2="1000.0" y2="184.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="188.6" font-size="12" fill="#64748b" text-anchor="end">1.0</text>
+  <line x1="80.0" y1="131.5" x2="1000.0" y2="131.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="135.5" font-size="12" fill="#64748b" text-anchor="end">1.2</text>
+  <text x="26" y="277.5" font-size="13" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 26 277.5)">Error (°C)</text>
+  <rect x="80.0" y="184.6" width="920.0" height="265.4" fill="#10b981" fill-opacity="0.04"/>
+  <rect x="114.7" y="346.9" width="38.0" height="103.1" rx="4" fill="#0f766e"/>
+  <text x="133.7" y="340.9" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">0.388</text>
+  <rect x="160.7" y="316.4" width="38.0" height="133.6" rx="4" fill="#0d9488"/>
+  <rect x="160.7" y="300.4" width="38" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="179.7" y="311.4" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">0.503</text>
+  <text x="156.7" y="472.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 1</text>
+  <text x="156.7" y="488.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-10-29)</text>
+  <rect x="129.7" y="498.0" width="54" height="17" rx="8.5" fill="#dcfce7"/>
+  <text x="156.7" y="510.0" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">PASSED</text>
+  <rect x="268.0" y="241.7" width="38.0" height="208.3" rx="4" fill="#2563eb"/>
+  <text x="287.0" y="235.7" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">0.785</text>
+  <rect x="314.0" y="200.7" width="38.0" height="249.3" rx="4" fill="#93c5fd"/>
+  <rect x="314.0" y="184.7" width="38" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="333.0" y="195.7" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">0.940</text>
+  <text x="310.0" y="472.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 2</text>
+  <text x="310.0" y="488.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-10-30)</text>
+  <rect x="283.0" y="498.0" width="54" height="17" rx="8.5" fill="#dcfce7"/>
+  <text x="310.0" y="510.0" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">PASSED</text>
+  <rect x="421.3" y="230.6" width="38.0" height="219.4" rx="4" fill="#2563eb"/>
+  <text x="440.3" y="224.6" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">0.827</text>
+  <rect x="467.3" y="201.2" width="38.0" height="248.8" rx="4" fill="#93c5fd"/>
+  <rect x="467.3" y="185.2" width="38" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="486.3" y="196.2" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">0.937</text>
+  <text x="463.3" y="472.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 3</text>
+  <text x="463.3" y="488.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-10-31)</text>
+  <rect x="436.3" y="498.0" width="54" height="17" rx="8.5" fill="#dcfce7"/>
+  <text x="463.3" y="510.0" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">PASSED</text>
+  <rect x="574.7" y="236.4" width="38.0" height="213.6" rx="4" fill="#2563eb"/>
+  <text x="593.7" y="230.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">0.805</text>
+  <rect x="620.7" y="201.3" width="38.0" height="248.7" rx="4" fill="#93c5fd"/>
+  <rect x="620.7" y="185.3" width="38" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="639.7" y="196.3" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">0.937</text>
+  <text x="616.7" y="472.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 4</text>
+  <text x="616.7" y="488.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-11-01)</text>
+  <rect x="589.7" y="498.0" width="54" height="17" rx="8.5" fill="#dcfce7"/>
+  <text x="616.7" y="510.0" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">PASSED</text>
+  <rect x="728.0" y="231.5" width="38.0" height="218.5" rx="4" fill="#2563eb"/>
+  <text x="747.0" y="225.5" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">0.823</text>
+  <rect x="774.0" y="196.3" width="38.0" height="253.7" rx="4" fill="#93c5fd"/>
+  <rect x="774.0" y="180.3" width="38" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="793.0" y="191.3" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">0.956</text>
+  <text x="770.0" y="472.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 5</text>
+  <text x="770.0" y="488.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-11-02)</text>
+  <rect x="743.0" y="498.0" width="54" height="17" rx="8.5" fill="#dcfce7"/>
+  <text x="770.0" y="510.0" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">PASSED</text>
+  <rect x="881.3" y="257.4" width="38.0" height="192.6" rx="4" fill="#1e293b"/>
+  <text x="900.3" y="251.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">0.726</text>
+  <rect x="927.3" y="218.4" width="38.0" height="231.6" rx="4" fill="#64748b"/>
+  <rect x="927.3" y="202.4" width="38" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="946.3" y="213.4" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">0.873</text>
+  <line x1="846.7" y1="105.0" x2="846.7" y2="498.0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="923.3" y="472.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Combined</text>
+  <text x="923.3" y="488.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(5x, n=30)</text>
+  <rect x="896.3" y="498.0" width="54" height="17" rx="8.5" fill="#dcfce7"/>
+  <text x="923.3" y="510.0" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">PASSED</text>
+  <line x1="80.0" y1="450.0" x2="1000.0" y2="450.0" stroke="#334155" stroke-width="1.5"/>
+  <line x1="80.0" y1="184.6" x2="1000.0" y2="184.6" stroke="#dc2626" stroke-width="2" stroke-dasharray="8,5"/>
+  <rect x="90.0" y="158.6" width="176" height="21" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="178.0" y="173.1" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">Target MAE Limit: 1.00 °C</text>
+  <rect x="80" y="525.0" width="14" height="14" rx="3" fill="#0f766e"/>
+  <text x="100" y="536.0" font-size="12" fill="#334155">Batch 1 MAE (°C)</text>
+  <rect x="224" y="525.0" width="14" height="14" rx="3" fill="#0d9488"/>
+  <text x="244" y="536.0" font-size="12" fill="#334155">Batch 1 RMSE (°C)</text>
+  <rect x="378" y="525.0" width="14" height="14" rx="3" fill="#2563eb"/>
+  <text x="398" y="536.0" font-size="12" fill="#334155">Batches 2–5 MAE (°C)</text>
+  <rect x="548" y="525.0" width="14" height="14" rx="3" fill="#93c5fd"/>
+  <text x="568" y="536.0" font-size="12" fill="#334155">Batches 2–5 RMSE (°C)</text>
+  <rect x="726" y="525.0" width="14" height="14" rx="3" fill="#1e293b"/>
+  <text x="746" y="536.0" font-size="12" fill="#334155">Combined MAE</text>
+  <rect x="854" y="525.0" width="14" height="14" rx="3" fill="#64748b"/>
+  <text x="874" y="536.0" font-size="12" fill="#334155">Combined RMSE</text>
+</svg>

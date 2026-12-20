@@ -1,0 +1,6 @@
+sample_idx,ref_weight_kg,ref_pressure_kpa,measured_weight_kg,measured_pressure_kpa,raw_adc,abs_error_kg,rel_error_pct,instrument,side
+1,3.20,710.4,2.92,648.2,1416,0.280,8.75,Calibrated Reference Weight,Left
+2,4.05,899.1,3.54,785.9,1599,0.510,12.59,Calibrated Reference Weight,Left
+3,5.00,1110.0,5.42,1203.2,1955,0.420,8.40,Calibrated Reference Weight,Left
+4,8.20,1820.4,7.54,1673.9,2211,0.660,8.05,Calibrated Reference Weight,Left
+5,10.55,2342.1,9.79,2173.4,2431,0.760,7.20,Calibrated Reference Weight,Left

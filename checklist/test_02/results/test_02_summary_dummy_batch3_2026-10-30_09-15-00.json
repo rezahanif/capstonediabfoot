@@ -1,0 +1,23 @@
+{
+  "test_id": "TEST-02",
+  "name": "Plantar Pressure FSR Mean Relative Error (MRE) Dynamic Load Benchmark",
+  "target_device": "Smart_Insole_Left",
+  "sensor": "Piezoresistive FSR (5-Zone Matrix: Hallux, MTH1, MTH2, MTH4, Heel)",
+  "reference_instrument": "Precision Calibrated Physical Reference Weights",
+  "test_date": "2026-10-30 09:15:00",
+  "synthetic_dummy_data": true,
+  "batch": 3,
+  "source_file": "test_02_fsr_mre_2026-10-29_15-20-00.csv",
+  "sample_count": 5,
+  "load_range_min_kg": 3.20,
+  "load_range_max_kg": 10.55,
+  "load_range_min_kpa": 710.4,
+  "load_range_max_kpa": 2342.1,
+  "mre_pct": 9.00,
+  "mae_kg": 0.526,
+  "rmse_kg": 0.553,
+  "accuracy_pct": 91.00,
+  "target_threshold_mre_pct": 15.00,
+  "margin_pass_factor": 1.67,
+  "verdict": "PASSED"
+}

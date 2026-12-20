@@ -1,0 +1,100 @@
+\documentclass{DTETI_CP_C501}
+
+% Penambahan Package yang akan Digunakan
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{subfigure}
+\usepackage{array}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{lipsum}
+\usepackage[utf8]{inputenc}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{longtable} 
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage{needspace}
+\usepackage{placeins}
+\let\oldtexttt\texttt
+\renewcommand{\texttt}[1]{\nolinkurl{#1}}
+
+% \usepackage[table,xcdraw]{xcolor}
+
+\bibliographystyle{plain} 
+\usepackage[numbers,sort&compress]{natbib}
+
+% ------------------------------------------------------------ %
+% Awal Dokumen
+\begin{document}
+
+% ------------------------------------------------------------ %
+% Data Capstone
+\input{Data_Capstone.tex}
+% ------------------------------------------------------------ %
+% Membuat Halaman Judul hingga Catatan Revisi Dokumen
+\maketitle
+
+% ------------------------------------------------------------ %
+% Isi Laporan
+
+% BAB 01 : Pengantar 
+\chapter{\uppercase{Pengantar}}
+\label{chap:Pengantar}
+\input{../Isi_Laporan/BAB_01.tex}
+
+% BAB 02 : Dasar Teori Pendukung 
+\chapter{\uppercase{Dasar Teori Pendukung}}
+\label{chap:Dasar_Teori_Pendukung}
+\input{../Isi_Laporan/BAB_02.tex}
+
+% BAB 03 : Analisis Studi Pustaka Kunci dan Pemilihan Metode
+\chapter{\uppercase{Analisis Studi Pustaka Kunci dan Pemilihan Metode}}
+\label{chap:Analisis_Studi_Pustaka_Kunci_Pemilihan_Metode}
+\input{../Isi_Laporan/BAB_03.tex}
+
+% BAB 04 : Detail Implementasi
+\chapter{\uppercase{Detail Implementasi}}
+\label{chap:Detail_Implementasi}
+\input{../Isi_Laporan/BAB_04.tex}
+
+% BAB 05 : Pengujian, Improvement, dan Pembahasan
+\chapter{\uppercase{Pengujian dan Pembahasan}}
+\label{chap:Pengujian_Improvement_dan_Pembahasan}
+\input{../Isi_Laporan/BAB_05.tex}
+
+% BAB 06 : Impact dari the proposed engineering design ke aspek sosial dan lingkungan
+\chapter{\uppercase{Analisis Mengenai Pengaruh Solusi \textit{Engineering Design} }}
+\label{chap:Impact_Engineering}
+\input{../Isi_Laporan/BAB_06.tex}
+
+% BAB 07 : Kontribusi Individu
+\chapter{\uppercase{Kontribusi Individu}}
+\label{bab:kontribusi_individu}
+\input{../Isi_Laporan/BAB_07.tex}
+
+% BAB 08 : Kesimpulan dan Saran
+\chapter{\uppercase{Kesimpulan dan Saran}}
+\label{chap:Kesimpulan_Saran}
+\input{../Isi_Laporan/BAB_08.tex}
+
+% ------------------------------------------------------------ %
+% References
+
+\begin{thebibliography}{}
+
+    \input{Referensi.tex}
+
+\end{thebibliography}
+
+% Akhir Dokumen
+\end{document}

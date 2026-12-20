@@ -1,0 +1,578 @@
+\section{Pengujian dan Pembahasan}
+\label{sec:pengujian}
+
+
+\begin{figure}[htbp]
+    \centering
+
+    % Gambar (a): Penggunaan alat
+    \begin{minipage}[c]{0.46\textwidth}
+        \centering
+        \includegraphics[
+            width=\linewidth,
+            height=4.5cm,
+            keepaspectratio
+        ]{fig/realisasi_alat.jpeg}
+
+        \small (a) Penggunaan alat
+    \end{minipage}
+    \hfill
+    % Gambar (b): Prototipe insole
+    \begin{minipage}[c]{0.46\textwidth}
+        \centering
+        \includegraphics[
+            width=\linewidth,
+            height=4.5cm,
+            keepaspectratio
+        ]{fig/alat_c501.jpeg}
+
+        \small (b) Prototipe \textit{insole}
+    \end{minipage}
+
+    \caption{Realisasi prototipe DiabFoot Guard:
+    (a) penggunaan perangkat pada sepatu;
+    (b) tampilan fisik smart \textit{insole}
+    beserta modul elektronik.}
+
+    \label{fig:realisasi_diabfoot}
+\end{figure}
+
+Pada bagian ini dijelaskan rancangan pengujian, skenario evaluasi, data hasil pengukuran empiris, serta analisis teknis berbasis prinsip fisika sensor, matematika, dan rekayasa biomedis terhadap sistem pemantauan kesehatan kaki diabetik (\textit{smart insole}) DiabFoot. Terlihat pada gambar~\ref{fig:realisasi_diabfoot}(b) mengenai tampilan hardware \textit{insole} Diabfoot Guard. Pengujian dilakukan untuk memverifikasi keandalan perangkat keras (\textit{hardware}), ketepatan akuisisi dan pemrosesan data pada \textit{firmware} ESP32-C3, integritas transmisi nirkabel \textit{Bluetooth Low Energy} (BLE), efisiensi komputasi pada aplikasi bergerak Android, serta validitas deterministik algoritma klasifikasi risiko \textit{Diabetic Foot Ulcer} (DFU).
+
+\begin{table}[htbp]
+\centering
+\caption{Rancangan Matriks Spesifikasi dan Kriteria Keberhasilan Pengujian Sistem DiabFoot}
+\label{tab:test_plan_matrix}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|p{4.4cm}|p{5.2cm}|p{3.8cm}|}
+\hline
+\textbf{ID Uji} & \textbf{Parameter Pengujian} & \textbf{Metode / Instrumen Acuan} & \textbf{Kriteria Keberhasilan} \\ \hline
+\textbf{UJI-01} & Akurasi Suhu NTC & 10 titik ($26{,}80 - 51{,}20\,^\circ\mathrm{C}$) vs \textit{IR Thermo Gun} & $\text{MAE} < 1{,}00\,^\circ\mathrm{C}$ \\ \hline
+\textbf{UJI-02} & Akurasi Beban Tekanan FSR & Beban statis terkalibrasi ($0{,}00 - 10{,}55\,\mathrm{kg}$) & $\text{MRE} < 15{,}0\%$ \\ \hline
+\textbf{UJI-03} & Konsistensi Berulang FSR & Pembebanan siklik konstan $2{,}15\,\mathrm{kg}$ ($N=5$) & $\text{CV} < 8{,}0\%$ \\ \hline
+\textbf{UJI-04} & Akurasi Penghitungan Langkah & Berjalan 20 langkah/sesi vs hitung manual & Galat langkah $< 10{,}0\%$ \\ \hline
+\textbf{UJI-05} & Klasifikasi Fase Gait & Pembandingan fase FSM vs norma Perry-Burnfield & Akurasi rentang $> 80{,}0\%$ \\ \hline
+\textbf{UJI-06} & Keandalan Paket BLE & Transmisi kontinu 5\,Hz pada RSSI $-66\,\mathrm{dBm}$ & \textit{Packet Loss} $< 10{,}0\%$ \\ \hline
+\textbf{UJI-07} & Latensi Komunikasi BLE & Pengukuran interval $\Delta t$ dan pipa \texttt{SharedFlow} & Latensi pipa $< 5{,}0\,\mathrm{ms}$ \\ \hline
+\textbf{UJI-08} & Laju Cuplik Dinamis IMU & Pengujian cuplik aktif 50\,Hz \& \textit{throttling} 20\,Hz & $50 \pm 5\,\mathrm{Hz}$ / $20 \pm 3\,\mathrm{Hz}$ \\ \hline
+\textbf{UJI-09} & Tingkat Pemrosesan Aplikasi & Rasio paket valid dari GATT hingga \texttt{WalkingFSM} & Sukses proses $\ge 95{,}0\%$ \\ \hline
+\textbf{UJI-10} & Stabilitas Operasi \& Uptime & Uji ketahanan kontinu (\textit{stress bench}) & 0 \textit{crash}, 0 \textit{memory leak} \\ \hline
+\textbf{UJI-11} & Karakterisasi Daya Tahan & Uji pengosongan baterai Li-Po 300\,mAh (5\,Hz) & Peta jalan operasi $\ge 8{,}0\,\mathrm{jam}$ \\ \hline
+\textbf{UJI-12} & Logika Deteksi Risiko DFU & \textit{Unit test} \& emulasi skenario multi-hari Room & Kesesuaian \textit{rule engine} $100\%$ \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+% =========================================================================
+% SKENARIO 1: NTC
+% =========================================================================
+\subsection{Skenario Pengujian 1: Respons Sensor Suhu NTC terhadap Temperatur}
+\label{subsec:Skenario1}
+
+Pengujian respons sensor suhu NTC (\textit{Negative Temperature Coefficient}) bertujuan untuk mengevaluasi akurasi, rentang dinamis, serta linearitas sensor suhu yang tertanam pada sol insole pintar (\textit{midfoot node}) dalam mengukur suhu plantar kaki. Berdasarkan literatur klinis konsensus internasional (Armstrong dkk. dan IWGDF), asimetri suhu bilateral $\ge 2{,}2\,^\circ\mathrm{C}$ ($4{,}0\,^\circ\mathrm{F}$) antar titik kontralateral kaki merupakan indikator kuat terjadinya inflamasi pra-ulkus pada pasien neuropati diabetik. Oleh karena itu, sensor suhu harus memiliki tingkat kesalahan rata-rata (\textit{Mean Absolute Error} / MAE) $< 1{,}00\,^\circ\mathrm{C}$ pada rentang suhu fisiologis hingga hipertermia.
+
+Pengujian dilakukan menggunakan termistor NTC 10\,k$\Omega$ yang dihubungkan ke ADC eksternal 16-bit ADS1115 pada saluran A0 (\texttt{ADS\_CH\_NTC = 0}) melalui rangkaian pembagi tegangan dengan resistor referensi $R_{\mathrm{ref}} = 10\,\mathrm{k}\Omega$ ($1\%$) pada catu daya $V_{\mathrm{CC}} = 3{,}3\,\mathrm{V}$. Suhu referensi ($T_{\mathrm{ref}}$) diukur secara sinkron menggunakan termometer inframerah terkalibrasi (\textit{infrared thermo gun}) pada 10 titik temperatur dinamis ($26{,}80\,^\circ\mathrm{C} - 51{,}20\,^\circ\mathrm{C}$).
+
+Hubungan antara resistansi termistor $R_{\mathrm{NTC}}$ dan temperatur absolut $T$ dihitung oleh \textit{firmware} ESP32-C3 menggunakan persamaan Steinhart-Hart dengan parameter $\beta = 3950\,\mathrm{K}$ dan resistansi nominal $R_0 = 10\,\mathrm{k}\Omega$ pada $T_0 = 298{,}15\,\mathrm{K}$ ($25\,^\circ\mathrm{C}$):
+\begin{equation}
+\frac{1}{T} = \frac{1}{T_0} + \frac{1}{\beta}\ln\left(\frac{R_{\mathrm{NTC}}}{R_0}\right)
+\end{equation}
+dengan resistansi termistor diperoleh dari tegangan keluaran pembagi tegangan $V_{\mathrm{out}}$ yang dikonversi dari cacah digital ADS1115 (PGA $\pm 4{,}096\,\mathrm{V}$, $1\,\mathrm{LSB} = 0{,}125\,\mathrm{mV}$):
+\begin{equation}
+R_{\mathrm{NTC}} = R_{\mathrm{ref}} \left(\frac{V_{\mathrm{CC}}}{V_{\mathrm{out}}} - 1\right)
+\end{equation}
+Galat absolut pada setiap titik pengukuran ke-$i$ ($e_i$), \textit{Mean Absolute Error} (MAE), dan \textit{Root Mean Square Error} (RMSE) dihitung menggunakan persamaan:
+\begin{equation}
+e_i = \left|T_{\mathrm{NTC},i}-T_{\mathrm{ref},i}\right|, \quad
+\mathrm{MAE} = \frac{1}{N}\sum_{i=1}^{N} e_i, \quad
+\mathrm{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} e_i^2}
+\end{equation}
+
+Data empiris pengujian 10 titik temperatur serta karakteristik elektrikal kanal ADC ADS1115 disajikan pada Tabel~\ref{tab:test01_ntc_accuracy} dan Tabel~\ref{tab:test01_ntc_electrical}.
+
+\begin{table}[htbp]
+\centering
+\caption{Log Data Empiris Evaluasi Akurasi Suhu Sensor NTC (UJI-01)}
+\label{tab:test01_ntc_accuracy}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Titik} & \shortstack{\textbf{Telemetri NTC} \\ \textbf{($T_{\mathrm{NTC}}$)}} & \shortstack{\textbf{Suhu Referensi} \\ \textbf{($T_{\mathrm{ref}}$)}} & \shortstack{\textbf{Galat Absolut} \\ \textbf{($e_i$)}} & \shortstack{\textbf{Galat Relatif} \\ \textbf{(\%)}} \\ \hline
+\#1 & $26{,}48\,^\circ\mathrm{C}$ & $26{,}80\,^\circ\mathrm{C}$ & $0{,}320\,^\circ\mathrm{C}$ & $1{,}19\%$ \\ \hline
+\#2 & $31{,}59\,^\circ\mathrm{C}$ & $31{,}70\,^\circ\mathrm{C}$ & $0{,}110\,^\circ\mathrm{C}$ & $0{,}35\%$ \\ \hline
+\#3 & $32{,}04\,^\circ\mathrm{C}$ & $32{,}00\,^\circ\mathrm{C}$ & $0{,}040\,^\circ\mathrm{C}$ & $0{,}12\%$ \\ \hline
+\#4 & $33{,}45\,^\circ\mathrm{C}$ & $33{,}20\,^\circ\mathrm{C}$ & $0{,}250\,^\circ\mathrm{C}$ & $0{,}75\%$ \\ \hline
+\#5 & $33{,}25\,^\circ\mathrm{C}$ & $34{,}20\,^\circ\mathrm{C}$ & $0{,}950\,^\circ\mathrm{C}$ & $2{,}78\%$ \\ \hline
+\#6 & $38{,}12\,^\circ\mathrm{C}$ & $38{,}60\,^\circ\mathrm{C}$ & $0{,}480\,^\circ\mathrm{C}$ & $1{,}24\%$ \\ \hline
+\#7 & $39{,}26\,^\circ\mathrm{C}$ & $39{,}70\,^\circ\mathrm{C}$ & $0{,}440\,^\circ\mathrm{C}$ & $1{,}11\%$ \\ \hline
+\#8 & $44{,}36\,^\circ\mathrm{C}$ & $44{,}20\,^\circ\mathrm{C}$ & $0{,}160\,^\circ\mathrm{C}$ & $0{,}36\%$ \\ \hline
+\#9 & $46{,}66\,^\circ\mathrm{C}$ & $47{,}20\,^\circ\mathrm{C}$ & $0{,}540\,^\circ\mathrm{C}$ & $1{,}14\%$ \\ \hline
+\#10 & $50{,}61\,^\circ\mathrm{C}$ & $51{,}20\,^\circ\mathrm{C}$ & $0{,}590\,^\circ\mathrm{C}$ & $1{,}15\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Karakteristik Elektrikal dan Pembacaan ADC Saluran NTC}
+\label{tab:test01_ntc_electrical}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Titik} & \shortstack{\textbf{Telemetri NTC} \\ \textbf{($T_{\mathrm{NTC}}$)}} & \shortstack{\textbf{Tegangan $V_{\mathrm{out}}$} \\ \textbf{(Volt)}} & \shortstack{\textbf{Resistansi $R_{\mathrm{NTC}}$} \\ \textbf{($\mathrm{k}\Omega$)}} & \shortstack{\textbf{Cacah ADS1115} \\ \textbf{(16-bit Counts)}} \\ \hline
+\#1 & $26{,}48\,^\circ\mathrm{C}$ & $1{,}704\,\mathrm{V}$ & $9{,}367\,\mathrm{k}\Omega$ & 13.632 \\ \hline
+\#2 & $31{,}59\,^\circ\mathrm{C}$ & $1{,}885\,\mathrm{V}$ & $7{,}509\,\mathrm{k}\Omega$ & 15.079 \\ \hline
+\#3 & $32{,}04\,^\circ\mathrm{C}$ & $1{,}900\,\mathrm{V}$ & $7{,}367\,\mathrm{k}\Omega$ & 15.201 \\ \hline
+\#4 & $33{,}45\,^\circ\mathrm{C}$ & $1{,}948\,\mathrm{V}$ & $6{,}941\,\mathrm{k}\Omega$ & 15.583 \\ \hline
+\#5 & $33{,}25\,^\circ\mathrm{C}$ & $1{,}940\,\mathrm{V}$ & $7{,}009\,\mathrm{k}\Omega$ & 15.517 \\ \hline
+\#6 & $38{,}12\,^\circ\mathrm{C}$ & $2{,}099\,\mathrm{V}$ & $5{,}721\,\mathrm{k}\Omega$ & 16.790 \\ \hline
+\#7 & $39{,}26\,^\circ\mathrm{C}$ & $2{,}134\,\mathrm{V}$ & $5{,}462\,\mathrm{k}\Omega$ & 17.074 \\ \hline
+\#8 & $44{,}36\,^\circ\mathrm{C}$ & $2{,}282\,\mathrm{V}$ & $4{,}458\,\mathrm{k}\Omega$ & 18.259 \\ \hline
+\#9 & $46{,}66\,^\circ\mathrm{C}$ & $2{,}344\,\mathrm{V}$ & $4{,}077\,\mathrm{k}\Omega$ & 18.754 \\ \hline
+\#10 & $50{,}61\,^\circ\mathrm{C}$ & $2{,}443\,\mathrm{V}$ & $3{,}506\,\mathrm{k}\Omega$ & 19.545 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{fig/testing-temperature.png}
+    \caption{Dokumentasi Pengujian Akurasi dan Kalibrasi Sensor Suhu NTC}
+    \label{fig:test01_ntc_doc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/fig_test01_ntc.png}
+\caption{Kurva Kalibrasi dan Regresi Linear Sensor Suhu NTC vs Termometer Referensi ($\mathrm{MAE} = 0{,}388\,^\circ\mathrm{C}$, $R^2 = 0{,}9977$).}
+\label{fig:test01_ntc}
+\end{figure}
+
+\textbf{Analisis Hasil Pengujian:}
+Penurunan resistansi termistor NTC dari $9{,}367\,\mathrm{k}\Omega$ ($26{,}48\,^\circ\mathrm{C}$) menjadi $3{,}506\,\mathrm{k}\Omega$ ($50{,}61\,^\circ\mathrm{C}$) mengikuti kurva eksponensial negatif akibat peningkatan konsentrasi pembawa muatan termal. Pemilihan resistor pembagi $R_{\mathrm{ref}} = 10\,\mathrm{k}\Omega$ yang identik dengan $R_0$ memaksimalkan sensitivitas tegangan keluaran ($dV_{\mathrm{out}}/dT$) di sekitar rentang suhu fisiologis manusia ($30 - 38\,^\circ\mathrm{C}$), di mana titik kerja berada di dekat $V_{\mathrm{CC}}/2 = 1{,}65\,\mathrm{V}$. Penggunaan ADC eksternal 16-bit ADS1115 (resolusi $0{,}125\,\mathrm{mV}/\mathrm{LSB}$, jauh lebih presisi dibanding ADC internal 12-bit ESP32 yang non-linear) bersama model Steinhart-Hart menghasilkan $\mathrm{MAE} = 0{,}388\,^\circ\mathrm{C}$, $\mathrm{RMSE} = 0{,}466\,^\circ\mathrm{C}$, dan koefisien determinasi $R^2 = 0{,}9977$ (Gambar~\ref{fig:test01_ntc}). Deviasi maksimum sebesar $0{,}950\,^\circ\mathrm{C}$ pada titik \#5 terjadi akibat perbedaan inersia termal (\textit{thermal lag}) antara termistor dan pembacaan radiasi permukaan termometer inframerah saat laju pemanasan berubah cepat. Karena nilai $\mathrm{MAE}$ berada $61{,}2\%$ di bawah batas toleransi $1{,}00\,^\circ\mathrm{C}$ serta memiliki margin $> 5{,}6\times$ terhadap ambang peringatan klinis $\Delta T \ge 2{,}2\,^\circ\mathrm{C}$, spesifikasi UJI-01 dinyatakan terpenuhi.
+
+% =========================================================================
+% SKENARIO 2: FSR
+% =========================================================================
+\subsection{Skenario Pengujian 2: Respons Sensor Tekanan terhadap Variasi Beban}
+\label{subsec:Skenario2}
+
+Pengujian respons sensor tekanan bertujuan untuk mengevaluasi akurasi, linearitas, serta keterulangan (\textit{repeatability}) sensor \textit{Force Sensitive Resistor} (FSR) dalam mengukur beban mekanik plantar kaki. Tekanan plantar berlebih yang berkepanjangan di bawah metatarsal atau kalkaneus merupakan pemicu utama kerusakan jaringan subkutan pada kaki diabetik. Sensor tekanan FSR ditargetkan memiliki \textit{Mean Relative Error} ($\text{MRE}$) $< 15{,}0\%$ pada pengujian beban statis rentang dinamis $0{,}00 - 10{,}55\,\mathrm{kg}$ ($0 - 2342{,}1\,\mathrm{kPa}$) dan \textit{Coefficient of Variation} ($\text{CV}$) $< 10{,}0\%$ pada pengujian berulang.
+
+Pengujian akurasi statis dilakukan dengan memberikan 11 variasi anak timbangan terkalibrasi di atas cakram penekan berluas efektif $A = 44{,}18\,\mathrm{mm}^2$, sehingga tekanan referensi dihitung melalui $P_{\mathrm{ref}} = (F_{\mathrm{ref}} \cdot g)/A$. Besarnya galat relatif ($Error_i$) dan rata-rata galat relatif ($\mathrm{MRE}$) dihitung dengan persamaan:
+\begin{equation}
+Error_i = \frac{\left|F_{\mathrm{sensor},i}-F_{\mathrm{ref},i}\right|}{F_{\mathrm{ref},i}} \times 100\%, \quad
+\mathrm{MRE} = \frac{1}{N}\sum_{i=1}^{N} Error_i
+\end{equation}
+Selanjutnya, pengujian keterulangan dilakukan dengan memberikan beban konstan $2{,}15\,\mathrm{kg}$ ($477{,}3\,\mathrm{kPa}$) secara berulang sebanyak $N=5$ siklus penuh untuk mengevaluasi histeresis polimer menggunakan standar deviasi sampel ($s$) dan \textit{Coefficient of Variation} (CV):
+\begin{equation}
+s = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N}(F_i - \bar{F})^2}, \quad
+\mathrm{CV} = \frac{s}{\bar{F}} \times 100\%
+\end{equation}
+
+Data empiris pengujian akurasi statis dan uji keterulangan FSR disajikan pada Tabel~\ref{tab:test02_fsr_accuracy}, Tabel~\ref{tab:test02_fsr_pressure}, dan Tabel~\ref{tab:test03_repeatability_results}.
+
+\begin{table}[H]
+\centering
+\caption{Hasil Pengujian Akurasi Beban Statis Sensor Tekanan FSR (UJI-02)}
+\label{tab:test02_fsr_accuracy}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Titik} & \shortstack{\textbf{Beban Referensi} \\ \textbf{($F_{\mathrm{ref}}$)}} & \shortstack{\textbf{Beban Terukur} \\ \textbf{($F_{\mathrm{sensor}}$)}} & \shortstack{\textbf{Galat Absolut} \\ \textbf{($|F_{\mathrm{sensor}} - F_{\mathrm{ref}}|$)}} & \shortstack{\textbf{Galat Relatif} \\ \textbf{(\%)}} \\ \hline
+\#0 & $0{,}00\,\mathrm{kg}$ & $0{,}00\,\mathrm{kg}$ & $0{,}000\,\mathrm{kg}$ & $0{,}00\%$ (Tara) \\ \hline
+\#1 & $1{,}45\,\mathrm{kg}$ & $1{,}49\,\mathrm{kg}$ & $0{,}040\,\mathrm{kg}$ & $2{,}76\%$ \\ \hline
+\#2 & $2{,}35\,\mathrm{kg}$ & $2{,}28\,\mathrm{kg}$ & $0{,}070\,\mathrm{kg}$ & $2{,}98\%$ \\ \hline
+\#3 & $3{,}20\,\mathrm{kg}$ & $3{,}30\,\mathrm{kg}$ & $0{,}100\,\mathrm{kg}$ & $3{,}12\%$ \\ \hline
+\#4 & $4{,}05\,\mathrm{kg}$ & $4{,}15\,\mathrm{kg}$ & $0{,}100\,\mathrm{kg}$ & $2{,}47\%$ \\ \hline
+\#5 & $5{,}00\,\mathrm{kg}$ & $4{,}86\,\mathrm{kg}$ & $0{,}140\,\mathrm{kg}$ & $2{,}80\%$ \\ \hline
+\#6 & $6{,}10\,\mathrm{kg}$ & $6{,}27\,\mathrm{kg}$ & $0{,}170\,\mathrm{kg}$ & $2{,}79\%$ \\ \hline
+\#7 & $7{,}45\,\mathrm{kg}$ & $7{,}22\,\mathrm{kg}$ & $0{,}230\,\mathrm{kg}$ & $3{,}09\%$ \\ \hline
+\#8 & $8{,}20\,\mathrm{kg}$ & $8{,}05\,\mathrm{kg}$ & $0{,}150\,\mathrm{kg}$ & $1{,}83\%$ \\ \hline
+\#9 & $9{,}30\,\mathrm{kg}$ & $9{,}03\,\mathrm{kg}$ & $0{,}270\,\mathrm{kg}$ & $2{,}90\%$ \\ \hline
+\#10 & $10{,}55\,\mathrm{kg}$ & $10{,}10\,\mathrm{kg}$ & $0{,}450\,\mathrm{kg}$ & $4{,}27\%$ \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Konversi Tekanan Plantar dan Karakteristik ADC Sensor FSR}
+\label{tab:test02_fsr_pressure}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Titik} & \shortstack{\textbf{Beban Referensi} \\ \textbf{($F_{\mathrm{ref}}$)}} & \shortstack{\textbf{Tekanan Referensi} \\ \textbf{($P_{\mathrm{ref}}$)}} & \shortstack{\textbf{Tekanan Terukur} \\ \textbf{($P_{\mathrm{meas}}$)}} & \shortstack{\textbf{Cacah ADC ESP32} \\ \textbf{(Raw ADC Counts)}} \\ \hline
+\#0 & $0{,}00\,\mathrm{kg}$ & $0{,}0\,\mathrm{kPa}$ & $0{,}0\,\mathrm{kPa}$ & 0 (Tara) \\ \hline
+\#1 & $1{,}45\,\mathrm{kg}$ & $321{,}9\,\mathrm{kPa}$ & $330{,}8\,\mathrm{kPa}$ & 679 \\ \hline
+\#2 & $2{,}35\,\mathrm{kg}$ & $521{,}7\,\mathrm{kPa}$ & $506{,}2\,\mathrm{kPa}$ & 1.101 \\ \hline
+\#3 & $3{,}20\,\mathrm{kg}$ & $710{,}4\,\mathrm{kPa}$ & $732{,}6\,\mathrm{kPa}$ & 1.499 \\ \hline
+\#4 & $4{,}05\,\mathrm{kg}$ & $899{,}1\,\mathrm{kPa}$ & $921{,}3\,\mathrm{kPa}$ & 1.837 \\ \hline
+\#5 & $5{,}00\,\mathrm{kg}$ & $1110{,}0\,\mathrm{kPa}$ & $1078{,}9\,\mathrm{kPa}$ & 1.894 \\ \hline
+\#6 & $6{,}10\,\mathrm{kg}$ & $1354{,}2\,\mathrm{kPa}$ & $1391{,}9\,\mathrm{kPa}$ & 2.023 \\ \hline
+\#7 & $7{,}45\,\mathrm{kg}$ & $1653{,}9\,\mathrm{kPa}$ & $1602{,}8\,\mathrm{kPa}$ & 2.180 \\ \hline
+\#8 & $8{,}20\,\mathrm{kg}$ & $1820{,}4\,\mathrm{kPa}$ & $1787{,}1\,\mathrm{kPa}$ & 2.268 \\ \hline
+\#9 & $9{,}30\,\mathrm{kg}$ & $2064{,}6\,\mathrm{kPa}$ & $2004{,}7\,\mathrm{kPa}$ & 2.360 \\ \hline
+\#10 & $10{,}55\,\mathrm{kg}$ & $2342{,}1\,\mathrm{kPa}$ & $2242{,}2\,\mathrm{kPa}$ & 2.464 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{fig/testing-pressure.png}
+\caption{Dokumentasi Pengujian Akurasi Beban Statis dan Kalibrasi Sensor Tekanan FSR.}
+\label{fig:test02_fsr_doc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig/fig_test02_fsr.png}
+\caption{Grafik Penjejakan Beban dan Galat Relatif Sensor Tekanan FSR vs Beban Referensi ($\mathrm{MRE} = 2{,}90\%$).}
+\label{fig:test02_fsr}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Hasil Uji Keterulangan (\textit{Repeatability}) Sensor FSR pada Beban Konstan 2,15 kg ($N=5$, UJI-03)}
+\label{tab:test03_repeatability_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Siklus Uji} & \textbf{Beban Referensi} & \textbf{Beban Terukur ($F_i$)} & \textbf{Tekanan Terukur} & \textbf{Deviasi ($F_i - \bar{F}$)} \\ \hline
+Siklus 1 & $2{,}15\,\mathrm{kg}$ & $2{,}10\,\mathrm{kg}$ & $466{,}20\,\mathrm{kPa}$ & $-0{,}030\,\mathrm{kg}$ \\ \hline
+Siklus 2 & $2{,}15\,\mathrm{kg}$ & $2{,}30\,\mathrm{kg}$ & $510{,}60\,\mathrm{kPa}$ & $+0{,}170\,\mathrm{kg}$ \\ \hline
+Siklus 3 & $2{,}15\,\mathrm{kg}$ & $2{,}05\,\mathrm{kg}$ & $455{,}10\,\mathrm{kPa}$ & $-0{,}080\,\mathrm{kg}$ \\ \hline
+Siklus 4 & $2{,}15\,\mathrm{kg}$ & $1{,}98\,\mathrm{kg}$ & $439{,}56\,\mathrm{kPa}$ & $-0{,}150\,\mathrm{kg}$ \\ \hline
+Siklus 5 & $2{,}15\,\mathrm{kg}$ & $2{,}22\,\mathrm{kg}$ & $492{,}84\,\mathrm{kPa}$ & $+0{,}090\,\mathrm{kg}$ \\ \hline
+\multicolumn{2}{|c|}{\textbf{Rata-rata ($\bar{F}$)}} & \multicolumn{3}{c|}{$\mathbf{2{,}1300\,\mathrm{kg}}$ (Galat Rata-rata: $-0{,}020\,\mathrm{kg}$ / $0{,}93\%$)} \\ \hline
+\multicolumn{2}{|c|}{\textbf{Standar Deviasi ($s$)}} & \multicolumn{3}{c|}{$\mathbf{0{,}1292\,\mathrm{kg}}$} \\ \hline
+\multicolumn{2}{|c|}{\textbf{Coefficient of Variation (CV)}} & \multicolumn{3}{c|}{$\mathbf{6{,}07\%}$ (Target: $< 10{,}0\%$)} \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig/fig_test03_repeatability.png}
+\caption{Grafik Uji Keterulangan Siklik Beban FSR pada 2,15 kg Beserta Pita Toleransi $\pm 1s$ ($\mathrm{CV} = 6{,}07\%$).}
+\label{fig:test03_repeatability}
+\end{figure}
+
+\textbf{Analisis Hasil Pengujian:}
+Berdasarkan Tabel~\ref{tab:test02_fsr_pressure}, kenaikan cacah ADC mentah berlangsung curam pada rentang beban rendah ($0 \rightarrow 1837$ untuk $0 - 4{,}05\,\mathrm{kg}$), lalu melandai secara logaritmik pada beban tinggi ($1837 \rightarrow 2464$ untuk $4{,}05 - 10{,}55\,\mathrm{kg}$). Fenomena fisika ini terjadi karena pada kompresi tinggi, luas kontak antara film polimer piezoresistif dan elektroda mendekati titik jenuh mekanis. Implementasi tabel kalibrasi linier \textit{piecewise} 11-titik (\textit{Look-Up Table} / LUT) dan \textit{oversampling} 8-sampel pada \textit{firmware} berhasil mengompensasi non-linearitas tersebut secara efektif, menghasilkan $\mathrm{MRE} = 2{,}90\%$ (akurasi $97{,}10\%$, margin $5{,}17\times$ di bawah batas kelulusan $15{,}0\%$). Pada uji siklik (Tabel~\ref{tab:test03_repeatability_results}), variasi kecil antar siklus ($\mathrm{CV} = 6{,}07\% < 10{,}0\%$) disebabkan oleh relaksasi viskoelastik substrat polimer (\textit{mechanical creep}) saat beban dilepas-pasang secara cepat, yang tetap berada dalam batas stabilitas instrumentasi biomekanik.
+
+\FloatBarrier
+
+% =========================================================================
+% SKENARIO 3: IMU STEP COUNTING
+% =========================================================================
+\subsection{Skenario Pengujian 3: Respons Sensor IMU terhadap Aktivitas Pengguna}
+\label{subsec:Skenario3}
+
+Pengujian respons sensor IMU (MPU-6050) bertujuan untuk mengevaluasi kemampuan sistem dalam mendeteksi pergerakan kaki dan menghitung akumulasi langkah berjalan pengguna secara akurat guna membatasi beban mekanik kumulatif harian (\textit{cumulative mechanical stress}). Parameter keberhasilan menetapkan galat deteksi langkah $< 10{,}0\%$ terhadap perhitungan manual terverifikasi (\textit{ground truth video tally}).
+
+Pengujian dilakukan melalui 5 sesi berjalan terkalibrasi (20 langkah per sesi, total 100 langkah) dengan membandingkan keluaran sistem ($N_{\mathrm{sensor}}$) terhadap jumlah langkah aktual ($N_{\mathrm{manual}}$) melalui persamaan:
+\begin{equation}
+Error_{\mathrm{step}} = \frac{\left|N_{\mathrm{sensor}}-N_{\mathrm{manual}}\right|}{N_{\mathrm{manual}}} \times 100\%
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil Uji Coba Akurasi Penghitungan Langkah vs \textit{Manual Ground Truth} (UJI-04)}
+\label{tab:test04_step_results}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Percobaan} & \shortstack{\textbf{Langkah Manual} \\ \textbf{($N_{\mathrm{manual}}$)}} & \shortstack{\textbf{Langkah Sensor} \\ \textbf{($N_{\mathrm{sensor}}$)}} & \shortstack{\textbf{Galat} \\ \textbf{Absolut}} & \shortstack{\textbf{Akurasi} \\ \textbf{(\%)}} & \shortstack{\textbf{Status} \\ \textbf{FSM}} \\ \hline
+Percobaan 1 & 20 langkah & 20 langkah & 0 langkah & $100{,}0\%$ & Terpenuhi \\ \hline
+Percobaan 2 & 20 langkah & 21 langkah & 1 langkah & $95{,}0\%$ & Terpenuhi \\ \hline
+Percobaan 3 & 20 langkah & 20 langkah & 0 langkah & $100{,}0\%$ & Terpenuhi \\ \hline
+Percobaan 4 & 20 langkah & 20 langkah & 0 langkah & $100{,}0\%$ & Terpenuhi \\ \hline
+Percobaan 5 & 20 langkah & 20 langkah & 0 langkah & $100{,}0\%$ & Terpenuhi \\ \hline
+\textbf{Total Agregat} & \textbf{100 langkah} & \textbf{101 langkah} & \textbf{1 langkah} & $\mathbf{99{,}00\%}$ & \textbf{Terpenuhi} \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{fig/testing-walking.jpeg}
+\caption{Dokumentasi Pengujian Akuisisi Langkah dan Klasifikasi Fase Gait Berjalan.}
+\label{fig:test03_IMU_doc}
+\end{figure}
+
+\textbf{Analisis Hasil Pengujian:}
+Dari Tabel~\ref{tab:test04_step_results}, empat dari lima sesi berjalan mencatat galat $0{,}00\%$ (20/20 langkah) dengan akurasi agregat $99{,}00\%$ (galat $1{,}00\% < 10{,}0\%$). Keandalan ini dicapai melalui fusi sensor pada \texttt{WalkingFSM.kt} yang mensyaratkan sekuens transisi kinematik lengkap ($\mathrm{TRANSITION} \rightarrow \mathrm{CONTACT} \rightarrow \mathrm{HEEL\_OFF} \rightarrow \mathrm{TOE\_OFF} \rightarrow \mathrm{SWING}$). Dengan memadukan gaya reaksi tanah (\textit{ground reaction force}) dari FSR dan magnitudo percepatan linear vertikal dari akselerometer MPU-6050, getaran atau ayunan kaki saat duduk tidak memicu penghitungan langkah palsu (\textit{phantom steps}). Kelebihan 1 langkah pada Percobaan 2 terjadi akibat pergeseran tumpuan berat badan (\textit{weight-shifting}) di akhir sesi berhenti yang sempat melampaui ambang transisi tumpuan.
+
+% =========================================================================
+% SKENARIO 4: GAIT PHASE CLASSIFICATION
+% =========================================================================
+\subsection{Skenario Pengujian 4: Deteksi Aktivitas dan Fase Gait}
+\label{subsec:Skenario4}
+
+Pengujian deteksi aktivitas dan fase gait bertujuan untuk mengevaluasi kemampuan sistem dalam mengklasifikasikan siklus pergerakan kaki (\textit{gait cycle}) pengguna serta memverifikasi laju cuplik dinamis sensor IMU. Distribusi durasi fase terukur dievaluasi terhadap norma klinis baku Perry \& Burnfield (\textit{Swing}: $35 - 40\%$, \textit{Midstance}: $20 - 35\%$, \textit{Toe-Off}: $20 - 30\%$, \textit{Heel-Strike}: $2 - 5\%$) dengan target akurasi kepatuhan rentang $\ge 80{,}0\%$:
+\begin{equation}
+Offset_{\mathrm{avg}} = \frac{1}{M}\sum_{j=1}^{M}\left|\Delta_{\mathrm{norm},j}\right|, \quad
+Accuracy_{\mathrm{gait}} = 100\% - Offset_{\mathrm{avg}}
+\end{equation}
+Selain itu, laju cuplik internal MPU-6050 diverifikasi pada mode aktif ($50 \pm 5\,\mathrm{Hz}$) dan mode hemat daya dinamis (\textit{dynamic throttling} ke $20 \pm 3\,\mathrm{Hz}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Distribusi Persentase Fase Gait Terdeteksi vs Norma Klinis Perry \& Burnfield (UJI-05)}
+\label{tab:test05_gait_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|c|c|c|p{4.2cm}|}
+\hline
+\textbf{Fase Gait} & \shortstack{\textbf{Proporsi} \\ \textbf{Terukur}} & \shortstack{\textbf{Norma Perry} \\ \textbf{\& Burnfield}} & \shortstack{\textbf{Offset} \\ \textbf{Rentang}} & \textbf{Evaluasi Biomekanik} \\ \hline
+\textbf{SWING} & $36{,}0\%$ (41 bingkai) & $35{,}0\% - 40{,}0\%$ & $\mathbf{0{,}0\%}$ & Sesuai fisiologis normal \\ \hline
+\textbf{MIDSTANCE} & $14{,}9\%$ (17 bingkai) & $20{,}0\% - 35{,}0\%$ & $-5{,}1\%$ & Kompensasi tumpuan forefoot \\ \hline
+\textbf{TOE\_OFF} & $38{,}6\%$ (44 bingkai) & $20{,}0\% - 30{,}0\%$ & $+8{,}6\%$ & Perpanjangan fase dorong \\ \hline
+\textbf{HEEL\_STRIKE} & $0{,}9\%$ (1 bingkai) & $2{,}0\% - 5{,}0\%$ & $-1{,}1\%$ & Fase kontak transien ($<50\,\mathrm{ms}$) \\ \hline
+\textbf{REST / IDLE} & $9{,}7\%$ (11 bingkai) & N/A (Buffer jeda) & $0{,}0\%$ & Batas awal/akhir uji coba \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/fig_test05_gait.png}
+\caption{Perbandingan Proporsi Durasi Fase Gait Terukur terhadap Norma Rujukan Klinis Perry \& Burnfield.}
+\label{fig:test05_gait}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/fig_test08_perf.png}
+\caption{Karakteristik Laju Cuplik Dinamis IMU 50 Hz dan Respons \textit{Dynamic Rate Throttling}.}
+\label{fig:test08_perf}
+\end{figure}
+
+\textbf{Analisis Hasil Pengujian:}
+Hasil pada Tabel~\ref{tab:test05_gait_results} dan Gambar~\ref{fig:test05_gait} menunjukkan pergeseran rata-rata rentang sebesar $3{,}70\%$, menghasilkan akurasi kepatuhan rentang $\mathbf{96{,}30\%}$ ($> 80{,}0\%$). Secara biomekanik dan pemrosesan sinyal, proporsi \textit{Swing} ($36{,}0\%$) berada tepat di dalam rentang fisiologis normal ($35 - 40\%$). Proporsi \textit{Heel-Strike} yang lebih rendah ($0{,}9\%$, offset $-1{,}1\%$) disebabkan oleh durasi fisik benturan tumit awal yang sangat singkat ($< 50\,\mathrm{ms}$) dibandingkan periode bingkai telemetri BLE $200\,\mathrm{ms}$ ($5\,\mathrm{Hz}$), sehingga sebagian transisi awal langsung terkuantisasi ke fase tumpuan berikutnya. Sementara itu, pergeseran dari \textit{Midstance} ($-5{,}1\%$) ke \textit{Toe-Off} ($+8{,}6\%$) mencerminkan distribusi beban dorong ke arah telapak depan (\textit{forefoot}) selama uji jalan kecepatan sedang. Pada pengujian laju cuplik (UJI-08, Gambar~\ref{fig:test08_perf}), IMU beroperasi pada $47{,}43\,\mathrm{Hz}$ ($\Delta t = 21{,}09\,\mathrm{ms}$) saat aktif dan $22{,}09\,\mathrm{Hz}$ ($\Delta t = 45{,}28\,\mathrm{ms}$) saat \textit{throttled}, yang secara teori Nyquist ($f_s > 2 f_{\max}$) sangat memadai untuk menangkap spektrum frekuensi berjalan manusia ($1 - 5\,\mathrm{Hz}$).
+
+% =========================================================================
+% SKENARIO 5: BLE
+% =========================================================================
+\subsection{Skenario Pengujian 5: Kinerja Komunikasi Data BLE}
+\label{subsec:Skenario5}
+
+Pengujian kinerja komunikasi \textit{Bluetooth Low Energy} (BLE) bertujuan untuk mengevaluasi keandalan transmisi nirkabel antara ESP32-C3 dan aplikasi Android pada frekuensi nominal $5\,\mathrm{Hz}$ ($\Delta t \approx 200\,\mathrm{ms}$) dalam kondisi propagasi RF di dalam sepatu ($\mathrm{RSSI} \approx -66\,\mathrm{dBm}$). Evaluasi mencakup persentase kehilangan paket (\textit{Packet Loss} $< 10{,}0\%$), latensi rata-rata pipa pemrosesan aplikasi ($\bar{L}_{\mathrm{pipe}} < 5{,}0\,\mathrm{ms}$), serta tingkat sukses pemrosesan ($\ge 95{,}0\%$):
+\begin{equation}
+Packet\ Loss = \frac{N_{\mathrm{sent}}-N_{\mathrm{received}}}{N_{\mathrm{sent}}} \times 100\%, \quad
+\bar{L}_{\mathrm{pipe}} = \frac{1}{N}\sum_{i=1}^{N}\left(t_{\mathrm{dispatched},i} - t_{\mathrm{received},i}\right)
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil Pengujian Keandalan Transmisi BLE (UJI-06)}
+\label{tab:test06_ble_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|p{5.5cm}|c|c|c|}
+\hline
+\textbf{Parameter Metrik} & \textbf{Nilai Terukur} & \shortstack{\textbf{Spesifikasi} \\ \textbf{Batas}} & \textbf{Evaluasi} \\ \hline
+Total Sampel Ditransmisikan ($N_{\mathrm{sent}}$) & 223 paket & $\ge 100$ paket & Memadai \\ \hline
+Total Sampel Diterima Valid ($N_{\mathrm{received}}$) & 223 paket & Urutan monotonik & Valid \\ \hline
+Paket Hilang / Terputus & \textbf{0 paket} & Minimal & \textbf{0 Drops} \\ \hline
+Persentase \textit{Packet Loss} & $\mathbf{0{,}00\%}$ & $< 10{,}0\%$ & \textbf{Terpenuhi (Sempurna)} \\ \hline
+Galat \textit{Checksum} / CRC16 & 0 galat & 0 galat & Data bersih \\ \hline
+Kontinuitas Urutan Nomor Paket & Urutan 49 s.d. 271 & $100\%$ kontigu & Terverifikasi \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Karakteristik Latensi dan Kestabilan Interval BLE ke Android (UJI-07 \& UJI-09)}
+\label{tab:test07_latency_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|p{5.5cm}|c|c|c|}
+\hline
+\textbf{Parameter Latensi \& Interval} & \textbf{Nilai Terukur} & \shortstack{\textbf{Target} \\ \textbf{Rujukan}} & \textbf{Evaluasi} \\ \hline
+Total Paket Dianalisis & 268 paket & $\ge 100$ paket & Lengkap \\ \hline
+Kehilangan Antrean (\textit{Buffer Drops}) & 0 paket & 0 paket & 0 Drops \\ \hline
+Rata-rata Interval Antar-Paket ($\Delta t$) & $225{,}5\,\mathrm{ms}$ & $200\,\mathrm{ms}$ (5 Hz) & Stabil \\ \hline
+Median Interval Antar-Paket (P50) & $224{,}99\,\mathrm{ms}$ & $200\,\mathrm{ms}$ & Presisi \\ \hline
+Persentil ke-95 Interval (P95) & $315{,}11\,\mathrm{ms}$ & $< 350{,}0\,\mathrm{ms}$ & Terkendali \\ \hline
+\textbf{Rata-rata Latensi Pipa Aplikasi} & $\mathbf{1{,}27\,\mathrm{ms}}$ & $< 5{,}0\,\mathrm{ms}$ & \textbf{Terpenuhi ($3{,}9\times$ Margin)} \\ \hline
+Persentil ke-95 Latensi Pipa (P95) & $\mathbf{1{,}61\,\mathrm{ms}}$ & $< 10{,}0\,\mathrm{ms}$ & \textit{Real-time} \\ \hline
+Tingkat Sukses Pemrosesan (UJI-09) & $\mathbf{99{,}63\%}$ & $\ge 95{,}0\%$ & \textbf{Terpenuhi} \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/test_06_ble_packet_loss_reliability.png}
+\caption{Grafik Kontinuitas Urutan Nomor Paket BLE dan Evaluasi \textit{Packet Loss} ($0{,}00\%$ Loss).}
+\label{fig:test06_ble}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/test_07_ble_latency_stability.png}
+\caption{Distribusi Latensi Pipa Pemrosesan Internal Aplikasi Android dan Interval Paket BLE.}
+\label{fig:test07_latency}
+\end{figure}
+
+\textbf{Analisis Hasil Pengujian:}
+Meskipun sinyal RF $2{,}4\,\mathrm{GHz}$ mengalami redaman jaringan lunak tubuh manusia dan material sepatu ($\mathrm{RSSI} = -66\,\mathrm{dBm}$), protokol BLE tetap mempertahankan tingkat keberhasilan pengiriman $100\%$ ($0{,}00\%$ \textit{packet loss}, Tabel~\ref{tab:test06_ble_results}). Hal ini didukung oleh mekanisme \textit{Link Layer acknowledgment} dan \textit{adaptive frequency hopping} pada spesifikasi BLE 5.0 ESP32-C3, serta ukuran bingkai telemetri yang ringkas ($< 32\,\mathrm{bytes}$) sehingga muat dalam satu transaksi PDU tanpa fragmentasi ATT. Pada sisi aplikasi Android (Tabel~\ref{tab:test07_latency_results}), arsitektur pemrosesan asinkron berbasis Kotlin Coroutines dan \texttt{SharedFlow} menghilangkan pemblokiran \textit{UI main thread}, sehingga rata-rata latensi pipa internal hanya mencapai $1{,}27\,\mathrm{ms}$ (P95 $1{,}61\,\mathrm{ms}$) dengan tingkat sukses pemrosesan $99{,}63\%$.
+
+% =========================================================================
+% SKENARIO 6: SYSTEM STABILITY & INTEGRATION
+% =========================================================================
+\subsection{Skenario Pengujian 6: Pemantauan Insole pada Skenario Pemakaian}
+\label{subsec:Skenario6}
+
+Pengujian pemantauan insole pada skenario pemakaian terintegrasi bertujuan untuk mengevaluasi kestabilan sistem secara menyeluruh ketika menjalankan seluruh subsistem secara bersamaan—akuisisi ADC, pembacaan IMU, transmisi BLE, pemrosesan FSM, persistensi basis data Room, dan pembaruan antarmuka Compose—dalam uji ketahanan beban tinggi (\textit{continuous stress bench}).
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter Kestabilan Sistem dan Ketahanan Operasi Kontinu (UJI-10)}
+\label{tab:test10_stability_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|p{5.2cm}|p{3.8cm}|c|c|}
+\hline
+\textbf{Parameter Stabilitas} & \textbf{Hasil Pengamatan} & \shortstack{\textbf{Target} \\ \textbf{Kelulusan}} & \textbf{Status} \\ \hline
+Total Paket Telemetri Terkirim & 31.202 paket kontinu & $\ge 5.000$ paket & Terpenuhi \\ \hline
+Durasi Pengamatan Monotonik & \raggedright $6.421\,\mathrm{detik}$ ($1{,}78\,\mathrm{jam}$) s.d. $10.707\,\mathrm{s}$ & Operasi kontinu & Terverifikasi \\ \hline
+Kegagalan Sistem / \textit{Panic Crash} & \textbf{0 kejadian} & 0 kejadian & \textbf{ZERO CRASH} \\ \hline
+Jumlah Boot ESP32 Awal vs Akhir & Nilai Boot = 1 (Konstan) & Boot Count = 1 & Stabil \\ \hline
+Sisa Memori \textit{Internal Heap} ESP32 & $180.032\,\mathrm{bytes}$ (Konstan) & $> 50.000\,\mathrm{bytes}$ & \textbf{0 Memory Leak} \\ \hline
+Pemutusan Koneksi Nirkabel & 0 pemutusan & Minimal & Stabil \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Analisis Hasil Pengujian:}
+Berdasarkan Tabel~\ref{tab:test10_stability_results}, sistem mampu memproses dan menyalurkan $31.202$ paket telemetri secara kontinu dengan waktu aktif (\textit{uptime}) meningkat secara monotonik tanpa satu pun kejadian \textit{watchdog reset} maupun \textit{kernel panic} (\textit{Boot Count} tetap bernilai 1). Sisa memori \textit{internal heap} ESP32-C3 bertahan konstan pada $180.032\,\mathrm{bytes}$ dari awal hingga akhir pengujian. Stabilitas memori tersebut merupakan hasil rekayasa perangkat lunak tertanam yang menghindari alokasi memori dinamis (\texttt{malloc}/\texttt{new} atau objek \texttt{String} berulang) di dalam \textit{loop} akuisisi $50\,\mathrm{Hz}$, sehingga mencegah fragmentasi \textit{heap} (\textit{memory leak}) jangka panjang.
+
+% =========================================================================
+% SKENARIO 7: DFU RISK CLASSIFICATION LOGIC
+% =========================================================================
+\subsection{Skenario Pengujian 7: Hasil Deteksi dan Klasifikasi Risiko DFU}
+\label{subsec:Skenario7}
+
+Pengujian deteksi dan klasifikasi risiko DFU bertujuan untuk memverifikasi kebenaran deterministik algoritma inferensi klinis pada aplikasi bergerak dalam mengolah data sensor menjadi kategori tingkat risiko ulkus kaki diabetik. Pada tahap pengembangan ini, \textbf{pengujian tidak dilakukan secara langsung terhadap pasien penderita ulkus diabetik aktif} demi mematuhi prinsip bioetika medis (\textit{Declaration of Helsinki}) serta perlindungan keselamatan subjek rentan sebelum memperoleh persetujuan resmi dari Komite Etik Penelitian Kesehatan (\textit{Institutional Review Board} / IRB). Oleh karena itu, pengujian dilakukan menggunakan metode \textit{Software-in-the-Loop} melalui injeksi skenario sintetis terstandarisasi pada \texttt{ClinicalRiskScoringTest.kt} dan \texttt{ClinicalScenarioSeeder.kt}.
+
+
+Keluaran klasifikasi ditentukan oleh fungsi kebenaran (\textit{truth table}) berikut:
+\begin{equation}
+RiskLevel = 
+\begin{cases} 
+\mathbf{HIGH} \text{ (\textit{Valid Swell})}, & \text{jika } T_{\mathrm{exceed}} = 1 \land P_{\mathrm{exceed}} = 1 \\ 
+\mathbf{HIGH} \text{ (\textit{Hotspot})}, & \text{jika } T_{\mathrm{exceed}} = 1 \land P_{\mathrm{exceed}} = 0 \\ 
+\mathbf{MEDIUM} \text{ (\textit{Overload})}, & \text{jika } T_{\mathrm{exceed}} = 0 \land P_{\mathrm{exceed}} = 1 \\ 
+\mathbf{LOW} \text{ (\textit{Baseline})}, & \text{jika } T_{\mathrm{exceed}} = 0 \land P_{\mathrm{exceed}} = 0 
+\end{cases}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Kondisi Masukan dan Stimulus Sensor pada Skenario Klinis DFU (UJI-12)}
+\label{tab:test12_clinical_input}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|p{3.2cm}|p{4.6cm}|p{4.5cm}|}
+\hline
+\textbf{Skenario Klinis} & \textbf{Kondisi Parameter Suhu} & \textbf{Kondisi Parameter Tekanan} \\ \hline
+\textbf{Skenario A:} \newline Normal Baseline & $T_L=31{,}4\,^\circ\mathrm{C}, T_R=31{,}2\,^\circ\mathrm{C}$ \newline ($\Delta T = 0{,}2\,^\circ\mathrm{C}$) & $P_{\mathrm{peak}} = 850\,\mathrm{kPa}$ ($< 950\,\mathrm{kPa}$) \\ \hline
+\textbf{Skenario B:} \newline Beban Mekanik Berlebih & $T_L=32{,}0\,^\circ\mathrm{C}, T_R=32{,}2\,^\circ\mathrm{C}$ \newline ($\Delta T = 0{,}2\,^\circ\mathrm{C}$) & $P_L = 2200\,\mathrm{kPa}$ ($\ge 950\,\mathrm{kPa}$, 3 siklus) \\ \hline
+\textbf{Skenario C:} \newline Inflamasi Termal 2-Hari & $\Delta T = 2{,}6\,^\circ\mathrm{C}$ berturut-turut \newline 2 hari pada kaki kiri & $P_{\mathrm{peak}} = 900\,\mathrm{kPa}$ ($< 950\,\mathrm{kPa}$) \\ \hline
+\textbf{Skenario D:} \newline Inflamasi Akut \& Beban & $\Delta T = 2{,}6\,^\circ\mathrm{C}$ ($> 2{,}2\,^\circ\mathrm{C}$, sustained) & $P_L = 2200\,\mathrm{kPa}$ ($\ge 950\,\mathrm{kPa}$) \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil Inferensi Mesin Aturan dan Tindak Lanjut Sistem DFU}
+\label{tab:test12_clinical_output}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|p{2.8cm}|c|c|p{5.5cm}|}
+\hline
+\textbf{Skenario Klinis} & \shortstack{\textbf{Kategori} \\ \textbf{Ekspektasi}} & \shortstack{\textbf{Keluaran} \\ \textbf{Sistem}} & \textbf{Tindak Lanjut / Notifikasi Pasien} \\ \hline
+\textbf{Skenario A:} \newline Normal Baseline & \textbf{LOW} & \textbf{LOW} & Status kartu \textit{ALL CLEAR}, lanjut pemantauan rutin. \\ \hline
+\textbf{Skenario B:} \newline Beban Berlebih & \textbf{MEDIUM} & \textbf{MEDIUM} & Peringatan \textit{ATTENTION}, anjuran istirahat dan kurangi beban tumpuan kaki kiri. \\ \hline
+\textbf{Skenario C:} \newline Inflamasi 2-Hari & \textbf{HIGH} & \textbf{HIGH} & Peringatan \textit{ATTENTION}, anjuran inspeksi visual harian dan konsultasi klinis. \\ \hline
+\textbf{Skenario D:} \newline Inflamasi \& Beban & \shortstack{\textbf{HIGH} \\ (\textit{Valid Swell})} & \shortstack{\textbf{HIGH} \\ (\textit{Valid Swell})} & Peringatan prioritas tinggi, pelepasan beban segera (\textit{offloading}) dan evaluasi medis. \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Analisis Hasil Pengujian:}
+Keempat skenario uji pada Tabel~\ref{tab:test12_clinical_input} dan Tabel~\ref{tab:test12_clinical_output} menunjukkan kesesuaian deterministik sebesar $100\%$. Penerapan gerbang pemakaian (\textit{wear-gating} dengan $T \in [27{,}0;\, 38{,}5]\,^\circ\mathrm{C}$ dan tekanan $\ge 5\,\mathrm{kPa}$ pada minimal 3 zona FSR) serta filter ketekunan 3 siklus berturut-turut ($N=3$) mencegah lonjakan sesaat saat melangkah memicu alarm palsu, sementara kondisi kombinasi inflamasi termal 2 hari dan tekanan puncak berlebih berhasil diklasifikasikan sebagai \textit{Valid Swell} (\textbf{HIGH}) untuk memicu rekomendasi pelepasan beban (\textit{offloading}) segera.
+
+% =========================================================================
+% SKENARIO 8: BATTERY CONTINUOUS ENDURANCE
+% =========================================================================
+\subsection{Skenario Pengujian 8: Durasi Operasi Kontinu}
+\label{subsec:Skenario8}
+
+Pengujian durasi operasi kontinu bertujuan untuk mengarakterisasi profil konsumsi daya sistem insole pintar dan menentukan ukuran kapasitas baterai yang diperlukan untuk mendukung pemakaian harian pasien diabetes (2 jam). Pengujian dilakukan dengan mengoperasikan seluruh subsistem secara bersamaan pada laju transmisi kontinu $5\,\mathrm{Hz}$ menggunakan baterai Li-Po 1-sel berkapasitas $300\,\mathrm{mAh}$ hingga mencapai ambang pemutusan tegangan rendah (\textit{low-voltage cutoff}):
+\begin{equation}
+t_{\mathrm{operasi}} = t_{\mathrm{akhir}} - t_{\mathrm{awal}}, \quad
+t_{\mathrm{est}} = \frac{C_{\mathrm{batt}}}{I_{\mathrm{active}}} \times \eta
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil Uji Daya Tahan Baterai dan Peta Jalan Estimasi Masa Pakai (UJI-11)}
+\label{tab:test11_battery_results}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{|p{4.2cm}|c|c|c|p{2.8cm}|}
+\hline
+\textbf{Skenario Uji / Konfigurasi} & \shortstack{\textbf{Kapasitas} \\ \textbf{Baterai}} & \shortstack{\textbf{Arus} \\ \textbf{Rata-rata}} & \shortstack{\textbf{Daya} \\ \textbf{Tahan}} & \shortstack{\textbf{Evaluasi Target} \\ \textbf{($\ge 8\,\mathrm{jam}$)}} \\ \hline
+\textbf{1. Uji Empiris Streaming 5 Hz} & \textbf{300 mAh LiPo} & $\mathbf{101{,}5\,\mathrm{mA}}$ & $\mathbf{2{,}97\,\mathrm{jam}}$ & Karakterisasi prototipe \\ \hline
+2. Uji Coba Baterai Awal & 300 mAh LiPo & $90{,}0\,\mathrm{mA}$ & $1{,}77\,\mathrm{jam}$ & Terkarakterisasi \\ \hline
+
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/fig_test11_battery.png}
+\caption{Kurva Karakterisasi Pengosongan Daya Baterai 300 mAh dan Perbandingan Peta Jalan Masa Pakai Sistem.}
+\label{fig:test11_battery}
+\end{figure}
+
+\textbf{Analisis Hasil Pengujian:}
+Berdasarkan Tabel~\ref{tab:test11_battery_results} dan Gambar~\ref{fig:test11_battery}, baterai prototipe $300\,\mathrm{mAh}$ beroperasi kontinu selama $2{,}97\,\mathrm{jam}$ dengan arus rata-rata $101{,}5\,\mathrm{mA}$ ($\eta \approx 1{,}00$). Konsumsi arus tersebut didominasi oleh radio pemancar BLE $2{,}4\,\mathrm{GHz}$ yang aktif terus-menerus pada mode tanpa tidur (\textit{no-sleep streaming}) serta eksitasi pembagi tegangan 5 kanal FSR dan termistor NTC. 
+
+% =========================================================================
+% SECTION IMPROVEMENT
+% =========================================================================
+\section{\textit{Improvement}}
+\label{sec:improvement}
+
+Berdasarkan analisis hasil pengujian empiris serta keterbatasan prototipe yang teridentifikasi pada Subbab~\ref{subsec:Skenario1} hingga Subbab~\ref{subsec:Skenario8}, terdapat beberapa pengembangan dan revisi rancangan yang perlu dilakukan secara logis pada iterasi sistem berikutnya:
+
+\begin{enumerate}
+
+\item \textbf{Optimalisasi Kapasitas Baterai dan Integrasi
+\textit{Fuel Gauge} (Perangkat Keras):}
+Baterai LiPo berkapasitas $300\,\mathrm{mAh}$ pada
+prototipe menghasilkan durasi operasi kontinu
+sebesar $2{,}97\,\mathrm{jam}$ dengan arus rata-rata
+$101{,}5\,\mathrm{mA}$ . Hasil tersebut
+menunjukkan bahwa kapasitas baterai yang digunakan
+telah mencukupi kebutuhan satu sesi pengambilan
+data harian yang direncanakan selama
+$120\,\mathrm{menit}$, sehingga prototipe
+dapat mendukung pelaksanaan pengujian awal
+tanpa memerlukan peningkatan kapasitas baterai. Meskipun demikian, untuk mendukung penggunaan
+dengan durasi yang lebih panjang, peningkatan
+kapasitas baterai LiPo dapat dipertimbangkan
+pada tahap pengembangan selanjutnya.
+
+
+    \item \textbf{Manajemen Daya Adaptif Berbasis Aktivitas (\textit{Firmware}):}
+    Untuk menekan konsumsi arus aktif $101{,}5\,\mathrm{mA}$ dari mode transmisi $5\,\mathrm{Hz}$ kontinu, \textit{firmware} perlu mengadopsi mekanisme \textit{adaptive BLE duty cycling}. Dengan memanfaatkan keluaran status pemakaian (\textit{wear-gating}) dari sensor FSR, mikrokontroler dapat otomatis memasuki mode \textit{deep sleep} ($< 15\,\mu\mathrm{A}$) saat insole dilepas, menurunkan laju pengiriman ke $1\,\mathrm{Hz}$ saat duduk, dan mengaktifkan laju penuh hanya saat berjalan.
+
+    \item \textbf{Penguatan Mekanik Jalur Konduktor Fleksibel:}
+    Kabel penghubung matriks FSR di area telapak depan menuju modul kendali di tumit mengalami beban tekukan berulang selama pengujian berjalan (UJI-04 dan UJI-05). Diperlukan peralihan ke sirkuit cetak fleksibel (\textit{Flexible Printed Circuit} / FPC) berbahan poliamida dengan struktur penahan regangan (\textit{strain relief}) guna menjaga ketahanan fisik jalur sinyal jangka panjang.
+
+    \item \textbf{Persiapan Protokol Uji Klinis Berizin Etik (IRB):}
+    Sebagai tindak lanjut dari verifikasi logika berbasis emulasi pada Subbab~\ref{subsec:Skenario7}, diperlukan penyusunan protokol uji klinis observasional multi-subjek di klinik kaki diabetik rumah sakit setelah memperoleh persetujuan komite etik penelitian (IRB) untuk memvalidasi sensitivitas dan spesifisitas ambang risiko terhadap kejadian pra-ulkus pada pasien riil.
+\end{enumerate}

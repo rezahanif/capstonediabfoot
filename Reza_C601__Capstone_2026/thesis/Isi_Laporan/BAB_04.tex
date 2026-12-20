@@ -1,0 +1,840 @@
+\section{Luaran Capstone Project beserta Spesifikasinya}
+
+Pada proyek perancangan ini, sistem yang dikembangkan adalah \textit{Diabfoot Guard}, yaitu purwarupa \textit{smart insole} bilateral yang ditujukan untuk melakukan pemantauan indikator risiko pra-ulseratif pada kaki penderita diabetes melitus. Sistem ini tidak dirancang sebagai alat diagnosis definitif \textit{Diabetic Foot Ulcer} (DFU), melainkan sebagai perangkat pemantauan dan peringatan dini yang mengamati perubahan suhu bilateral telapak kaki, pembebanan tekanan plantar, serta validitas aktivitas berjalan pengguna.
+
+Sistem menggunakan sensor suhu termistor NTC untuk membandingkan suhu pada titik anatomis yang bersesuaian antara kaki kiri dan kaki kanan. Apabila selisih suhu bilateral tidak melewati ambang risiko, sistem beroperasi pada fungsi pemantauan pembebanan yang menyerupai dukungan \textit{offloading}, yaitu memantau tekanan plantar ketika aktivitas berjalan tervalidasi oleh sensor gerak. Apabila selisih suhu bilateral melewati ambang risiko, sistem memperbarui status risiko pengguna dan melanjutkan evaluasi mekanis melalui parameter \textit{Peak Pressure} (PP), \textit{Pressure-Time Integral} (PTI), dan rasio pembebanan \textit{forefoot-to-rearfoot} (F/R ratio) selama aktivitas berjalan tervalidasi.
+
+Data tekanan plantar diperoleh dari sensor \textit{Force Sensitive Resistor} (FSR) yang ditempatkan pada titik-titik pembebanan utama telapak kaki. Data gerakan diperoleh dari sensor IMU untuk memvalidasi bahwa pengguna sedang berjalan dan untuk memperoleh informasi jumlah langkah. Data dari setiap insole diproses oleh mikrokontroler ESP32-C3 dan dikirimkan melalui komunikasi BLE ke aplikasi mobile Android. Aplikasi berfungsi untuk menampilkan status sistem, informasi tekanan plantar, suhu bilateral, jumlah langkah, serta notifikasi ketika ditemukan kondisi yang perlu diperhatikan oleh pengguna.
+
+Luaran dari proyek ini terdiri atas dua komponen utama sebagaimana ditunjukkan pada Tabel \ref{tab:luaran_sistem}.
+
+\begin{table}[H]
+    \centering
+    \caption{Luaran Sistem \textit{Diabfoot Guard}}
+    \label{tab:luaran_sistem}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{0.25\textwidth}|p{0.67\textwidth}|}
+        \hline
+        \textbf{Jenis Luaran} & \textbf{Deskripsi} \\
+        \hline
+        Purwarupa Perangkat Keras &
+        Sepasang perangkat \textit{smart insole} berbasis mikrokontroler ESP32-C3. Setiap insole dilengkapi dengan lima sensor tekanan plantar FSR, satu sensor suhu termistor NTC, satu sensor IMU MPU-6050, serta sumber daya baterai. Perangkat melakukan akuisisi data tekanan, suhu, dan gerakan kaki, kemudian mengirimkan data ke smartphone melalui BLE. \\
+        \hline
+        Aplikasi Mobile &
+        Aplikasi berbasis Android yang berfungsi untuk menerima data dari kedua insole, menampilkan status koneksi perangkat, suhu bilateral, informasi tekanan plantar, jumlah langkah, status risiko, dan notifikasi peringatan ketika ditemukan kondisi pembebanan atau perubahan suhu yang perlu diperhatikan pengguna. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Spesifikasi yang dijanjikan pada pengembangan purwarupa \textit{Diabfoot Guard} disusun berdasarkan kebutuhan fungsional perangkat, batasan komponen komersial, dan alur keputusan sistem. Spesifikasi tersebut ditunjukkan pada Tabel \ref{tab:spesifikasi_luaran}.
+
+\begin{table}[H]
+    \centering
+    \caption{Spesifikasi yang Dijanjikan}
+    \label{tab:spesifikasi_luaran}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{0.28\textwidth}|p{0.42\textwidth}|p{0.18\textwidth}|}
+        \hline
+        \textbf{Komponen/Parameter} & \textbf{Spesifikasi} & \textbf{Keterangan} \\
+        \hline
+        Tegangan Operasional & 3.3 VDC & Penjelasan A \\
+        \hline
+        Sensor Tekanan Plantar & 5 unit FSR per insole & Penjelasan B \\
+        \hline
+        Sensor Suhu & 1 unit NTC per insole & Penjelasan C \\
+        \hline
+        Sensor Gerak & 1 unit MPU-6050 per insole & Penjelasan D \\
+        \hline
+        Material & Eva Foam & Penjelasan E \\
+        \hline
+        Antarmuka Pengguna & Aplikasi mobile Android & Penjelasan F \\
+        \hline
+        Parameter Tekanan & PPP, PTI, dan F/R ratio & Penjelasan G \\
+        \hline
+        Target Akurasi Suhu & Akurasi absolut maksimum $\pm 1^\circ$C; galat selisih bilateral setelah kalibrasi berpasangan maksimum $\pm 0.5^\circ$C & Penjelasan H \\
+        \hline
+        Frekuensi Sampling FSR & 20 Hz & Penjelasan I \\
+        \hline
+        Frekuensi Sampling NTC & 1 Hz & Penjelasan J \\
+        \hline
+        Frekuensi Sampling IMU & 20 Hz & Penjelasan K \\
+        \hline
+        Komunikasi Data & BLE, target \textit{connection interval} 100 ms & Penjelasan L \\
+        \hline
+        Target Durasi Operasi & Minimum 8 jam penggunaan kontinu & Penjelasan M \\
+        \hline
+        Ambang Suhu Bilateral & $|\Delta T| \geq 2.2^\circ$C & Penjelasan N \\
+        \hline
+        Referensi Pembebanan Tekanan Tinggi & PP $\geq 200$ kPa untuk fungsi pemantauan pembebanan/\textit{offloading} & Penjelasan O \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+
+
+
+
+
+
+
+\section{Spesifikasi Fungsional Sistem}
+\label{sec:spesifikasi_fungsional}
+
+Sistem \textit{smart insole} untuk pencegahan ulkus diabetikum dirancang sebagai perangkat pemantauan kesehatan \textit{wearable} yang beroperasi secara \textit{real-time} dengan arsitektur dua lapis: pemrosesan lokal di dalam insole dan penyimpanan data jangka panjang di \textit{cloud}. Spesifikasi fungsional sistem diuraikan berdasarkan komponen utama yang membentuk keseluruhan sistem.
+
+\subsection{Spesifikasi Perangkat Keras Insole}
+\label{subsec:hardware_insole}
+
+Perangkat keras insole dirancang untuk digunakan secara langsung di dalam alas kaki pengguna dengan batasan fisik yang ketat. Dimensi insole disesuaikan dengan ukuran sepatu dewasa standar Indonesia (ukuran 38--44) dengan ketebalan total tidak melebihi 5~mm agar tidak mengganggu kenyamanan pemakaian. Sistem elektronik tertanam di dalam insole mencakup komponen-komponen berikut.
+
+\textbf{Subsistem akuisisi tekanan plantar} menggunakan \textit{array} lima sensor FSR yang ditempatkan pada titik-titik anatomis \textit{high-pressure zones} sebagaimana diidentifikasi pada Subbab~\ref{subsec:high_pressure_zones}, yaitu pada regio tumit, metatarsal pertama, metatarsal kedua, metatarsal kelima, dan \textit{hallux}. Setiap sensor FSR dihubungkan ke rangkaian pembagi tegangan dengan resistor referensi dan terhubung ke pin ADC 12-bit pada ESP32-C3. Sistem mampu membaca tekanan pada rentang 0 hingga 1000~kPa dengan resolusi pembacaan sesuai Persamaan~(\ref{eqn:adc_resolution}) dan frekuensi \textit{sampling} sebesar 20~Hz.
+
+\textbf{Subsistem akuisisi suhu} menggunakan satu termistor NTC yang   dihubungkan ke rangkaian pembagi tegangan tersendiri dan terhubung ke pin ADC ESP32-C3 yang berbeda. Sistem mampu mengukur suhu permukaan kulit pada rentang 20--45$^\circ$C dengan akurasi $\pm1^\circ$C setelah kalibrasi menggunakan model Beta.
+
+\textbf{Subsistem akuisisi gerak} menggunakan satu unit IMU MPU-6050 yang ditempatkan di bagian dorsal tengah insole dan berkomunikasi dengan ESP32-C3 melalui antarmuka I$^{2}$C. IMU menghasilkan data akselerasi tiga sumbu pada rentang $\pm2g$ dan kecepatan sudut tiga sumbu pada rentang $\pm250^\circ$/s dengan frekuensi \textit{sampling} 20~Hz.
+
+\textbf{Unit pemrosesan} menggunakan mikrokontroler ESP32-C3 dengan modul BLE 5.0 terintegrasi yang menjalankan seluruh proses akuisisi, pemrosesan, dan pengiriman data. Sistem dikembangkan menggunakan arsitektur single-core, sehingga proses pembacaan sensor, evaluasi threshold risiko, dan komunikasi BLE dijalankan secara periodik dalam satu siklus pemrosesan terjadwal. Pendekatan ini dipilih untuk menjaga sinkronisasi data sensor sekaligus mempertahankan konsumsi daya yang rendah pada perangkat wearable.
+
+\subsection{Spesifikasi Fungsional Deteksi Risiko}
+\label{subsec:deteksi_risiko}
+
+Sistem menjalankan deteksi risiko ulkus secara \textit{real-time} menggunakan metode \textit{threshold-based detection} yang mengacu langsung pada panduan klinis IWGDF dan literatur. Sistem dinyatakan mendeteksi kondisi berisiko apabila memenuhi salah satu atau kedua kondisi berikut.
+
+Kondisi pertama adalah tekanan plantar melebihi ambang batas klinis, yaitu $P_i > 200$~kPa pada titik sensor mana pun. Kondisi kedua adalah asimetri suhu bilateral melebihi ambang batas klinis, yaitu $\Delta T_i > 2{,}2^\circ$C pada titik anatomis yang sama antara kaki kiri dan kanan. Apabila kondisi terpenuhi, sistem memicu mekanisme peringatan dalam waktu tidak lebih dari 100~ms sejak data sensor diproses.
+
+
+\subsection{Spesifikasi Fungsional Komunikasi dan Aplikasi}
+\label{subsec:komunikasi_aplikasi}
+
+Komunikasi antara insole dan \textit{smartphone} dilakukan melalui protokol BLE~5.0 dengan mekanisme GATT \textit{Notify}. Sistem mendukung koneksi simultan dari dua insole (kaki kiri dan kanan) pada satu \textit{smartphone} yang sama. Data dikirimkan dalam format paket biner terstruktur dengan \textit{connection interval} $T_\text{conn} = 100$~ms, menghasilkan laju transmisi efektif sebesar 10 paket per detik per insole.
+
+Aplikasi Android yang dikembangkan menggunakan Kotlin menyediakan fungsi-fungsi berikut.
+
+\begin{enumerate} \item Visualisasi \textit{heatmap} tekanan plantar secara \textit{real-time} berdasarkan interpolasi bilinear dari lima titik sensor FSR yang diperbarui setiap 100~ms.
+
+\item Tampilan grafik tren suhu bilateral yang memungkinkan pengguna dan tenaga medis memantau perkembangan asimetri suhu dari waktu ke waktu.
+
+\item Notifikasi peringatan berupa getaran dan suara apabila kondisi risiko terdeteksi, dengan pola bunyi yang dibedakan berdasarkan tingkat keparahannya.
+
+\item Penyimpanan data sesi ke basis data lokal SQLite untuk keperluan riwayat pemantauan \textit{offline}.
+
+\item Sinkronisasi data ke \textit{cloud backend} secara berkala melalui protokol MQTT dengan QoS~1 untuk data sensor reguler dan QoS~2 untuk pesan \textit{alert}, guna memastikan setiap peringatan klinis terkirim tepat satu kali tanpa duplikasi maupun kehilangan. \end{enumerate}
+
+\textit{Cloud backend} yang dikembangkan menggunakan Python FastAPI dan PostgreSQL menyediakan fungsi penyimpanan riwayat jangka panjang, analisis tren gaya jalan bulanan, dan antarmuka \textit{dashboard} berbasis web yang dapat diakses oleh tenaga medis atau pengawas klinis untuk memantau kondisi pasien dari jarak jauh.
+
+\section{Batasan Sistem}
+\label{sec:batasan_sistem}
+
+Bagian ini menguraikan batasan-batasan inheren sistem yang diakui sejak tahap perancangan. Identifikasi batasan secara eksplisit bertujuan agar pengguna, tenaga medis, dan evaluator klinis memahami ruang lingkup keandalan sistem serta kondisi-kondisi di mana sistem tidak dapat diandalkan sepenuhnya. Batasan-batasan ini sekaligus menjadi dasar bagi rekomendasi pengembangan lanjutan.
+
+\subsection{Batasan Akurasi Sensor FSR}
+\label{subsec:batasan_fsr}
+
+Sensor FSR yang digunakan memiliki karakteristik non-linearitas dan variasi \textit{unit-to-unit} yang tidak dapat dieliminasi sepenuhnya melalui kalibrasi. Koefisien kalibrasi \textit{power-law} $\alpha$ dan $\gamma$ yang diperoleh secara empiris untuk setiap unit sensor melalui prosedur kalibrasi, namun akurasi pembacaan tetap dipengaruhi oleh tiga faktor utama berikut.
+
+\textbf{Pertama}, FSR menunjukkan fenomena \textit{creep}, yaitu perubahan nilai resistansi secara perlahan meskipun beban yang diberikan tidak berubah, pada tekanan konstan yang berlangsung lebih dari 30~detik. Fenomena ini dapat menyebabkan \textit{underestimation} tekanan pada kondisi berdiri diam dalam durasi panjang, yang justru merupakan kondisi paling berisiko bagi penderita diabetes karena mengakumulasi \textit{pressure-time integral} (PTI) secara signifikan. Sistem mengatasi hal ini melalui skor risiko kumulatif $S_\text{risk}$ yang turut memperhitungkan durasi paparan, namun potensi \textit{underestimation} nilai tekanan absolut tetap ada dan perlu diinformasikan kepada tenaga medis pengguna sistem.
+
+\textbf{Kedua}, FSR memiliki sensitivitas terhadap suhu yang menyebabkan \textit{baseline} resistansi bergeser seiring perubahan suhu lingkungan. Pada rentang suhu operasi 20--40$^\circ$C, pergeseran ini dapat mencapai $\pm5\%$ dari nilai kalibrasi. Pada implementasi prototipe ini, kompensasi suhu terhadap pembacaan FSR tidak dilakukan karena memerlukan karakterisasi termal yang lebih mendalam terhadap setiap unit sensor. Fitur kompensasi suhu dikategorikan sebagai pengembangan lanjutan pada iterasi berikutnya.
+
+\textbf{Ketiga}, tekanan yang diterima oleh FSR tidak selalu identik dengan tekanan plantar aktual pada permukaan telapak kaki. Sensor ditempatkan di dalam struktur insole yang terdiri atas lapisan EVA, sehingga beban yang diberikan oleh kaki akan mengalami penyebaran (\textit{load distribution}) sebelum mencapai area aktif sensor. Akibatnya, hubungan antara tekanan plantar dan keluaran sensor dipengaruhi oleh sifat mekanik material insole, ketebalan lapisan, serta posisi sensor terhadap titik pembebanan. Kondisi ini menyebabkan nilai tekanan yang diperoleh lebih merepresentasikan tekanan efektif pada lokasi sensor dibandingkan tekanan plantar absolut pada permukaan kulit. Untuk mengurangi pengaruh tersebut, proses kalibrasi dilakukan setelah sensor terintegrasi pada susunan insole akhir sehingga karakteristik distribusi beban akibat material EVA turut tercakup dalam model kalibrasi. Meskipun demikian, variasi distribusi tekanan antar pengguna dan perubahan sifat material akibat penggunaan jangka panjang tetap dapat menimbulkan ketidakpastian pada hasil pengukuran.
+
+
+\subsection{Batasan Penempatan Sensor dan Kenyamanan}
+\label{subsec:batasan_penempatan_sensor}
+
+\textit{Array} lima sensor per insole dirancang untuk ukuran kaki dewasa standar Indonesia dalam rentang sepatu 38--44. Pada pengguna dengan ukuran kaki di luar rentang tersebut, atau dengan deformitas kaki yang signifikan seperti \textit{Charcot foot} stadium lanjut, pemetaan sensor ke titik anatomis yang ditargetkan pada Subbab~\ref{subsec:hardware_insole} mungkin tidak akurat. Kondisi ini dapat menyebabkan \textit{false negative}, yaitu zona tekanan tinggi aktual tidak tertangkap oleh sensor mana pun, yang merupakan kegagalan paling berbahaya secara klinis karena memberikan rasa aman yang palsu kepada pengguna.
+
+Selain itu, ketebalan total insole sebesar 5~mm, meskipun telah diminimalkan, tetap menambah ketinggian efektif dalam sepatu pengguna. Pada pengguna yang sudah menggunakan insole ortotik khusus atas rekomendasi dokter, penggantian dengan \textit{smart insole} ini harus dikonsultasikan terlebih dahulu dengan tenaga medis yang bersangkutan karena dapat mengubah biomekanik berjalan yang telah dioptimalkan secara klinis.
+
+\subsection{Batasan Kemampuan Komputasi ESP32-C3}
+\label{subsec:batasan_esp32}
+
+ESP32-C3 memiliki keterbatasan memori RAM sebesar 520~KB dan kapasitas penyimpanan \textit{flash} 4~MB. Keterbatasan ini membatasi kompleksitas algoritma yang dapat dijalankan secara lokal di dalam insole. Pada iterasi prototipe ini, algoritma deteksi risiko dibatasi pada \textit{threshold-based detection} berbasis aturan IWGDF. Implementasi algoritma \textit{machine learning} seperti \textit{neural network} untuk personalisasi \textit{threshold} tidak dapat dijalankan pada ESP32-C3 dan dikategorikan sebagai pengembangan lanjutan yang memerlukan arsitektur komputasi berbeda, misalnya dengan memanfaatkan kemampuan inferensi di sisi \textit{cloud backend}.
+
+Selain keterbatasan memori, ESP32-C3 juga memiliki keterbatasan dalam pemrosesan data sensor secara real-time ketika beberapa sensor dibaca secara berurutan dan dikombinasikan dengan komunikasi BLE secara simultan. Pada kondisi tertentu, proses akuisisi data tekanan plantar, suhu, dan IMU dapat mengalami variasi waktu pembacaan kecil (\textit{timing jitter}) akibat proses multitasking internal mikrokontroler. Meskipun pengaruhnya relatif kecil pada aktivitas berjalan normal, kondisi ini berpotensi mempengaruhi sinkronisasi data pada gerakan kaki dengan perubahan sangat cepat. Oleh karena itu, sistem ini dirancang untuk pemantauan aktivitas berjalan normal dan belum dioptimalkan untuk aktivitas fisik dengan intensitas tinggi seperti berlari.
+
+\subsection{Batasan Interferensi Komunikasi BLE}
+\label{subsec:batasan_ble}
+
+Protokol BLE beroperasi pada pita frekuensi 2,4~GHz yang merupakan pita ISM (\textit{Industrial, Scientific, and Medical}) tidak berlisensi. Pita frekuensi ini juga digunakan oleh teknologi nirkabel lain seperti Wi-Fi (802.11~b/g/n), Zigbee, dan \textit{Bluetooth} klasik, sehingga rentan terhadap interferensi pada lingkungan dengan kepadatan perangkat nirkabel yang tinggi.
+
+Dalam konteks penggunaan klinis, lingkungan seperti ruang tunggu rumah sakit, poliklinik, atau fasilitas rehabilitasi umumnya memiliki banyak perangkat medis dan personal yang aktif secara bersamaan. Kondisi ini dapat menyebabkan peningkatan latensi transmisi di atas nilai nominal 50~ms, atau dalam skenario terburuk, terputusnya koneksi BLE antara insole dan \textit{smartphone}. Sistem dirancang untuk menangani kondisi ini melalui mekanisme \textit{reconnection} otomatis dengan \textit{supervision timeout} 4000~ms. Namun, data yang tidak terkirim selama periode terputus tidak dapat dipulihkan karena tidak terdapat mekanisme \textit{buffering} lokal pada ESP32-C3 untuk paket BLE yang gagal terkirim.
+
+Atas pertimbangan tersebut, buzzer yang tertanam pada insole berfungsi sebagai mekanisme peringatan independen yang tidak bergantung pada koneksi BLE, sehingga pengguna tetap menerima peringatan lokal meskipun koneksi ke \textit{smartphone} terputus.
+
+\subsection{Batasan Cakupan Validasi Klinis}
+\label{subsec:batasan_validasi}
+
+Validasi klinis sistem direncanakan sebagai \textit{feasibility study} yang melibatkan 10--20 subjek penderita diabetes melitus dengan neuropati perifer yang terdiagnosis di fasilitas kesehatan mitra, dengan durasi pemakaian minimal dua jam dalam satu hari per subjek. Desain studi ini dipilih sebagai pendekatan yang proporsional dengan skala dan durasi proyek Capstone, dengan tujuan membuktikan kelayakan teknis dan penerimaan pengguna (\textit{user acceptance}) dari prototipe, bukan untuk menghasilkan bukti klinis yang dapat digeneralisasi secara luas.
+
+Terdapat tiga keterbatasan utama dari rancangan validasi ini yang perlu dipahami. \textbf{Pertama}, jumlah 10--20 subjek belum memadai secara statistik untuk menghitung sensitivitas dan spesifisitas sistem secara akurat terhadap kejadian ulkus aktual, mengingat insiden ulkus dalam periode dua minggu pada populasi risiko tinggi masih tergolong rendah. \textbf{Kedua}, durasi pemakaian satu hari tidak mencakup kondisi jangka panjang seperti degradasi sensor akibat keringat, deformasi mekanis akibat pemakaian berulang, atau perubahan karakteristik kalibrasi setelah penggunaan lebih dari satu bulan. \textbf{Ketiga}, protokol validasi tidak mencakup kondisi klinis komorbid di luar neuropati diabetikum, seperti penyakit arteri perifer (\textit{peripheral arterial disease}/PAD) yang merupakan komorbiditas umum pada penderita DM dan dapat mempengaruhi profil suhu kulit kaki secara sistemik, sehingga berpotensi menghasilkan \textit{false positive} pada deteksi asimetri suhu bilateral.
+
+Studi lanjutan berskala lebih besar dengan desain \textit{randomized controlled trial} diperlukan sebelum sistem ini dapat direkomendasikan untuk digunakan secara klinis secara luas.
+
+\subsection{Batasan Ketahanan Fisik Perangkat}
+\label{subsec:batasan_ketahanan}
+
+Prototipe sistem \textit{smart insole} ini dikembangkan menggunakan komponen elektronik kelas konsumen yang tidak dirancang khusus untuk kondisi biomedis. Ketahanan terhadap cairan tubuh seperti keringat dibatasi oleh lapisan proteksi silikon yang diaplikasikan pada permukaan PCB. Paparan cairan yang berlebihan atau berulang dalam jangka panjang berpotensi merusak komponen sensor atau menyebabkan korosi pada titik-titik koneksi kabel.
+
+Selain itu, sensor tekanan FSR yang digunakan dirancang untuk pemantauan tekanan plantar pada aktivitas berjalan normal dan belum dioptimalkan untuk aktivitas dengan impak tinggi seperti berlari. Tekanan dinamis berulang dengan amplitudo besar saat berlari berpotensi mempercepat degradasi material piezoresistif, menurunkan akurasi pengukuran, serta mengurangi umur pakai sensor dalam penggunaan jangka panjang.
+
+Baterai LiPo 300~mAh yang digunakan memiliki siklus pengisian-pengosongan yang terbatas, umumnya 300--500 siklus sebelum kapasitas turun secara signifikan. Dengan asumsi pengisian harian, baterai diperkirakan perlu diganti setelah satu hingga satu setengah tahun pemakaian. 
+\section{Rancangan Umum Sistem}
+\label{sec:rancangan_umum}
+
+Sistem \textit{smart insole} untuk pencegahan ulkus diabetikum dirancang sebagai sistem pemantauan kesehatan terintegrasi yang terdiri dari tiga lapisan utama: lapisan akuisisi data berbasis perangkat keras \textit{insole}, lapisan pemrosesan lokal berbasis aplikasi \textit{smartphone}, dan lapisan penyimpanan serta analisis jangka panjang berbasis \textit{cloud}. Ketiga lapisan ini bekerja secara sinergis untuk menghasilkan sistem yang mampu mendeteksi risiko ulkus secara \textit{real-time}, memberikan peringatan dini kepada pengguna, serta menyediakan data historis bagi tenaga medis.
+
+Proses sistem dimulai dari pembacaan data sensor secara periodik oleh mikrokontroler ESP32-C3 yang tertanam di dalam insole. Data tekanan plantar dari lima sensor FSR, data suhu permukaan kulit dari termistor NTC, dan data kinematika kaki dari IMU MPU-6050 diakuisisi secara simultan. Data tersebut kemudian diproses menggunakan algoritma \textit{threshold-based detection} yang mengacu pada panduan klinis IWGDF. Apabila kondisi risiko terdeteksi, ESP32-C3 memicu mekanisme peringatan dalam waktu tidak lebih dari 100~ms. Seluruh data kemudian dikirimkan ke \textit{smartphone} melalui protokol BLE~5.0, di mana aplikasi Android menjalankan pemrosesan lanjutan, visualisasi \textit{heatmap}, dan sinkronisasi ke \textit{cloud backend} melalui protokol MQTT.
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan diagram blok umum sistem
+    \includegraphics[width=0.85\textwidth]{fig/revisi_sistemumum.jpg}
+    \caption{Diagram Blok Umum Sistem \textit{Smart Insole}}
+    \label{fig:block_diagram_umum}
+\end{figure}
+
+Gambar~\ref{fig:block_diagram_umum} menggambarkan arsitektur tiga lapisan sistem secara makroskopik. Lapisan perangkat keras mencakup ESP32-C3, sensor FSR, termistor NTC, dan IMU yang tertanam dalam insole. Lapisan aplikasi mencakup pemrosesan lokal, visualisasi, dan antarmuka pengguna pada \textit{smartphone} Android. Lapisan \textit{cloud} mencakup penyimpanan data jangka panjang, analisis tren, dan \textit{dashboard} untuk tenaga medis. 
+
+Dalam skenario implementasi yang lebih realistis, tenaga medis, seperti dokter atau perawat, dapat mengakses data pasien melalui \textit{dashboard} yang terhubung dengan \textit{cloud backend}, tetapi sistem ini tidak dirancang agar tenaga medis melakukan pemantauan pasien secara terus-menerus selama 24 jam. Pemantauan utama tetap dilakukan oleh pasien melalui aplikasi mobile, sedangkan tenaga medis berperan sebagai pihak rujukan ketika sistem mendeteksi adanya peningkatan risiko, seperti status ringan, \textit{alert}, atau indikasi risiko ulkus kaki diabetik. Ketika kondisi berisiko terdeteksi, aplikasi akan memberikan rekomendasi kepada pasien untuk melakukan tindak lanjut, baik melalui konsultasi daring seperti fitur \textit{chat} dengan tenaga kesehatan maupun pemeriksaan langsung ke klinik atau rumah sakit terdekat yang memiliki layanan terkait diabetes dan perawatan kaki diabetik. Dengan demikian, sistem DiabFoot Guard berfungsi sebagai alat bantu pemantauan mandiri dan skrining awal, bukan sebagai pengganti diagnosis dokter, sehingga hasil deteksi dari aplikasi tetap perlu dikonfirmasi melalui konsultasi atau pemeriksaan medis lanjutan.
+
+Sistem beroperasi dalam siklus akuisisi-deteksi-transmisi yang berjalan secara kontinu selama insole digunakan. Setiap siklus berlangsung dengan periode \textit{sampling} 20~ms untuk FSR dan NTC, serta 10~ms untuk IMU, sehingga menghasilkan frekuensi pembaruan data sebesar 50~Hz dan 100~Hz. Hasil deteksi risiko diperbarui setiap 100~ms berdasarkan nilai rata-rata bergerak dari 10 sampel terakhir. 
+
+
+%=============================================
+\section{Rancangan Perangkat Keras}
+\label{sec:rancangan_hardware}
+
+\subsection{Desain Fisik Insole}
+\label{subsec:desain_fisik}
+
+Insole dirancang untuk dapat dimasukkan langsung ke dalam alas kaki pengguna tanpa modifikasi sepatu. Dimensi insole mengikuti ukuran sepatu dewasa standar Indonesia (ukuran 38--44) dengan ketebalan total tidak melebihi 5~mm. Struktur insole terdiri dari tiga lapisan: lapisan bawah berbahan silikon medis berketebalan 2~mm sebagai bantalan dan pelindung komponen elektronik, lapisan tengah berketebalan 2~mm yang memuat array sensor dan PCB fleksibel, serta lapisan atas berketebalan 1~mm berbahan kain medis \textit{breathable} yang bersentuhan langsung dengan telapak kaki pengguna.
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan ilustrasi desain fisik insole (tampak atas dan samping)
+    \includegraphics[width=0.8\textwidth]{fig/desain_fisik_insole.png}
+    \includegraphics[width=0.5\textwidth]{fig/Kakikakibaru.png}
+    \caption{Desain Fisik \textit{Smart Insole}: (a) Tampak Atas; (b) Tampak Samping; (c) Susunan Lapisan; (d) Illustrasi pemakaian insole pada sepatu}
+    \label{fig:desain_fisik_insole}
+\end{figure}
+
+Unit pemrosesan ESP32-C3 beserta baterai LiPo 300~mAh ditempatkan pada modul terpisah yang dapat dilekatkan di sisi lateral sepatu, terhubung ke insole melalui konektor medis tipis yang fleksibel. Pemisahan ini bertujuan untuk menjaga ketebalan insole tetap minimal dan memudahkan pengisian daya tanpa harus melepas insole dari sepatu.
+
+\subsection{Penempatan Sensor}
+\label{subsec:penempatan_sensor}
+
+Penempatan sensor FSR dan termistor NTC mengacu pada peta \textit{high-pressure zones} yang telah diidentifikasi pada Subbab~\ref{subsec:high_pressure_zones} berdasarkan panduan klinis IWGDF. Sistem menggunakan \textit{array} lima titik sensor yang ditempatkan secara anatomis pada posisi-posisi berikut.
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan peta penempatan sensor di atas outline telapak kaki
+    \includegraphics[width=0.55\textwidth]{fig/peta_sensor.jpeg}
+    \caption{Peta Penempatan Sensor pada \textit{Smart Insole} (Tampak Atas Telapak Kaki)}
+    \label{fig:peta_sensor}
+\end{figure}
+
+Seperti yang ditunjukkan pada Gambar~\ref{fig:peta_sensor}, kelima titik sensor mencakup: S1 pada regio \textit{hallux} (ibu jari), S2 pada regio kepala metatarsal pertama, S3 pada regio kepala metatarsal kedua, S4 pada regio kepala metatarsal kelima, dan S5 pada regio tumit (kalkaneus). Pada setiap titik, sensor FSR dan termistor NTC ditempatkan berdampingan dalam jarak tidak lebih dari 5~mm untuk memastikan korelasi spasial yang akurat antara data tekanan dan suhu di titik anatomis yang sama.
+
+IMU MPU-6050 ditempatkan pada bagian dorsal tengah insole, di antara S4 dan S5, dengan orientasi sumbu~$z$ tegak lurus terhadap bidang insole untuk memastikan pembacaan percepatan gravitasi yang konsisten dalam kondisi berdiri tegak.
+
+\subsection{Diagram Kelistrikan}
+\label{subsec:diagram_kelistrikan}
+
+Komponen-komponen elektronik sistem \textit{smart insole} dihubungkan sesuai dengan diagram kelistrikan pada Gambar~\ref{fig:diagram_kelistrikan}.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig/skematikboarddiabfoot.jpg} 
+    \caption{Diagram Kelistrikan board Sistem \textit{Smart Insole}}
+    \label{fig:diagram_kelistrikan}
+\end{figure}
+
+Seluruh sensor FSR dan termistor NTC dihubungkan dalam konfigurasi pembagi tegangan dengan resistor referensi 10~k$\Omega$ sesuai Persamaan~(\ref{eqn:voltage_divider}), kemudian terhubung ke 12 kanal ADC~12-bit ESP32-C3. IMU MPU-6050 berkomunikasi dengan ESP32-C3 melalui antarmuka I$^2$C pada pin SDA dan SCL. Daftar komponen lengkap dan fungsinya disajikan pada Tabel~\ref{tab:komponen_hardware}.
+
+\begin{longtable}{|C{0.5cm}|L{4cm}|C{1.5cm}|L{7.5cm}|}
+    \caption{Komponen Perangkat Keras \textit{Smart Insole}}
+    \label{tab:komponen_hardware}
+    \vspace{-0.75em}\\
+    \hline
+        \textbf{No} & \textbf{Nama Komponen} & \textbf{Jumlah} & \textbf{Fungsi} \\
+    \hline
+        1 & ESP32-C3 & 1 & Mikrokontroler utama, pemrosesan data, BLE transmitter \\
+    \hline
+        2 & FSR & 5 & Sensor tekanan plantar di 5 titik anatomis \\
+    \hline
+        3 & Termistor NTC 10~k$\Omega$ & 1 & Sensor suhu permukaan kulit di 5 titik anatomis \\
+    \hline
+        4 & MPU-6050 & 1 & IMU 6-DoF untuk analisis gaya jalan \\
+    \hline
+        5 & Resistor 10~k$\Omega$ & 10 & Resistor referensi pembagi tegangan FSR dan NTC \\
+    \hline
+        6 & LiPo 300~mAh & 1 & Sumber daya utama insole \\
+    \hline
+        7 & Modul pengisi daya USB-C & 1 & Pengisian baterai LiPo \\
+    \hline
+        8 & PCB fleksibel & 1 & Substrat rangkaian tipis dan fleksibel \\
+    \hline
+        9 & LDO Regulator (Low-Dropout Regulator) & 1 & Penurun Tegangan 3.7V menjadi 3.3V \\
+    \hline
+\end{longtable}
+
+\section{Pemrosesan Data pada Mikrokontroler}
+\label{sec:pemrosesan_data_mikrokontroler}
+
+Mikrokontroler ESP32-C3 pada masing-masing insole tidak hanya berfungsi sebagai penghubung antara sensor dan aplikasi \textit{smartphone}, tetapi juga melakukan pemrosesan awal terhadap data sensor sebelum ditransmisikan melalui BLE. Pemrosesan pada mikrokontroler dirancang bersifat ringan sehingga tidak membebani perangkat dengan komputasi yang kompleks, tetapi tetap menghasilkan data dalam satuan fisik yang dapat langsung digunakan oleh aplikasi \textit{smartphone}.
+
+\subsection{Akuisisi dan Konversi Data IMU}
+\label{subsec:akuisisi_konversi_imu}
+
+Data akselerometer dan giroskop diperoleh dari sensor MPU6050 dalam bentuk nilai digital mentah (\textit{raw data}). Pada konfigurasi yang digunakan, akselerometer diatur pada rentang $\pm 2g$, sedangkan giroskop diatur pada rentang $\pm 250^\circ/\mathrm{s}$.
+
+Nilai mentah akselerometer dikonversikan menjadi satuan gravitasi menggunakan sensitivitas sebesar $16384$ LSB/$g$:
+
+\begin{equation}
+a_i = \frac{a_{i,\mathrm{raw}}}{16384}, \qquad i \in \{x,y,z\}
+\label{eq:esp_accel_conversion}
+\end{equation}
+
+sedangkan nilai mentah giroskop dikonversikan menjadi kecepatan sudut menggunakan sensitivitas sebesar $131$ LSB/($^\circ/\mathrm{s}$):
+
+\begin{equation}
+\omega_i = \frac{\omega_{i,\mathrm{raw}}-\hat{b}_{\omega,i}}{131}, \qquad i \in \{x,y,z\}
+\label{eq:esp_gyro_conversion}
+\end{equation}
+
+dengan $\hat{b}_{\omega,i}$ merupakan \textit{offset} giroskop yang diperoleh melalui proses kalibrasi awal. Cuplikan kode berikut menunjukkan implementasi akuisisi dan konversi data IMU pada ESP32-C3:
+
+\begin{lstlisting}[language=C++, breaklines=true, caption={Akuisisi dan konversi data IMU pada ESP32}, label={lst:pemrosesan_imu_esp}]
+// Pembacaan sensor
+mpu.getMotion6(
+    &ax_raw, &ay_raw, &az_raw,
+    &gx_raw, &gy_raw, &gz_raw);
+
+// Konversi akselerometer ke g
+float ax = ax_raw / 16384.0f;
+float ay = ay_raw / 16384.0f;
+float az = az_raw / 16384.0f;
+
+// Koreksi offset dan konversi giroskop ke deg/s
+float gx = (gx_raw - gxOffset) / 131.0f;
+float gy = (gy_raw - gyOffset) / 131.0f;
+float gz = (gz_raw - gzOffset) / 131.0f;
+\end{lstlisting}
+
+\subsection{Kalibrasi \textit{Offset} Giroskop}
+\label{subsec:kalibrasi_offset_gyro}
+
+Untuk mengurangi pengaruh \textit{bias} statis pada pengukuran giroskop, ESP32 melakukan kalibrasi pada saat inisialisasi sistem. Sensor harus berada dalam kondisi diam selama proses kalibrasi. Sebanyak $N=1000$ sampel dikumpulkan untuk masing-masing sumbu giroskop, kemudian nilai rata-ratanya digunakan sebagai estimasi \textit{offset}:
+
+\begin{equation}
+\hat{b}_{\omega,i} = \frac{1}{N} \sum_{k=1}^{N} \omega_{i,k,\mathrm{raw}}, \qquad i \in \{x,y,z\}
+\label{eq:esp_gyro_offset}
+\end{equation}
+
+Nilai \textit{offset} tersebut kemudian dikurangkan dari setiap pembacaan giroskop sebelum dilakukan konversi ke satuan $^\circ/\mathrm{s}$. Dengan mekanisme tersebut, kesalahan \textit{bias} pada kondisi diam dapat dikurangi sebelum data digunakan pada tahap pemrosesan berikutnya. Implementasi proses kalibrasi ditunjukkan pada cuplikan kode berikut:
+
+\begin{lstlisting}[language=C++, breaklines=true, caption={Kalibrasi offset giroskop pada ESP32}, label={lst:kalibrasi_gyro_esp}]
+void calibrateGyroscope() {
+    const int samples = 1000;
+
+    long gxSum = 0;
+    long gySum = 0;
+    long gzSum = 0;
+
+    int16_t ax, ay, az;
+    int16_t gx, gy, gz;
+
+    delay(2000);
+
+    for (int i = 0; i < samples; i++) {
+        mpu.getMotion6(&ax, &ay, &az, &gx, &gy, &gz);
+
+        gxSum += gx;
+        gySum += gy;
+        gzSum += gz;
+
+        delay(3);
+    }
+
+    gxOffset = (float)gxSum / samples;
+    gyOffset = (float)gySum / samples;
+    gzOffset = (float)gzSum / samples;
+}
+\end{lstlisting}
+
+\subsection{Konversi Data Tekanan}
+\label{subsec:konversi_tekanan_esp}
+
+Data sensor tekanan dibaca menggunakan ADC ESP32-C3 dengan resolusi 12-bit sehingga menghasilkan nilai pada rentang $0$--$4095$. Pada implementasi prototipe, pembacaan ADC di bawah nilai ambang $150$ dianggap tidak menghasilkan tekanan yang signifikan dan dikonversikan menjadi nol.
+
+Untuk nilai ADC di atas ambang tersebut, nilai tekanan dipetakan ke rentang keluaran yang digunakan oleh sistem:
+
+\begin{equation}
+P = 
+\begin{cases}
+0, & r_{\mathrm{ADC}} \leq 150, \\
+\operatorname{map}(r_{\mathrm{ADC}},150,4095,0,255), & r_{\mathrm{ADC}}>150.
+\end{cases}
+\label{eq:esp_pressure_mapping}
+\end{equation}
+
+Nilai tersebut selanjutnya dikirimkan sebagai bagian dari paket data BLE. Cuplikan kode berikut menunjukkan implementasi konversi data tekanan:
+
+\begin{lstlisting}[language=C++, breaklines=true, caption={Konversi data tekanan pada ESP32}, label={lst:pressure_esp}]
+int rfpRaw = analogRead(PIN_RFP_ADC);
+
+float tekananKPa =
+    (rfpRaw > 150)
+        ? map(rfpRaw, 150, 4095, 0, 255)
+        : 0.0;
+\end{lstlisting}
+
+\subsection{Konversi Suhu Sensor NTC}
+\label{subsec:konversi_suhu_ntc_esp}
+
+Suhu plantar diperoleh dari pembacaan sensor NTC melalui ADC. Nilai ADC terlebih dahulu dikonversikan menjadi resistansi termistor menggunakan rangkaian pembagi tegangan:
+
+\begin{equation}
+R_{\mathrm{NTC}} = \frac{R_{\mathrm{series}}}{\left(\frac{4095}{r_{\mathrm{ADC}}}\right)-1}
+\label{eq:esp_ntc_resistance}
+\end{equation}
+
+Selanjutnya, temperatur dihitung menggunakan model \textit{Beta} termistor:
+
+\begin{equation}
+T = \left[ \frac{1}{T_0} + \frac{1}{B} \ln\left( \frac{R_{\mathrm{NTC}}}{R_0} \right) \right]^{-1}
+\label{eq:esp_ntc_temperature}
+\end{equation}
+
+dengan $T_0$ merupakan temperatur nominal dalam Kelvin, $R_0$ merupakan resistansi nominal NTC, dan $B$ merupakan konstanta karakteristik termistor. Nilai temperatur kemudian dikonversikan dari Kelvin menjadi derajat Celsius. Implementasi konversi ini ditunjukkan pada cuplikan kode berikut:
+
+\begin{lstlisting}[language=C++, breaklines=true, caption={Konversi data temperatur sensor NTC pada ESP32}, label={lst:temperature_esp}]
+int ntcRaw = analogRead(PIN_PTC_ADC);
+
+float resistance =
+    SERIES_RESISTOR /
+    ((4095.0 / ntcRaw) - 1.0);
+
+float steinhart =
+    log(resistance / NOMINAL_RESISTANCE);
+
+steinhart /= B_COEFFICIENT;
+steinhart +=
+    1.0 / (NOMINAL_TEMPERATURE + 273.15);
+
+float suhuCelsius =
+    (1.0 / steinhart) - 273.15;
+\end{lstlisting}
+
+\subsection{Pembentukan Paket Data BLE}
+\label{subsec:pembentukan_paket_ble}
+
+Setelah seluruh data sensor dikonversikan ke dalam satuan yang digunakan sistem, ESP32 membentuk satu paket data dalam format \textit{Comma-Separated Values} (CSV). Urutan data yang dikirimkan adalah:
+
+\begin{equation}
+\mathrm{Data} = [a_x,a_y,a_z,\omega_x,\omega_y,\omega_z,P,T]
+\label{eq:esp_ble_payload}
+\end{equation}
+
+Paket tersebut kemudian dikirimkan melalui BLE menggunakan karakteristik GATT dengan mekanisme \textit{Notify}. Cuplikan kode berikut menunjukkan proses pembentukan dan pengiriman paket data:
+
+\begin{lstlisting}[language=C++, breaklines=true, caption={Pembentukan dan pengiriman paket data BLE pada ESP32}, label={lst:ble_payload_esp}]
+String dataString =
+    String(ax, 3) + "," +
+    String(ay, 3) + "," +
+    String(az, 3) + "," +
+    String(gx, 2) + "," +
+    String(gy, 2) + "," +
+    String(gz, 2) + "," +
+    String(tekananKPa, 1) + "," +
+    String(suhuCelsius, 1);
+
+if (deviceConnected) {
+    pCharacteristic->setValue(dataString.c_str());
+    pCharacteristic->notify();
+}
+\end{lstlisting}
+
+Dengan demikian, ESP32 berfungsi sebagai lapisan \textit{edge preprocessing} yang melakukan akuisisi, kalibrasi, konversi satuan, serta pembentukan paket sebelum data diteruskan ke aplikasi \textit{smartphone}.
+
+%=============================================
+\section{Rancangan Algoritma}
+\label{sec:rancangan_algoritma}
+Gambar \ref{fig:algoritma_umum} menunjukkan mekanisme pengambilan keputusan utama yang menentukan fungsi operasional insole berdasarkan kondisi termal pengguna.
+
+Sistem secara kontinu memantau perbedaan suhu bilateral antara kaki kiri dan kaki kanan terhadap ambang klinis sebesar $2.2^\circ C$. Apabila perbedaan suhu melebihi ambang tersebut selama minimal dua hari berturut-turut, sistem menganggap terdapat indikasi inflamasi lokal yang berpotensi menjadi tanda awal pembentukan ulkus.
+
+Dalam kondisi ini, insole beroperasi pada mode \textit{early detection}, yaitu dengan mengaktifkan algoritma penilaian risiko yang menggabungkan parameter termal dan biomekanik. Hasil analisis digunakan untuk menghasilkan pembaruan tingkat risiko serta notifikasi peringatan kepada pengguna.
+
+Sebaliknya, apabila kondisi peningkatan suhu tidak terpenuhi, sistem beroperasi pada mode \textit{pressure offloading}. Pada mode ini, data IMU digunakan untuk memvalidasi aktivitas berjalan, kemudian parameter tekanan plantar dievaluasi untuk mendeteksi adanya beban mekanik yang berlebihan pada telapak kaki. Jika nilai \textit{Peak Plantar Pressure} (PPP) melebihi ambang yang ditentukan, sistem memberikan notifikasi tekanan tinggi sehingga pengguna dapat melakukan penyesuaian aktivitas atau distribusi beban kaki.
+
+Dengan pendekatan ini, sistem memiliki dua fungsi utama yang saling melengkapi. Pada kondisi normal, insole berperan sebagai alat pemantauan tekanan untuk mencegah akumulasi beban mekanik berlebih (\textit{pressure offloading}). Ketika terdeteksi indikasi inflamasi berdasarkan peningkatan suhu yang persisten, sistem beralih menjadi alat deteksi dini risiko ulkus dengan mengintegrasikan informasi tekanan dan temperatur untuk memberikan peringatan yang lebih komprehensif.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig/Ch08_Algoritma Fungsi Umum.jpg}
+    \caption{Algoritma Fungsi Umum}
+    \label{fig:algoritma_umum}
+\end{figure}
+
+
+\subsection{Algoritma Akuisisi}
+\label{subsec:algoritma_preproses}
+
+Gambar \ref{fig:akuisisi_data} menunjukkan alur akuisisi dan pemrosesan data dari seluruh sensor yang digunakan dalam sistem, yaitu sensor tekanan FSR, sensor suhu NTC, dan sensor inersia MPU6050. Pada tahap akuisisi, ESP32-C3 membaca 6 kanal ADC (5~FSR + 1~NTC) dengan periode $T_s = 1$~s untuk suhu dan $T_s = 20$~ms untuk tekanan, serta membaca data IMU melalui I$^2$C dengan periode $T_s = 10$~ms.
+
+Setiap sensor menghasilkan data mentah yang terlebih dahulu diakuisisi oleh mikrokontroler. Data tersebut kemudian melalui tahap konversi dan kalibrasi untuk mengubah nilai pembacaan sensor menjadi besaran fisik yang dapat digunakan dalam proses analisis.
+
+Pada sensor FSR, data ADC dikonversi menjadi nilai tekanan plantar dalam satuan kPa. Hasil ini digunakan untuk menghitung parameter biomekanik seperti \textit{Peak Plantar Pressure} (PPP), \textit{Pressure-Time Integral} (PTI), dan distribusi tekanan kaki.
+
+Pada sensor suhu NTC, data ADC diproses menjadi nilai temperatur dalam satuan derajat Celsius. Data suhu dari kedua kaki kemudian digunakan untuk menghitung perbedaan suhu bilateral sebagai indikator kondisi termal jaringan.
+
+Sementara itu, data mentah dari MPU6050 diproses melalui tahapan kalibrasi dan penyaringan sinyal untuk menghasilkan informasi percepatan dan kecepatan sudut yang lebih stabil. Data tersebut digunakan untuk mendeteksi aktivitas berjalan dan menentukan fase gait melalui algoritma \textit{Finite State Machine} (FSM).
+
+Hasil akhir dari proses ini berupa parameter tekanan, suhu, percepatan, dan kecepatan sudut yang telah dikalibrasi serta siap digunakan pada tahap ekstraksi fitur dan penilaian risiko ulkus kaki diabetes.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig/Ch08_Algoritma Akuisisi.jpg}
+    \caption{Akuisisi Data}
+    \label{fig:akuisisi_data}
+\end{figure}
+
+
+\subsection{Ekstraksi Parameter Suhu}
+
+Gambar \ref{fig:thermal_processing} menunjukkan alur pemrosesan data suhu bilateral yang digunakan untuk mendeteksi peningkatan temperatur lokal sebagai indikator dini inflamasi maupun pembentukan ulkus kaki diabetes. Pendekatan bilateral dipilih karena memungkinkan perbandingan kondisi termal antara kaki kiri dan kaki kanan pada waktu yang sama.
+
+Sistem memperoleh data suhu dari dua buah sensor yang ditempatkan pada insole kaki kiri dan kaki kanan. Kedua sensor melakukan pengukuran secara periodik dan mengirimkan data ke unit pemrosesan melalui komunikasi nirkabel.
+
+Karena kedua perangkat mengirimkan data secara independen, diperlukan proses sinkronisasi sebelum dilakukan analisis lebih lanjut.
+
+Langkah pertama dalam pengolahan data adalah sinkronisasi \textit{timestamp}. Proses ini bertujuan untuk memastikan bahwa data suhu yang dibandingkan berasal dari waktu pengukuran yang sama.
+
+Apabila selisih waktu antar sampel masih berada dalam rentang toleransi yang ditentukan, maka pasangan data dianggap valid dan dapat digunakan untuk analisis. Sebaliknya, apabila sinkronisasi gagal dilakukan, sampel tersebut ditandai sebagai \textit{gap} dan dilewati agar tidak memengaruhi hasil perhitungan.
+
+Tahap ini penting mengingat komunikasi Bluetooth Low Energy (BLE) dapat mengalami \textit{jitter} maupun keterlambatan transmisi yang menyebabkan data kedua kaki tidak selalu diterima secara bersamaan.
+
+Setelah sinkronisasi berhasil dilakukan, sistem menghitung perbedaan suhu bilateral menggunakan persamaan
+
+\[
+\Delta T
+=
+\left|
+T_{left}
+-
+T_{right}
+\right|.
+\]
+
+Nilai absolut digunakan karena yang menjadi perhatian adalah besar perbedaan suhu antara kedua kaki, bukan arah perbedaannya.
+
+Peningkatan nilai $\Delta T$ dapat mengindikasikan adanya inflamasi lokal, peningkatan aktivitas metabolik jaringan, atau perubahan biomekanik yang berpotensi berkembang menjadi ulkus.
+
+Nilai $\Delta T$ yang diperoleh pada setiap pengukuran kemudian dikumpulkan sepanjang hari. Akumulasi data harian bertujuan untuk mengurangi pengaruh fluktuasi sesaat akibat perubahan lingkungan maupun gangguan pengukuran.
+
+Dengan mengamati tren harian, sistem dapat menghasilkan estimasi kondisi termal yang lebih stabil dibandingkan hanya menggunakan satu pengukuran tunggal.
+
+Pada akhir periode pengamatan, sistem melakukan ekstraksi fitur statistik dari kumpulan data $\Delta T$ yang telah diperoleh selama satu hari. Beberapa fitur yang dapat dihitung meliputi:
+
+\begin{itemize}
+    \item nilai rata-rata perbedaan suhu,
+    \item nilai maksimum perbedaan suhu,
+    \item persentase sampel yang melebihi ambang klinis,
+    \item durasi kejadian peningkatan suhu.
+\end{itemize}
+
+Selain itu, dilakukan evaluasi terhadap ambang klinis yang umum digunakan pada pemantauan kaki diabetik,
+
+\[
+\Delta T \geq 2.2^\circ C.
+\]
+
+Apabila perbedaan suhu bilateral secara konsisten melampaui nilai tersebut, maka kondisi tersebut dapat dianggap sebagai indikasi awal inflamasi jaringan dan peningkatan risiko pembentukan ulkus.
+
+Fitur-fitur yang dihasilkan dari proses ini selanjutnya digunakan sebagai masukan pada modul penilaian risiko untuk dikombinasikan dengan parameter tekanan plantar sehingga diperoleh estimasi risiko ulkus yang lebih komprehensif.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig/Ch08_Ekstraksi Suhu.jpg}
+    \caption{Ekstraksi Parameter Suhu}
+    \label{fig:thermal_processing}
+\end{figure}
+
+\subsubsection{Mitigasi Drift dan Kalibrasi Per-Individual Sensor NTC}
+
+Karakteristik resistansi--suhu (R--T) NTC bersifat non-linear dan terdapat variasi karakteristik antar-unit akibat toleransi manufaktur. Variasi tersebut dapat menghasilkan perbedaan pembacaan suhu antar-sensor meskipun sensor berada pada kondisi termal yang sama. Kondisi ini perlu diperhatikan karena algoritma deteksi risiko menggunakan perbedaan suhu bilateral (\textit{temperature asymmetry}) sebagai salah satu parameter, sehingga perbedaan karakteristik antar-sensor berpotensi memberikan kontribusi terhadap nilai asimetri yang terukur. Oleh karena itu, setiap NTC dikalibrasi secara individual terhadap sensor atau instrumen suhu referensi. Konversi resistansi menjadi suhu dilakukan menggunakan model karakteristik NTC yang sesuai, sedangkan hasil pengukuran selanjutnya dapat diberikan koreksi per-\textit{channel} berdasarkan hasil kalibrasi. Untuk implementasi yang sederhana, kalibrasi satu titik dapat digunakan untuk mengoreksi \textit{offset} pada rentang suhu operasi yang menjadi perhatian. Apabila diperlukan koreksi terhadap perbedaan sensitivitas pada rentang suhu yang lebih luas, kalibrasi dua titik dapat digunakan untuk memperoleh koreksi linear terhadap \textit{offset} dan \textit{gain}. Kalibrasi dilakukan menggunakan \textit{water bath} atau sumber suhu referensi pada kondisi termal yang terkontrol, sedangkan koefisien koreksi masing-masing sensor disimpan pada firmware dan diterapkan pada hasil pembacaan sensor.
+
+Dalam penggunaan jangka panjang, karakteristik NTC dapat berubah akibat penuaan material dan siklus termal. Oleh karena itu, mitigasi drift dilakukan terutama melalui pemeriksaan dan kalibrasi ulang secara berkala, terutama apabila ditemukan penyimpangan pembacaan yang konsisten dibandingkan sumber suhu referensi. Data pemantauan bilateral dapat digunakan sebagai informasi tambahan untuk mengidentifikasi perubahan pola pengukuran yang perlu diperiksa lebih lanjut, tetapi perubahan tersebut tidak secara langsung dianggap sebagai bukti terjadinya drift sensor karena dapat pula dipengaruhi oleh variasi fisiologis maupun kondisi lingkungan. Dengan demikian, kalibrasi individual digunakan untuk mengurangi perbedaan karakteristik antar-sensor, sedangkan kalibrasi ulang berkala digunakan sebagai langkah mitigasi terhadap kemungkinan drift jangka panjang.
+
+\subsubsection{Eliminasi \textit{Coupling} Suhu Lingkungan dan Isolasi Termal}
+
+Suhu plantar terukur oleh NTC dipengaruhi oleh sumber panas eksternal di luar aktivitas metabolik jaringan: suhu udara ambien, mikroklimat dalam sepatu (dipengaruhi ventilasi dan bahan alas kaki), serta panas gesekan (\textit{frictional heating}) akibat aktivitas gait. Karena faktor-faktor ini bersifat sistemik terhadap kedua kaki dalam kondisi penggunaan normal, penggunaan suhu absolut sebagai basis pengambilan keputusan klinis berisiko menghasilkan \textit{false alarm} akibat perubahan lingkungan yang tidak berkaitan dengan patofisiologi kaki diabetik.
+
+Pendekatan yang telah diadopsi pada algoritma adalah perbandingan suhu \textit{relatif terhadap kaki kontralateral}, bukan terhadap ambang absolut tetap yang mengeliminasi \textit{confounding} tersebut. Karena kedua kaki pasien terpapar mikroklimat sepatu dan suhu lingkungan yang secara praktis identik pada satu sesi pemakaian. Prinsip ini konsisten dengan literatur klinis yang mendefinisikan ambang inflamasi berdasarkan selisih suhu relatif antar-kaki kontralateral, bukan nilai mutlak \cite{iwgdf_guidelines_2023}.
+
+Meskipun perbandingan bilateral mengeliminasi sebagian besar bias sistematis dari lingkungan, isolasi termal fisik tetap direkomendasikan untuk menekan komponen \textit{noise} varians pengukuran yang bersifat asimetris dan cepat berfluktuasi (misalnya kontak permukaan panas sesaat pada satu sisi kaki saja), yang tidak serta-merta termanifestasi simetris pada kaki pasangannya sehingga tetap dapat mendistorsi sinyal $\Delta T$. Solusi praktis yang telah diterapkan antara lain menempatkan elemen NTC pada lapisan tengah insole (di antara lapisan kontak-kulit dan lapisan struktural bawah) serta penyesuaian laju \textit{sampling} $\Delta T$ terhadap laju waktu termal jaringan, yang jauh lebih lambat dibanding sinyal tekanan (orde detik vs. milidetik) yang diambil pada kondisi \textit{steady-state} setelah beberapa menit pemakaian untuk menghindari transien akibat perbedaan suhu awal insole dan kulit.
+
+
+\subsection{Ekstraksi Parameter Tekanan dengan FSM}
+
+Gambar \ref{fig:fsm_gait} menunjukkan rancangan \textit{Finite State Machine} (FSM) yang digunakan untuk mengidentifikasi fase gait serta mengekstraksi parameter tekanan plantar secara otomatis selama pengguna berjalan. FSM dipilih karena mampu merepresentasikan perubahan fase gait sebagai serangkaian keadaan (\textit{state}) yang saling terhubung melalui kondisi transisi tertentu.
+
+FSM terdiri atas lima \textit{state} utama, yaitu \textit{Idle}, \textit{Heel Strike}, \textit{Stance}, \textit{Toe Off}, dan \textit{Swing}. Setiap \textit{state} merepresentasikan fase tertentu dalam satu siklus langkah dan digunakan untuk menentukan kapan parameter tekanan perlu dihitung maupun disimpan.
+
+\textit{State Idle} merupakan kondisi ketika kaki tidak memberikan tekanan yang signifikan terhadap insole. Kondisi ini ditandai dengan tekanan total yang rendah,
+
+\[
+P_{total} < 30 \ \text{kPa}
+\]
+
+serta data akselerometer yang menunjukkan tidak adanya aktivitas berjalan. State ini berfungsi sebagai kondisi awal sistem maupun kondisi akhir setelah satu siklus langkah selesai.
+
+Transisi menuju \textit{Heel Strike} terjadi ketika tumit pertama kali menyentuh permukaan lantai. Kondisi ini dideteksi menggunakan kombinasi sensor tekanan dan IMU, yaitu ketika tekanan pada area tumit memenuhi
+
+\[
+P_{rear} \geq 150 \ \text{kPa}
+\]
+
+dan akselerasi vertikal mengalami lonjakan
+
+\[
+a_z > 15 \ \text{m/s}^2.
+\]
+
+Kondisi tersebut menunjukkan adanya impak awal kontak kaki dengan permukaan. Pada state ini sistem melakukan \textit{reset} akumulator parameter dan memulai pencatatan waktu untuk satu siklus langkah baru.
+
+\textit{State Stance} merepresentasikan fase ketika sebagian besar telapak kaki berada dalam kontak dengan permukaan dan menopang berat badan pengguna. Transisi menuju state ini terjadi ketika tekanan total telah melebihi nilai ambang dan kecepatan sudut kaki mendekati nol sehingga posisi \textit{foot-flat} dapat dikonfirmasi.
+
+Selama fase ini dilakukan ekstraksi dua parameter tekanan utama, yaitu \textit{Peak Plantar Pressure} (PPP) dan \textit{Pressure-Time Integral} (PTI).
+
+PPP dihitung sebagai nilai tekanan maksimum yang muncul selama fase stance,
+\[
+PPP = \max(P).
+\]
+Sementara itu PTI dihitung sebagai akumulasi tekanan terhadap waktu selama kaki menapak,
+\[
+PTI = \int P(t)\,dt.
+\]
+Pada implementasi digital, integral tersebut dihitung menggunakan penjumlahan diskrit terhadap sampel tekanan yang diperoleh dari sensor.
+
+\textit{State Toe Off} menunjukkan fase pelepasan kaki dari permukaan. Transisi menuju state ini terjadi ketika tekanan pada area tumit menurun secara signifikan, tekanan pada area forefoot menjadi dominan, dan sensor giroskop mendeteksi rotasi kaki yang sesuai dengan gerakan dorongan akhir.
+
+Pada state ini sistem menyimpan parameter yang telah diekstraksi selama satu siklus langkah, yaitu PPP, PTI, serta rasio distribusi tekanan forefoot terhadap rearfoot. Rasio tersebut dihitung menggunakan persamaan
+\[
+\rho_{FR}
+=
+\frac{P_{forefoot}}
+{P_{rearfoot}}.
+\]
+Parameter ini digunakan untuk mengidentifikasi redistribusi tekanan yang tidak normal pada telapak kaki.
+
+\textit{State Swing} merupakan fase ketika kaki berada di udara dan tidak lagi bersentuhan dengan permukaan. Kondisi ini ditandai oleh
+\[
+P_{total} < 30 \ \text{kPa}
+\]
+serta pola percepatan yang sesuai dengan gerakan ayunan kaki. Pada fase ini tekanan dianggap bernilai nol dan sistem menunggu terjadinya \textit{heel strike} berikutnya untuk memulai siklus langkah baru.
+
+Diagram juga mencakup mekanisme penanganan kesalahan (\textit{error handling}) untuk mengatasi kemungkinan kehilangan data sensor maupun gangguan komunikasi. Apabila terjadi \textit{sensor dropout}, sistem akan kembali ke state \textit{Idle} sehingga data yang tidak valid tidak memengaruhi proses ekstraksi parameter gait.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig/Ch08_FSM dan Ekstraksi Tekanan.jpg}
+    \caption{FSM dan Ekstraksi Tekanan}
+    \label{fig:fsm_gait}
+\end{figure}
+
+\subsection{Algoritma Deteksi Risiko Berlapis}
+\label{subsec:algoritma_deteksi}
+
+Gambar \ref{fig:risk_algorithm} menunjukkan alur penilaian risiko yang digunakan untuk mengintegrasikan parameter biomekanik dan termal menjadi suatu tingkat risiko yang mudah diinterpretasikan oleh pengguna.
+
+Algoritma menerima masukan berupa parameter tekanan plantar hasil ekstraksi gait, yaitu \textit{Peak Plantar Pressure} (PPP), \textit{Pressure-Time Integral} (PTI), dan rasio distribusi tekanan forefoot terhadap rearfoot. Selain itu, sistem juga menerima parameter termal berupa perbedaan suhu bilateral antar kaki. 
+
+Proses penilaian risiko dilakukan secara bertingkat (\textit{multi-layer assessment}). Pada tahap pertama, setiap parameter biomekanik dievaluasi terhadap nilai referensi klinis untuk menentukan apakah terdapat indikasi peningkatan risiko akibat tekanan mekanik yang berlebihan. Hasil evaluasi tersebut kemudian digabungkan menjadi satu indikator risiko mekanik.
+
+Tahap berikutnya melakukan perhitungan skor risiko menggunakan kombinasi parameter tekanan dan parameter termal. Setiap parameter dinormalisasi terhadap nilai referensinya sehingga dapat dibandingkan dalam skala yang sama. Selanjutnya, skor tekanan dan skor termal digabungkan untuk menghasilkan skor risiko keseluruhan yang merepresentasikan kondisi pengguna secara lebih komprehensif.
+
+Pada tahap akhir, sistem mengelompokkan hasil penilaian ke dalam beberapa tingkat peringatan. Tingkat risiko ditentukan berdasarkan kombinasi indikator mekanik dan skor risiko keseluruhan. Semakin banyak parameter yang mendekati atau melampaui nilai referensi klinis, semakin tinggi tingkat peringatan yang diberikan.
+
+Hasil akhir algoritma berupa pembaruan tingkat risiko dan notifikasi yang ditampilkan pada dashboard pemantauan. Dengan pendekatan bertingkat ini, sistem tidak hanya mempertimbangkan satu parameter secara terpisah, tetapi juga menggabungkan informasi tekanan dan temperatur untuk memberikan estimasi risiko yang lebih menyeluruh terhadap kemungkinan terjadinya ulkus kaki diabetes.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{fig/Ch08_Diagram Sistem Risiko Lapis.png}
+    \caption{Diagram Sistem Risiko}
+    \label{fig:risk_algorithm}
+\end{figure}
+
+
+
+%=============================================
+\section{Alur Komunikasi}
+\label{sec:alur_komunikasi}
+
+\subsection{Alur Komunikasi BLE: Insole ke \textit{Smartphone}}
+\label{subsec:alur_ble}
+
+Komunikasi antara ESP32-C3 di dalam insole dan aplikasi Android di \textit{smartphone} menggunakan protokol BLE~5.0 dengan arsitektur GATT. Sistem mendukung koneksi simultan dari dua insole (kaki kiri dan kanan) pada satu \textit{smartphone} yang sama.
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan diagram alur komunikasi BLE
+    \includegraphics[width=0.75\textwidth]{fig/alur_ble.png}
+    \caption{Alur Komunikasi BLE antara Insole dan \textit{Smartphone}}
+    \label{fig:alur_ble}
+\end{figure}
+
+Seperti ditunjukkan pada Gambar~\ref{fig:alur_ble}, setiap insole mengiklankan keberadaannya pada kanal BLE 37, 38, dan 39 dengan interval \textit{advertising} 100~ms. Aplikasi Android berperan sebagai \textit{central} yang melakukan pemindaian dan menginisiasi koneksi ke kedua insole secara berurutan. Setelah koneksi terbentuk, \textit{connection interval} dikonfigurasi pada $T_{conn} = 50$~ms, menghasilkan laju transmisi efektif 20 paket per detik per insole.
+
+Data dikirimkan dalam format paket \textit{string} CSV melalui mekanisme GATT \textit{Notify} dengan struktur sebagai berikut.
+
+\begin{longtable}{|C{2cm}|C{2.5cm}|C{2cm}|L{7.5cm}|}
+    \caption{Struktur Paket Data BLE Berbasis String CSV}
+    \label{tab:struktur_paket_ble}
+    \vspace{-0.75em}\\
+    \hline
+        \textbf{Urutan} & \textbf{Field} & \textbf{Tipe Data} & \textbf{Keterangan} \\
+    \hline
+        1 & Timestamp & \texttt{String} & Waktu pencatatan data (ms / epoch) \\
+    \hline
+        2 & Accel X & \texttt{String} & Akselerasi sumbu X (g, contoh: 0.092, format 3 desimal) \\
+    \hline
+        3 & Accel Y & \texttt{String} & Akselerasi sumbu Y (g, contoh: -0.000, format 3 desimal) \\
+    \hline
+        4 & Accel Z & \texttt{String} & Akselerasi sumbu Z (g, contoh: -1.013, format 3 desimal) \\
+    \hline
+        5 & Gyro X & \texttt{String} & Kecepatan sudut sumbu X (°/s, contoh: 0.01, format 2 desimal) \\
+    \hline
+        6 & Gyro Y & \texttt{String} & Kecepatan sudut sumbu Y (°/s, contoh: 0.01, format 2 desimal) \\
+    \hline
+        7 & Gyro Z & \texttt{String} & Kecepatan sudut sumbu Z (°/s, contoh: -0.01, format 2 desimal) \\
+    \hline
+        8 & Pressure 1 & \texttt{String} & Tekanan pada zona Hallux (kPa, contoh: 14.0, format 1 desimal) \\
+    \hline
+        9 & Pressure 2 & \texttt{String} & Tekanan pada zona Metatarsal 1 (kPa, contoh: 23.1, format 1 desimal) \\
+    \hline
+        10 & Pressure 3 & \texttt{String} & Tekanan pada zona Metatarsal 3 (kPa, contoh: 45.2, format 1 desimal) \\
+    \hline
+        11 & Pressure 4 & \texttt{String} & Tekanan pada zona Metatarsal 5 (kPa, contoh: 12.0, format 1 desimal) \\
+    \hline
+        12 & Pressure 5 & \texttt{String} & Tekanan pada zona Calcaneus (kPa, contoh: 67.3, format 1 desimal) \\
+    \hline
+        13 & NTC & \texttt{String} & Suhu plantar (\textdegree C, contoh: 18.5, format 1 desimal) \\
+    \hline
+\end{longtable}
+
+Format \textit{string} CSV dipilih untuk kemudahan \textit{debugging} pada fase prototipe. Dengan panjang paket sekitar 80--100 \textit{byte}, nilai ini masih berada dalam batas MTU 251 \textit{byte} yang didukung oleh BLE~5.0 \textit{Data Length Extension} (DLE), sehingga tidak terjadi fragmentasi paket.
+
+\subsection{Alur Pemrosesan \textit{Alert} dan Pengiriman Data ke \textit{Cloud}}
+\label{subsec:alur_mqtt}
+
+Alert risiko diproses secara lokal di aplikasi Android menggunakan logika
+\textit{threshold} berbasis panduan IWGDF, tanpa ketergantungan terhadap
+koneksi internet. Notifikasi dikirimkan langsung kepada pasien melalui
+Android \textit{Notification Manager} sehingga dapat memberikan respons
+secara langsung ketika kondisi risiko terdeteksi. Data sesi diagregasi secara
+lokal dan dikirimkan ke Supabase melalui HTTPS REST API setelah sesi berjalan
+selesai. Data rekaman sesi dalam format CSV atau JSON juga dapat diunggah
+melalui koneksi HTTPS dan disimpan sementara pada Redis untuk mendukung
+pengelolaan data sesi. Informasi ringkasan sesi dan \textit{alert} yang
+tersimpan pada Supabase selanjutnya dapat digunakan oleh \textit{doctor
+dashboard} untuk menampilkan riwayat dan kondisi risiko pasien.
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan diagram alur: threshold processing lokal -> notifikasi lokal & agregasi sesi -> HTTPS REST ke Supabase -> FastAPI weekly analytics -> doctor dashboard
+    \includegraphics[width=0.80\textwidth]{fig/alur_notifikasi.png}
+    \caption{Alur Pemrosesan \textit{Alert} Lokal dan Pengiriman Data Sesi ke \textit{Cloud Backend}}
+    \label{fig:alur_mqtt}
+\end{figure}
+
+Pendekatan ini menghilangkan kebutuhan koneksi \textit{real-time} ke \textit{cloud} untuk deteksi risiko, mengurangi konsumsi baterai \textit{smartphone}, dan menyederhanakan arsitektur \textit{backend} karena tidak lagi memerlukan \textit{message broker}.
+
+
+%=============================================
+\section{Aplikasi Mobile}
+\label{sec:bab4_aplikasi_mobile}
+
+\subsection{\textit{Use Case} Aplikasi Mobile}
+\label{subsec:use_case}
+
+Aplikasi Android dikembangkan menggunakan bahasa pemrograman Kotlin. Sistem ini melibatkan dua aktor utama, yaitu \textbf{pasien} (penderita DM yang menggunakan insole) dan \textbf{tenaga medis/keluarga} (yang memantau kondisi pasien melalui \textit{dashboard}).
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan use case diagram aplikasi mobile
+    \includegraphics[width=0.75\textwidth]{fig/use_case_aplikasi.png}
+    \caption{\textit{Use Case Diagram} Aplikasi Mobile \textit{Smart Insole}}
+    \label{fig:use_case_aplikasi}
+\end{figure}
+
+Seperti ditunjukkan pada Gambar~\ref{fig:use_case_aplikasi}, aktor \textbf{pasien} dapat melakukan koneksi insole melalui BLE (\textit{pairing}), memantau \textit{heatmap} tekanan plantar \textit{real-time}, melihat riwayat sesi harian, menerima notifikasi peringatan risiko, mengatur profil dan kontak tenaga medis, serta mengunduh laporan sesi. Aktor \textbf{tenaga medis/keluarga} dapat memantau kondisi pasien melalui \textit{dashboard} web yang diakses dari \textit{cloud backend}.
+
+\subsection{\textit{Workflow} Aplikasi Mobile}
+\label{subsec:workflow_aplikasi}
+
+Alur aplikasi dimulai dari halaman \textit{onboarding} yang mengarahkan pengguna ke proses registrasi atau \textit{login}. Setelah autentikasi berhasil, pengguna diarahkan ke halaman utama yang terdiri dari empat sub-menu: \textit{Home}, \textit{Monitor}, \textit{History}, dan \textit{Settings}.
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan flowchart keseluruhan aplikasi mobile
+    \includegraphics[width=0.85\textwidth]{fig/flowchart_aplikasi.png}
+    \caption{\textit{Flowchart} Aplikasi Mobile \textit{Smart Insole}}
+    \label{fig:flowchart_aplikasi}
+\end{figure}
+
+Sub-menu \textbf{Home} menampilkan status koneksi insole, level baterai, skor risiko harian terakhir, dan ringkasan aktivitas berjalan. Sub-menu \textbf{Monitor} menampilkan \textit{heatmap} tekanan plantar \textit{real-time}, grafik tren suhu bilateral, dan sudut pergelangan kaki. Sub-menu \textbf{History} menampilkan empat kategori tren klinis mingguan yang dapat diakses pasien dan dilaporkan ke dokter:
+\begin{enumerate}
+    \item \textbf{Tren Suhu Asimetri} --- perbandingan profil termal bilateral minggu ini vs minggu lalu untuk deteksi inflamasi subdermal, dengan rata-rata \textit{lead time} 41 hari sebelum ulkus terbentuk;
+    \item \textbf{Zona Tekanan Konsisten Tinggi} --- identifikasi zona anatomis yang berada dalam kondisi tekanan berlebih selama lebih dari 40\% durasi penggunaan harian sebagai panduan modifikasi ortosis;
+    \item \textbf{Evaluasi Pola Berjalan} --- skor \textit{gait} mingguan berbasis metrik IMU (kecepatan berjalan, \textit{cadence}, \textit{step time}) untuk mendeteksi perburukan neuropati sebelum gejala klinis muncul;
+    \item \textbf{Riwayat Alert} --- frekuensi dan distribusi waktu pemicuan peringatan sebagai indikator kepatuhan \textit{offloading} pasien.
+\end{enumerate}
+Sub-menu \textbf{Settings} memungkinkan pengguna mengatur profil, kontak tenaga medis, dan preferensi notifikasi.
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan flowchart sub-menu Monitor (heatmap + alert)
+    \includegraphics[width=0.70\textwidth]{fig/flowchart_monitor.png}
+    \caption{\textit{Flowchart} Sub-Menu \textit{Monitor} Aplikasi Mobile}
+    \label{fig:flowchart_monitor}
+\end{figure}
+
+\subsection{Rancangan Desain Antarmuka}
+\label{subsec:desain_antarmuka}
+
+Antarmuka aplikasi dirancang menggunakan prinsip \textit{mobile-first design} dengan palet warna utama biru medis (\#1E6FD9) untuk menciptakan kesan profesional dan terpercaya. Desain \textit{mockup} aplikasi dibuat menggunakan Figma sebagai prototipe produk final.
+
+\begin{figure}[!ht]
+    \centering
+    % Ganti dengan mockup UI: halaman Home, Monitor (heatmap), Alert, dan History (4 trend cards)
+    \includegraphics[width=0.90\textwidth]{fig/mockup_aplikasi.png}
+    \caption{Rancangan Antarmuka Aplikasi Mobile: (a) \textit{Home}; (b) \textit{Heatmap Monitor}; (c) \textit{Alert} Risiko}
+    \label{fig:mockup_aplikasi}
+\end{figure}
+
+Fitur kritis dalam antarmuka adalah visualisasi \textit{heatmap} tekanan plantar yang menggunakan pendekatan \textit{Radial Basis Function} (RBF) dengan \textit{anatomical zone weighting} --- setiap sensor dipetakan ke zona anatomis spesifik (hallux, metatarsal 1/3/5, calcaneus) dengan bobot distribusi berbasis literatur \textit{gait}, menghasilkan representasi visual tekanan yang intuitif secara klinis. Pendekatan ini dipilih karena posisi kelima sensor tidak membentuk \textit{grid} reguler, sehingga interpolasi bilinear tidak \textit{applicable} untuk konfigurasi sensor \textit{scattered} ini. Zona tekanan rendah ditampilkan dalam warna biru, zona tekanan sedang dalam warna kuning, dan zona tekanan tinggi di atas \textit{threshold} dalam warna merah disertai animasi berkedip sebagai penanda visual peringatan. Antarmuka \textit{alert} menampilkan informasi titik anatomis yang berisiko, nilai tekanan atau asimetri suhu terukur, rekomendasi tindakan berdasarkan panduan IWGDF, dan tombol konfirmasi yang mencatat waktu respons pengguna untuk keperluan analisis klinis.
+
+
+%=============================================
+\section{Rancangan \textit{Cloud Backend}}
+\label{sec:rancangan_cloud}
+
+\textit{Cloud backend} pada sistem \textit{Smart Insole} berfungsi terutama sebagai lapisan penyimpanan, sinkronisasi, dan penyedia akses data bagi tenaga medis, sedangkan pemrosesan utama data sensor dilakukan pada aplikasi \textit{mobile}. Data mentah yang diterima dari \textit{smart insole} melalui BLE diproses secara lokal oleh komponen \textit{BLE Manager} dan \textit{alert logic} yang berjalan pada \textit{background process} aplikasi. Hasil pemrosesan tersebut kemudian disimpan sementara pada \textit{Local Room Database} sebelum disinkronisasikan ke layanan \textit{cloud}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.80\textwidth]{fig/arsitektur_cloud.png}
+\caption{Arsitektur \textit{Cloud Backend} Sistem \textit{Smart Insole}}
+\label{fig:arsitektur_cloud}
+\end{figure}
+
+Arsitektur \textit{cloud backend} terdiri dari Supabase dan Redis dengan fungsi yang berbeda. Supabase digunakan sebagai layanan penyimpanan dan pengelolaan data hasil pemrosesan, meliputi autentikasi pengguna, pengelolaan profil, penyimpanan ringkasan sesi, serta penyimpanan data \textit{alert}. Data ringkasan sesi yang telah dihasilkan oleh aplikasi \textit{mobile} dikirimkan ke Supabase melalui HTTPS REST API sehingga dapat diakses oleh komponen sistem lain, khususnya \textit{dashboard} tenaga medis. Sementara itu, Redis digunakan sebagai media penyimpanan sementara untuk data rekaman sesi dalam format CSV atau JSON yang berukuran lebih besar dan tidak digunakan sebagai sumber utama data ringkasan.
+
+Pada sisi \textit{mobile}, data sensor yang diterima dari \textit{smart insole} terlebih dahulu ditangani oleh \textit{BLE Manager}. Data tersebut kemudian melalui proses pengolahan dan evaluasi oleh \textit{alert logic} untuk menghasilkan informasi seperti ringkasan pengukuran dan kondisi risiko. Proses ini dijalankan secara lokal pada \textit{background process} aplikasi sehingga pemrosesan data utama tidak bergantung pada koneksi ke layanan \textit{cloud}. Hasil pemrosesan selanjutnya disimpan pada \textit{Local Room Database} sebagai \textit{buffer}. Mekanisme tersebut memungkinkan sistem tetap melakukan akuisisi dan pemrosesan data ketika koneksi jaringan tidak tersedia. Setelah koneksi kembali tersedia, data yang tersimpan pada \textit{Local Room Database} dapat disinkronisasikan ke layanan \textit{cloud}.
+
+Supabase juga digunakan untuk menyediakan mekanisme autentikasi dan pengendalian akses terhadap data sistem. Autentikasi pengguna dilakukan menggunakan mekanisme berbasis \textit{token} JWT (\textit{JSON Web Token}), sehingga akses terhadap data dan fitur sistem dapat dibatasi berdasarkan pengguna yang telah terautentikasi. Dengan demikian, data hasil pengukuran pasien yang disimpan pada layanan \textit{cloud} hanya dapat diakses oleh pengguna yang memiliki hak akses sesuai dengan perannya. Sistem notifikasi \textit{push} digunakan untuk menyampaikan informasi \textit{alert} kepada pasien ketika \textit{alert logic} mendeteksi kondisi berisiko.
+
+\textit{Dashboard} yang digunakan oleh tenaga medis berfungsi sebagai lapisan visualisasi dan akses terhadap hasil pemrosesan data. Dashboard menyediakan tampilan riwayat tekanan dan suhu bilateral dalam bentuk grafik tren harian dan mingguan, tabel rekap sesi dengan indikator skor risiko, serta informasi \textit{alert} ketika pasien mengalami kondisi berisiko tinggi. Dengan arsitektur tersebut, proses komputasi utama tetap dilakukan pada perangkat \textit{mobile}, sedangkan layanan \textit{cloud} digunakan untuk menyimpan, menyinkronisasikan, dan menyediakan akses terhadap hasil pemrosesan bagi pengguna yang berwenang.

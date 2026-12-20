@@ -1,0 +1,426 @@
+\label{chap:analisis_pustaka}
+
+Sistem yang dirancang untuk deteksi dan pencegahan ulkus diabetikum harus mampu menyelesaikan empat permasalahan teknis utama secara simultan: (1)~pengukuran parameter fisiologis plantar yang akurat dan \textit{real-time} untuk mengidentifikasi risiko terjadinya ulkus, (2)~analisis parameter kinematika kaki untuk mendeteksi pola berjalan abnormal sebagai faktor risiko jangka panjang, (3)~pemilihan algoritma deteksi yang mampu beroperasi pada perangkat \textit{embedded} dengan sumber daya terbatas, serta (4)~integrasi seluruh komponen dalam sistem yang portabel dan layak digunakan dalam kehidupan sehari-hari.
+
+Permasalahan pertama bersumber dari patogenesis ulkus diabetikum itu sendiri, neuropati perifer menghilangkan mekanisme nyeri protektif, sehingga kerusakan jaringan akibat beban mekanik dan perubahan fisiologis lokal berlangsung tanpa disadari pasien. Literatur menunjukkan bahwa berbagai parameter fisiologis mulai dari tekanan plantar, suhu permukaan kulit, pH kulit, kelembapan jaringan, hingga sirkulasi darah perifer memiliki korelasi terhadap risiko ulserasi dengan sensitivitas dan spesifisitas yang berbeda-beda. Pemilihan parameter yang tepat sangat menentukan keseimbangan antara sensitivitas deteksi, kompleksitas sistem, dan kelaikan penggunaan oleh pasien.
+
+Pada bab ini, solusi-solusi untuk setiap permasalahan dianalisis dan dievaluasi secara sistematis berdasarkan kriteria teknik yang relevan, untuk kemudian menentukan metode yang paling sesuai dengan konteks pengembangan prototipe ini.
+
+% ============================================================
+\section{Metode Deteksi dengan Parameter Klinis}
+\label{sec:parameter_fisiologis}
+% ============================================================
+
+Deteksi dini kaki diabetik memerlukan pendekatan multiparameter yang mencakup berbagai aspek fisiologis. Setiap parameter memberikan informasi klinis yang saling melengkapi dan dapat diintegrasikan dalam satu sistem deteksi terintegrasi.
+
+% ------------------------------------------------------------
+\subsection{Kelembapan}
+\label{subsec:kelembapan}
+% ------------------------------------------------------------
+
+Kelembapan kulit kaki adalah biomarker penting kondisi kaki diabetik. Neuropati otonom menyebabkan disfungsi kelenjar keringat yang mengakibatkan \textit{xerosis} (kulit kering berlebih) atau sebaliknya \textit{hyperhidrosis} lokal, keduanya meningkatkan risiko fisura dan kolonisasi mikroba. Pemantauan kelembapan secara kontinu menjadi komponen esensial dalam sistem monitoring \textit{wearable} kaki diabetik.
+
+% ------------------------------------------------------------
+\subsubsection{Sensor Impedansi Bioelektrik (BIA)}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Kyle2004} melakukan tinjauan komprehensif terhadap prinsip dan metode \textit{Bioelectrical Impedance Analysis} (BIA) yang dipublikasikan di \textit{Clinical Nutrition}. Studi ini menjelaskan bahwa BIA mengalirkan arus bolak-balik berfrekuensi rendah (1--100 kHz) melalui jaringan biologis dan mengukur resistansi serta reaktansi yang dihasilkan. Kandungan air jaringan berbanding terbalik dengan impedansi terukur sehingga perubahan hidrasi kulit dapat dikuantifikasi secara non-invasif. ~\cite{Kyle2004} menekankan bahwa pemilihan frekuensi pengukuran sangat menentukan lapisan jaringan yang dianalisis: frekuensi rendah ($<5$ kHz) sensitif terhadap cairan ekstraseluler, sedangkan frekuensi tinggi ($>100$ kHz) menembus membran sel dan mengukur \textit{total body water}.
+
+\textbf{Keunggulan:} Non-invasif, portabel, dapat diintegrasikan ke dalam insol \textit{wearable}, dan memungkinkan monitoring hidrasi kulit secara kontinu tanpa kontak gel elektroda.
+
+\textbf{Kelemahan:} Hasil BIA dipengaruhi oleh posisi tubuh, suhu lingkungan, aktivitas fisik, dan status hidrasi sistemik. Kontak elektroda yang tidak konsisten akibat keringat atau kalus dapat menimbulkan artefak pengukuran yang signifikan.
+
+% ------------------------------------------------------------
+\subsection{Suhu}
+\label{subsec:suhu}
+% ------------------------------------------------------------
+
+Pemantauan suhu kulit kaki merupakan metode deteksi dini kaki diabetik yang paling matang secara klinis. Peningkatan suhu lokal (\textit{hot spot}) merupakan tanda inflamasi awal yang mendahului ulserasi. \textit{International Working Group on the Diabetic Foot} (IWGDF) merekomendasikan pemantauan suhu plantar dengan ambang batas asimetri bilateral $\geq 2{,}2^\circ$C sebagai indikator risiko ulserasi~\cite{IWGDF2019}.
+
+% ------------------------------------------------------------
+\subsubsection{Termografi (\textit{Thermal Imaging})}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Bharara2006} mengevaluasi penggunaan termografi inframerah untuk asesmen kaki diabetik neuropatik menggunakan kamera termal FLIR beresolusi $320 \times 240$ piksel dengan akurasi $\pm0{,}1^\circ$C. Sistem ini mampu memetakan distribusi suhu seluruh permukaan plantar secara non-kontak. Analisis asimetri termal bilateral menggunakan \textit{thermogram} menunjukkan sensitivitas 97\% dan spesifisitas 83\% dalam memprediksi ulserasi berulang pada pasien kaki diabetik berisiko tinggi.
+
+\textbf{Keunggulan:} Bersifat non-invasif, non-kontak, mampu memetakan area luas dalam satu pengambilan gambar, dan memiliki sensitivitas diagnostik sangat tinggi untuk deteksi \textit{hot spot} inflamasi.
+
+\textbf{Kelemahan:} Biaya kamera termal klinis masih tinggi, hasil sangat dipengaruhi kondisi lingkungan, dan belum terdapat standardisasi protokol pengambilan gambar antar pusat penelitian.
+
+% ------------------------------------------------------------
+\subsubsection{Sensor Suhu Titik}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Frykberg1998} melakukan studi prospektif menggunakan 6 sensor NTC termistor yang ditempatkan pada titik-titik tekanan kritis plantar, meliputi \textit{hallux}, metatarsal heads 1--5, \textit{midfoot}, dan \textit{heel}. Penelitian terhadap 248 pasien diabetes neuropatik selama 32 bulan menunjukkan bahwa perbedaan suhu bilateral $\geq2{,}2^\circ$C secara konsisten mengindikasikan peningkatan risiko ulserasi. Monitoring harian menggunakan sensor titik mampu mengidentifikasi 97\% kejadian pre-ulseratif sebelum lesi terbentuk secara klinis.
+
+\textbf{Keunggulan:} Biaya rendah, konsumsi daya minimal, ukuran kompak, dan mampu melakukan monitoring kontinu dalam kondisi ambulatori.
+
+\textbf{Kelemahan:} Resolusi spasial terbatas pada titik-titik diskret sehingga berpotensi melewatkan \textit{hot spot} di antara lokasi sensor. Pergeseran posisi insol selama aktivitas juga dapat mengurangi representativitas data.
+
+% ------------------------------------------------------------
+\subsection{Tekanan Plantar}
+\label{subsec:tekanan_plantar}
+% ------------------------------------------------------------
+
+Distribusi tekanan plantar yang abnormal merupakan faktor risiko mekanik utama dan sekaligus penanda awal dalam pembentukan ulkus kaki diabetik. Tekanan berlebih yang berulang menyebabkan iskemia jaringan lokal dan trauma mekanik, menciptakan lingkungan yang rentan terhadap pembentukan ulkus. Peningkatan \textit{peak pressure} plantar telah diidentifikasi sebagai indikator prognostik penting untuk mengidentifikasi pasien dengan risiko tinggi ulkus plantar.
+
+Literatur ~\cite{Bus2016} dalam tinjauan sistematis IWGDF menegaskan bahwa reduksi \textit{peak pressure plantar} merupakan tujuan intervensi biomekanik terpenting dalam pencegahan ulkus kaki diabetik, dengan fokus pada pengelolaan tekanan sebagai strategi utama untuk menghambat perkembangan faktor risiko menjadi manifestasi klinis ulkus.
+
+% ------------------------------------------------------------
+\subsubsection{Pedobarografi Statis dan Dinamis}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Cavanagh1994} menggunakan platform Novel Emed dengan kerapatan sensor 4 sensor/cm$^2$ untuk menganalisis distribusi tekanan plantar pada pasien diabetes dibandingkan kontrol sehat. Penelitian menunjukkan bahwa pasien diabetes neuropatik secara konsisten memiliki \textit{peak pressure} di bawah \textit{metatarsal heads} sebesar 40--60\% lebih tinggi dibandingkan kelompok kontrol. Selain itu, \textit{pressure-time integral} juga meningkat signifikan dan menjadi prediktor independen risiko ulserasi.
+
+\textbf{Keunggulan:} Memberikan peta tekanan plantar lengkap dengan resolusi spasial dan temporal tinggi. Parameter \textit{peak pressure} dan \textit{pressure-time integral} telah tervalidasi klinis sebagai prediktor ulserasi.
+
+\textbf{Kelemahan:} Sistem platform stasioner hanya merekam beberapa langkah dalam kondisi laboratorium terkontrol sehingga kurang representatif terhadap pola berjalan sehari-hari.
+
+% ------------------------------------------------------------
+\subsubsection{Sensor Tekanan Resistif Berbasis Insol}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Shu2010} mengembangkan sistem insol tekanan berbasis sensor resistif menggunakan 13 sensor piezoresistif berbasis \textit{conductive rubber}. Sistem dilengkapi transmisi data nirkabel Bluetooth ke perangkat genggam dan divalidasi terhadap pedobarografi komersial Novel Emed. Penelitian melaporkan akurasi pengukuran $\pm5\%$ pada rentang tekanan 0--1200 kPa dengan durasi baterai mencapai 8 jam pemakaian kontinu.
+
+\textbf{Keunggulan:} Memungkinkan monitoring ambulatori jangka panjang dengan biaya produksi rendah dan kompatibilitas dengan sepatu reguler tanpa modifikasi.
+
+\textbf{Kelemahan:} Material piezoresistif organik menunjukkan \textit{creep} dan histeresis lebih besar dibandingkan sensor kapasitif serta memerlukan kalibrasi individual akibat variabilitas respons antar unit produksi.
+
+% ------------------------------------------------------------
+\subsection{Parameter Hemodinamik dan Oksigenasi Jaringan}
+\label{subsec:hemodinamik}
+% ------------------------------------------------------------
+
+Gangguan perfusi vaskular merupakan faktor kunci iskemia kaki diabetik. Pemantauan parameter hemodinamik seperti oksigenasi jaringan dan aliran darah kapiler memberikan informasi langsung mengenai status vaskularisasi yang tidak dapat diperoleh dari sensor tekanan maupun suhu semata.
+
+% ------------------------------------------------------------
+\subsubsection{Laser Doppler Flowmetry (LDF)}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Morling1995} mengevaluasi penggunaan \textit{Laser Doppler Flowmetry} (LDF) untuk mengukur perfusi mikrovaskular kulit pada pasien dengan penyakit arteri perifer. Sistem menggunakan efek Doppler dari cahaya laser 780 nm yang tersebar oleh eritrosit bergerak dalam kapiler. Penelitian menunjukkan bahwa reaktivitas vasomotor pasca oklusi berbeda signifikan antara pasien diabetes dengan dan tanpa neuropati otonom, menunjukkan bahwa LDF mampu mengidentifikasi disfungsi mikrovaskular sebelum perubahan struktural vaskular muncul.
+
+\textbf{Keunggulan:} Memberikan informasi dinamis mengenai reaktivitas vaskular secara real-time dan mampu mendeteksi disfungsi mikrovaskular fungsional.
+
+\textbf{Kelemahan:} Variabilitas biologis tinggi dan sensitivitas ekstrem terhadap artefak gerak menjadi hambatan utama standardisasi klinis, ditambah biaya perangkat yang relatif mahal.
+
+% ========================
+% TABEL 1 - Portrait, lebar otomatis mengikuti area teks
+% ========================
+\clearpage
+\begingroup
+\fontsize{9pt}{11pt}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\LTcapwidth}{\linewidth}
+% Total lebar 6 kolom + 12 padding + 7 garis dibatasi oleh \linewidth.
+\newlength{\LebarIsiTabelTigaSatu}
+\setlength{\LebarIsiTabelTigaSatu}{%
+  \dimexpr\linewidth-12\tabcolsep-7\arrayrulewidth-6pt\relax}
+\begin{longtable}{|
+ >{\raggedright\arraybackslash}p{\dimexpr\LebarIsiTabelTigaSatu*13/100\relax}|
+ >{\raggedright\arraybackslash}p{\dimexpr\LebarIsiTabelTigaSatu*16/100\relax}|
+ >{\raggedright\arraybackslash}p{\dimexpr\LebarIsiTabelTigaSatu*27/100\relax}|
+ >{\raggedright\arraybackslash}p{\dimexpr\LebarIsiTabelTigaSatu*19/100\relax}|
+ >{\raggedright\arraybackslash}p{\dimexpr\LebarIsiTabelTigaSatu*13/100\relax}|
+ >{\raggedright\arraybackslash}p{\dimexpr\LebarIsiTabelTigaSatu*12/100\relax}|}
+\caption{Perbandingan Metode Deteksi Parameter Fisiologis Kaki Diabetik}
+\label{tab:parameter_fisiologis} \\
+\hline
+\textbf{Parameter} & \textbf{Sub-Metode} & \textbf{Prinsip Kerja} & \textbf{Resolusi / Akurasi} & \textbf{Portabilitas} & \textbf{Monitoring Kontinu} \\
+\hline
+\endfirsthead
+
+\multicolumn{6}{l}{\footnotesize\textit{(Lanjutan Tabel~\ref{tab:parameter_fisiologis})}} \\
+\hline
+\textbf{Parameter} & \textbf{Sub-Metode} & \textbf{Prinsip Kerja} & \textbf{Resolusi / Akurasi} & \textbf{Portabilitas} & \textbf{Monitoring Kontinu} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{6}{r}{\footnotesize\textit{Bersambung ke halaman berikutnya}} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+Kelembapan & Sensor Impedansi Bioelektrik (BIA) & Arus AC 1--100 kHz dialirkan ke jaringan; impedansi berbanding terbalik dengan kadar air & Resolusi hidrasi $\sim$1--2\% & Tinggi (insole wearable) & Ya \\
+\hline
+
+Kelembapan & Sensor Kapasitif & Perubahan konstanta dielektrik antara dua pelat konduktif seiring perubahan kadar air kulit & Resolusi 0,1\% RH; rentang 20--90\% RH & Tinggi (MEMS mikro) & Ya \\
+\hline
+
+Kelembapan & Sensor Resistif Polimer & Absorpsi uap air oleh polimer higroskopik (PEDOT:PSS, polyimide) mengubah konduktivitas listrik & Respons linier 20--95\% RH; waktu respons $<$30 detik & Tinggi (fleksibel, inkjet-printable) & Ya \\
+\hline
+
+Suhu & Termografi (Thermal Imaging) & Kamera IR mendeteksi emisi radiasi termal permukaan kulit secara non-kontak & Akurasi $\pm0{,}1^\circ$C; resolusi 320$\times$240--640$\times$480 px & Rendah (perangkat klinik) & Tidak (periodik) \\
+\hline
+
+Suhu & Sensor Suhu Titik (NTC Termistor) & Termistor NTC ditempatkan pada titik kritis plantar; hambatan berubah seiring suhu & Ambang batas klinis $\geq 2{,}2^\circ$C asimetri bilateral & Sangat Tinggi (insole) & Ya (24/7) \\
+\hline
+
+Suhu & Flexible Thermal Sensor Array & Array sensor graphene/PEDOT pada substrat elastomer mengikuti kontur kaki & Resolusi 0,1$^\circ$C; array 16$\times$16 elemen; ketebalan $<$1 mm & Tinggi (terintegrasi insole) & Ya \\
+\hline
+
+Tekanan & Pedobarografi Statis dan Dinamis & Platform sensor kapasitif/resistif densitas tinggi merekam distribusi tekanan plantar selama berjalan & 4 sensor/cm$^2$; \textit{peak pressure} MTH 40--60\% lebih tinggi pada DM vs kontrol & Rendah (lab/klinik) & Tidak (lab) \\
+\hline
+
+Tekanan & Sensor Resistif Insole (Piezoresistif) & \textit{Conductive rubber}/velostat: tekanan mekanik $\rightarrow$ perubahan resistansi listrik; 13 sensor per insole & Akurasi $\pm5\%$ vs Novel Emed; 0--1200 kPa & Sangat Tinggi & Ya (8 jam) \\
+\hline
+
+Tekanan & Sensor Piezoelektrik (PVDF) & PVDF menghasilkan tegangan listrik proporsional terhadap deformasi mekanik & Respons frekuensi tinggi; sinyal AC (perubahan tekanan saja) & Tinggi & Ya (dinamis) \\
+\hline
+
+Biokimia & Sensor pH Elektrokimia (ISFET/PANI) & Elektroda ISFET/polimer terkonjugasi mengukur konsentrasi ion H$^+$ dalam eksudat luka & Ambang: pH $>$7,6 $\rightarrow$ kecurigaan infeksi & Tinggi (perban pintar) & Ya \\
+\hline
+
+Biokimia & Sensor Glukosa Microneedle & Array microneedle 650 $\mu$m menembus epidermis untuk mengakses glukosa cairan interstitial secara elektrokimia & Korelasi $r=0{,}94$ vs kapiler; MARD 11,4\%; lag time $\sim$8 menit & Tinggi (patch wearable) & Ya (7--14 hari) \\
+\hline
+
+Biokimia & Sensor Biomarker MMP-9 & Elektroda hidrogel konduktif \textit{self-healing} mendeteksi konsentrasi MMP-9 dalam eksudat secara elektrokimia & LoD picomolar; rentang fisiologis 100 pg/mL--100 ng/mL; regangan hingga 1000\% & Tinggi (perban stretchable) & Ya \\
+\hline
+
+Hemodinamik & NIRS / Photoplethysmography (PPG) & Perbedaan absorbansi NIR (650--950 nm) antara HbO$_2$ dan HHb mengukur StO$_2$ jaringan non-invasif & Resolusi temporal $<$100 ms; kedalaman pengukuran 1--3 cm & Tinggi (sensor plantar) & Ya \\
+\hline
+
+Hemodinamik & TcPO$_2$ & Elektroda Clark dipanaskan 44$^\circ$C mengukur tekanan parsial O$_2$ yang berdifusi melalui kulit & $<$30 mmHg = iskemia kritis; $>$40 mmHg = cukup untuk penyembuhan & Rendah (klinis) & Tidak (episodik) \\
+\hline
+
+Hemodinamik & Laser Doppler Flowmetry (LDF) & Efek Doppler laser 780 nm tersebar eritrosit bergerak dalam kapiler menghasilkan sinyal perfusi proporsional vasomotor & Deteksi disfungsi mikrovaskular fungsional & Sedang (portabel) & Terbatas \\
+\hline
+
+\end{longtable}
+\endgroup
+
+% ============================================================
+\section{Algoritma Deteksi}
+\label{sec:algoritma_deteksi}
+% ============================================================
+
+Pemilihan algoritma deteksi merupakan komponen kritis dalam sistem deteksi dini kaki diabetik. Dua pendekatan utama yang digunakan adalah metode berbasis ambang batas (\textit{threshold-based}) dan pembelajaran mesin (\textit{machine learning}).
+
+% ------------------------------------------------------------
+\subsection{Algoritma Berbasis Ambang Batas}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Lavery2004} melakukan studi prospektif \textit{randomized controlled trial} terhadap 225 pasien diabetes neuropatik untuk mengevaluasi efektivitas monitoring suhu plantar berbasis ambang batas. Pasien diminta mengukur suhu plantar harian menggunakan termometer inframerah digital dan mengurangi aktivitas apabila ditemukan asimetri suhu bilateral $\geq2{,}2^\circ$C.
+
+Hasil penelitian menunjukkan penurunan insiden ulserasi sebesar 71\% dibandingkan kelompok kontrol selama \textit{follow-up} 15 bulan.
+
+\textbf{Keunggulan:} Implementasi sederhana, transparansi klinis tinggi, latensi rendah, dan tidak memerlukan dataset pelatihan maupun infrastruktur komputasi.
+
+\textbf{Kelemahan:} Bersifat rigid dan tidak adaptif terhadap variabilitas suhu individual serta tidak mampu mengintegrasikan konteks multiparameter secara sinergis.
+
+% ------------------------------------------------------------
+\subsection{Algoritma Berbasis Machine Learning}
+% ------------------------------------------------------------
+
+Literatur ~\cite{VanNetten2020} mengevaluasi berbagai sistem monitoring suhu kaki berbasis \textit{machine learning}, termasuk \textit{Support Vector Machine} (SVM), \textit{Random Forest}, dan \textit{Long Short-Term Memory} (LSTM). Model LSTM yang dilatih menggunakan data suhu plantar harian mampu memprediksi ulserasi hingga 5 minggu sebelum lesi terbentuk secara klinis dengan AUC ROC sebesar 0,86.
+
+\textbf{Keunggulan:} Mampu mengintegrasikan sinyal multiparameter, mempelajari pola non-linear kompleks, dan melakukan personalisasi model.
+
+\textbf{Kelemahan:} Membutuhkan dataset besar dan berkualitas tinggi, risiko \textit{overfitting}, serta keterbatasan interpretabilitas model \textit{deep learning}.
+% =========================
+% TABEL 2
+% =========================
+\begingroup
+\fontsize{10pt}{12pt}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\LTleft}{\fill}
+\setlength{\LTright}{\fill}
+\begin{longtable}{|
+>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep-4\arrayrulewidth)*26/100\relax}|
+>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep-4\arrayrulewidth)*37/100\relax}|
+>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep-4\arrayrulewidth)*37/100\relax}|}
+\caption{Perbandingan Algoritma Threshold-Based dan Machine Learning}
+\label{tab:algoritma_deteksi} \\
+\hline
+\textbf{Aspek Perbandingan} & \textbf{Threshold-Based } & \textbf{Machine Learning } \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Aspek Perbandingan} & \textbf{Threshold-Based } & \textbf{Machine Learning } \\
+\hline
+\endhead
+\hline
+\multicolumn{3}{r}{\footnotesize\textit{Bersambung ke halaman berikutnya}}\\
+\endfoot
+\hline\endlastfoot
+
+Prinsip Kerja &
+Membandingkan nilai parameter terukur (suhu) dengan nilai ambang batas klinis yang telah ditetapkan ($\geq2{,}2^\circ$C asimetri bilateral) &
+Mempelajari pola kompleks dari data multiparameter secara otomatis melalui pelatihan model (SVM, Random Forest, LSTM, CNN) \\
+\hline
+
+
+Performa Deteksi &
+Reduksi ulserasi 71\% vs kontrol standar pada follow-up 15 bulan  &
+LSTM: AUC ROC 0,86; prediksi ulserasi 5 minggu sebelum terbentuk; lebih tinggi dari threshold  \\
+\hline
+
+Kompleksitas Implementasi &
+Sangat rendah; berjalan pada mikrokontroler berdaya rendah (ARM Cortex-M0, MSP430); latensi sangat rendah &
+Tinggi; memerlukan infrastruktur komputasi (cloud/edge AI); latensi lebih tinggi untuk model deep learning \\
+\hline
+
+Kebutuhan Data Training &
+Tidak diperlukan; nilai ambang batas berasal dari konsensus klinis dan studi prospektif tervalidasi &
+Diperlukan dataset besar berlabel berkualitas tinggi; sulit diperoleh karena memerlukan follow-up klinis jangka panjang  \\
+\hline
+
+Integrasi Multiparameter &
+Terbatas; setiap parameter dievaluasi independen &
+Unggul; model multiparameter menghasilkan sensitivitas dan spesifisitas lebih tinggi  \\
+\hline
+
+Interpretabilitas &
+Sangat tinggi; aturan deteksi transparan dan mudah dipahami klinisi dan pasien &
+Rendah (deep learning); keterbatasan explainability dapat menghambat adopsi klinis  \\
+\hline
+
+Risiko Overfitting dan Generalisasi &
+Tidak ada; berbasis nilai klinis universal tervalidasi &
+Ada; risiko overfitting pada dataset kecil; generalisasi lintas populasi masih menjadi tantangan  \\
+\hline
+
+Keunggulan Utama &
+Sederhana, real-time, transparan, tervalidasi klinis kuat &
+Performa diagnostik lebih tinggi; mampu menangkap pola non-linear kompleks; adaptif terhadap variabilitas individual  \\
+\hline
+
+Kelemahan Utama &
+Rigid dan tidak adaptif; false positive/negative lebih tinggi pada kasus borderline  &
+Kebutuhan data besar; kompleksitas implementasi; keterbatasan interpretabilitas  \\
+\hline
+
+
+\end{longtable}
+\endgroup
+
+
+% ============================================================
+\section{Metode Validasi Gait}
+\label{sec:validasi_gait}
+% ============================================================
+
+Analisis gait merupakan komponen penting dalam evaluasi komprehensif kaki diabetik. Neuropati perifer dan deformitas kaki menyebabkan perubahan pola berjalan yang dapat digunakan untuk memvalidasi parameter deteksi dini.
+
+% ------------------------------------------------------------
+\subsection{Inertial Measurement Unit (IMU)}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Rampp2015} mengembangkan algoritma ekstraksi parameter gait berbasis IMU menggunakan akselerometer dan giroskop tiga sumbu yang dipasang bilateral pada \textit{shank}. Sistem berhasil mengestimasi \textit{gait speed} dengan RMSE 0,04 m/s dan \textit{step length} dengan RMSE 0,03 m dibandingkan sistem \textit{motion capture} optikal.
+
+\textbf{Keunggulan:} Portabel, murah, ukuran kompak, dan mendukung monitoring ambulatori jangka panjang.
+
+\textbf{Kelemahan:} Mengalami akumulasi error integrasi (\textit{drift}) sehingga membutuhkan algoritma koreksi seperti ZUPT.
+
+% ------------------------------------------------------------
+\subsection{Elektromiografi (EMG)}
+% ------------------------------------------------------------
+
+Literatur ~\cite{Farina2004} menjelaskan penggunaan \textit{surface EMG} (sEMG) untuk mengekstraksi strategi neural melalui analisis domain waktu-frekuensi menggunakan STFT dan \textit{wavelet transform}. Penurunan \textit{median frequency} sinyal sEMG pada otot \textit{tibialis anterior} dan \textit{gastrocnemius} berkorelasi signifikan dengan derajat neuropati perifer.
+
+\textbf{Keunggulan:} Memberikan informasi unik tentang integritas neuromuskular yang tidak diperoleh dari sensor kinematik.
+
+\textbf{Kelemahan:} Sensitif terhadap \textit{cross-talk}, artefak gerak, dan variabilitas penempatan elektroda.
+
+% =========================
+% TABEL 3
+% ========================= 
+\Needspace{15cm}
+\begingroup
+\fontsize{10pt}{12pt}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\LTleft}{\fill}
+\setlength{\LTright}{\fill}
+\begin{longtable}{|
+>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep-4\arrayrulewidth)*26/100\relax}|
+>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep-4\arrayrulewidth)*37/100\relax}|
+>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-6\tabcolsep-4\arrayrulewidth)*37/100\relax}|}
+\caption{Perbandingan Metode Validasi Gait: IMU vs EMG}
+\label{tab:validasi_gait} \\
+\hline
+\textbf{Aspek Perbandingan} & \textbf{IMU [23]} & \textbf{EMG [24]} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Aspek Perbandingan} & \textbf{IMU [23]} & \textbf{EMG [24]}  \\
+\hline
+\endhead
+\hline
+\multicolumn{3}{r}{\footnotesize\textit{Bersambung ke halaman berikutnya}}\\
+\endfoot
+\hline\endlastfoot
+
+Informasi yang Diperoleh &
+Kinematik (step time, stride time, cadence, gait speed, step length, joint angles); variabilitas gait &
+Aktivitas neuromuskular: amplitudo, frekuensi median, pola rekrutmen motor unit, onset timing, co-contraction \\
+\hline
+
+Portabilitas &
+Sangat tinggi; modul kecil terintegrasi ke wearable &
+Sedang; elektroda dan kabel relatif bulky serta gel/adhesif diperlukan \\
+\hline
+
+Kemudahan Penggunaan &
+Pemasangan cepat dan tidak memerlukan persiapan kulit &
+Perlu persiapan kulit dan pengetahuan anatomi \\
+\hline
+
+Monitoring Kontinu &
+Ya; monitoring ambulatori 24/7 [23] &
+Terbatas; kurang cocok monitoring kontinu jangka panjang \\
+\hline
+
+Gangguan / Artefak &
+Drift akumulasi integrasi; artefak gerak pada kinematik non-linear [23] &
+Artefak gerak tinggi; cross-talk otot berdekatan; variasi penempatan elektroda [24] \\
+\hline
+
+
+Biaya &
+Rendah (Rp25,000-Rp100,000 per modul IMU komersial) &
+Sedang (elektroda sekali pakai + amplifier sEMG) \\
+\hline
+
+Keunggulan Utama &
+Portabel, murah, monitoring ekologis jangka panjang &
+Informasi neuromuskular unik yang tidak diperoleh dari sensor kinematik \\
+\hline
+
+Kelemahan Utama &
+Drift integrasi &
+Cross-talk otot, artefak gerak tinggi, kelekatan elektroda mempengaruhi hasil \\
+\hline
+
+
+\end{longtable}
+\endgroup
+
+% ============================================================
+\section{Analisis dan Pemilihan Metode}
+\label{sec:analisis_pemilihan}
+% ============================================================
+
+Literatur mengidentifikasi lima kategori parameter fisiologis utama untuk monitoring kaki diabetik, yaitu kelembapan kulit, suhu plantar, tekanan plantar, parameter hemodinamik, dan parameter neuromuskular. Meskipun integrasi multiparameter secara teori meningkatkan akurasi, kompleksitas implementasi meningkat secara signifikan akibat kebutuhan sensor tambahan, kalibrasi individual, serta kebutuhan dataset besar untuk pendekatan \textit{machine learning}.
+
+Evaluasi basis bukti klinis menunjukkan bahwa suhu plantar memiliki tingkat pembuktian tertinggi dengan sensitivitas mencapai 97\% serta rekomendasi langsung dari IWGDF menggunakan ambang batas asimetri bilateral $\geq2{,}2^\circ$C. Tekanan plantar juga memiliki pembuktian kuat dengan peningkatan \textit{peak pressure} sebesar 40--60\% pada pasien diabetes serta implementasi teknologi insol \textit{wearable} dengan akurasi $\pm5\%$.
+
+Dengan mempertimbangkan efektivitas klinis, kompleksitas implementasi, dan keterbatasan timeline capstone, dipilih dua parameter utama yaitu suhu plantar dan tekanan plantar. Kedua parameter tersebut memberikan perspektif sinergis antara inflamasi lokal dan stres mekanik sehingga dapat saling memvalidasi dalam sistem monitoring.
+
+Pada aspek algoritma, pendekatan \textit{threshold-based} dipilih dibandingkan \textit{machine learning} karena memiliki efektivitas klinis yang telah tervalidasi, implementasi sederhana, interpretabilitas tinggi, dan tidak memerlukan dataset pelatihan besar.
+
+Untuk validasi gait, IMU dipilih dibandingkan EMG karena memiliki portabilitas tinggi, konsumsi daya rendah, implementasi sederhana, serta kemampuan memvalidasi aktivitas berjalan secara kontinu dalam lingkungan ambulatori.
+
+Metodologi akhir mengintegrasikan tiga komponen utama:
+\begin{enumerate}
+    \item Dual-parameter suhu dan tekanan plantar untuk mendeteksi inflamasi dan stres mekanik secara simultan.
+    \item Algoritma \textit{threshold-based} untuk mempertahankan transparansi klinis dan penyederhanaan kompleksitas implementasi.
+    \item IMU bilateral untuk validasi gait dan perhitungan langkah.
+\end{enumerate}

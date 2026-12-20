@@ -48,9 +48,11 @@ class AnalyzePressureThresholdUseCaseTest {
     }
 
     @Test
-    fun `overload stance impact of 2050 kPa triggers alert and latches`() {
+    fun `overload stance impact of 2050 kPa triggers alert after 3 consecutive evaluations and latches`() {
         val spikeData = createData(leftPressure = 2050)
-        val alerts = useCase(spikeData, currentTimeMs = 1000L)
+        assertTrue(useCase(spikeData, currentTimeMs = 1000L).isEmpty())
+        assertTrue(useCase(spikeData, currentTimeMs = 1200L).isEmpty())
+        val alerts = useCase(spikeData, currentTimeMs = 1400L)
         assertEquals(1, alerts.size)
         assertEquals(AlertSeverity.WARNING, alerts[0].severity)
         assertTrue(alerts[0].message.contains("Left Foot"))

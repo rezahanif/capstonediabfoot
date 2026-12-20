@@ -18,7 +18,7 @@ import com.project.insole.core.database.entity.StepEntity
         DailyFootMetricEntity::class,
         NotificationEntity::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class InsoleDatabase : RoomDatabase() {

@@ -147,7 +147,7 @@ class AnalyzePressureThresholdUseCase @Inject constructor() {
     }
 
     companion object {
-        const val REQUIRED_CONSECUTIVE_EVALUATIONS = 1
+        const val REQUIRED_CONSECUTIVE_EVALUATIONS = 3
         const val ALERT_LATCH_DURATION_MS = 10_000L  // 10 seconds hold
     }
 }

@@ -28,8 +28,8 @@ class GenerateCloudPayloadUseCaseTest {
                     rightMaxTemp = 31.0f,
                     rightSumTemp = 2950.0,
                     rightSamples = 100, // avg = 29.5°C -> asymmetry = 2.7°C >= 2.2°C
-                    leftPeakPressureKpa = 220f,
-                    rightPeakPressureKpa = 180f,
+                    leftPeakPressureKpa = 2200f,
+                    rightPeakPressureKpa = 1800f,
                     wearMinutes = 180
                 )
             } else null
@@ -98,7 +98,7 @@ class GenerateCloudPayloadUseCaseTest {
         assertEquals(33.8f, batch.temperature.left.maxC, 1e-4f)
         assertEquals(32.2f, batch.temperature.left.avgC, 1e-4f)
 
-        // Clinical episodes: asymmetry 2.7°C >= 2.2°C and left pressure 220 >= 200
+        // Clinical episodes: asymmetry 2.7°C >= 2.2°C and left pressure 2200 >= 2000
         val asymmetryEpisode = batch.episodes.find { it.type == "THERMAL_ASYMMETRY" }
         assertTrue(asymmetryEpisode != null)
         assertEquals("L", asymmetryEpisode?.foot)
@@ -108,7 +108,7 @@ class GenerateCloudPayloadUseCaseTest {
         val pressureEpisode = batch.episodes.find { it.type == "HIGH_PRESSURE" }
         assertTrue(pressureEpisode != null)
         assertEquals("L", pressureEpisode?.foot)
-        assertEquals(220f, pressureEpisode?.peakValue ?: 0f, 1e-4f)
+        assertEquals(2200f, pressureEpisode?.peakValue ?: 0f, 1e-4f)
     }
 
     @Test
@@ -125,5 +125,38 @@ class GenerateCloudPayloadUseCaseTest {
         assertTrue(json.contains("\"HIGH_PRESSURE\""))
         assertTrue(json.contains("\"risk_level\": \"HIGH\""))
         assertTrue(json.contains("\"is_valid_swell\": true"))
+    }
+
+    @Test
+    fun `generateDailyEnvelope emits per-zone HIGH_PRESSURE episodes when zone peaks exist`() = runTest {
+        val zonedMetricDao = object : DailyFootMetricDao by fakeMetricDao {
+            override suspend fun getMetricsForDate(date: String): DailyFootMetricEntity? {
+                return DailyFootMetricEntity(
+                    date = date,
+                    leftPeakPressureKpa = 2450f,
+                    leftPeakHalluxKpa = 2450f,
+                    leftPeakMth1Kpa = 900f,
+                    leftPeakMth2Kpa = 750f,
+                    leftPeakMth4Kpa = 600f,
+                    leftPeakHeelKpa = 2100f,
+                    rightPeakPressureKpa = 1500f,
+                    rightPeakHalluxKpa = 1500f,
+                    wearMinutes = 60
+                )
+            }
+        }
+        val zonedUseCase = GenerateCloudPayloadUseCase(
+            dailyFootMetricDao = zonedMetricDao,
+            stepDao = fakeStepDao,
+            hourlyStepDao = fakeHourlyDao,
+            deviceIdProvider = { "L:11+R:AA" },
+            patientIdProvider = { "PT-ZONE" }
+        )
+
+        val envelope = zonedUseCase.generateDailyEnvelope("2026-10-25")
+        val pressureEpisodes = envelope.batch.episodes.filter { it.type == "HIGH_PRESSURE" }
+        assertEquals(2, pressureEpisodes.size)
+        assertEquals(listOf("HALLUX", "HEEL"), pressureEpisodes.map { it.siteOrRegion })
+        assertEquals(listOf(2450f, 2100f), pressureEpisodes.map { it.peakValue })
     }
 }

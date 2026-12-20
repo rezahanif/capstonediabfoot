@@ -131,6 +131,25 @@ object AppModule {
         }
     }
 
+    /**
+     * v6→v7: adds per-zone (S1..S5: HALLUX, MTH1, MTH2, MTH4, HEEL) peak pressure
+     * columns so clinicians and cloud exports can pinpoint which plantar point overloaded.
+     */
+    private val MIGRATION_6_7 = object : Migration(6, 7) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN leftPeakHalluxKpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN leftPeakMth1Kpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN leftPeakMth2Kpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN leftPeakMth4Kpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN leftPeakHeelKpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN rightPeakHalluxKpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN rightPeakMth1Kpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN rightPeakMth2Kpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN rightPeakMth4Kpa REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE daily_foot_metrics ADD COLUMN rightPeakHeelKpa REAL NOT NULL DEFAULT 0.0")
+        }
+    }
+
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): InsoleDatabase {
@@ -139,7 +158,7 @@ object AppModule {
             InsoleDatabase::class.java,
             "insole_db"
         )
-        .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+        .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
         .build()
     }
 

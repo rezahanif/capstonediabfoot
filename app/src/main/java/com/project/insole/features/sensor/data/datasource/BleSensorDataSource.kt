@@ -111,6 +111,8 @@ class BleSensorDataSource @Inject constructor(
     private var dailyRightSamples = 0
     private var dailyLeftPeakPressureKpa = 0f
     private var dailyRightPeakPressureKpa = 0f
+    private val dailyLeftZonePeaksKpa = FloatArray(5)
+    private val dailyRightZonePeaksKpa = FloatArray(5)
     private var dailyWearSeconds = 0L
     private var watchdogTicksSinceLastFlush = 0
 
@@ -340,8 +342,14 @@ class BleSensorDataSource @Inject constructor(
                 }
             }
 
-            // Accumulate daily peak pressures in kPa (TD-7)
-            val maxKpa = normalizedPacket.pressuresKpa.maxOrNull() ?: (if (normalizedPacket.pressure > 0) normalizedPacket.pressure.toFloat() else 0f)
+            // Accumulate daily peak pressures in kPa (TD-7), overall and per plantar zone (S1..S5)
+            val zoneReadings = normalizedPacket.pressuresKpa
+            val targetZonePeaks = if (isLeft) dailyLeftZonePeaksKpa else dailyRightZonePeaksKpa
+            for (i in 0 until minOf(zoneReadings.size, targetZonePeaks.size)) {
+                val z = zoneReadings[i]
+                if (z > targetZonePeaks[i]) targetZonePeaks[i] = z
+            }
+            val maxKpa = zoneReadings.maxOrNull() ?: (if (normalizedPacket.pressure > 0) normalizedPacket.pressure.toFloat() else 0f)
             if (maxKpa > 0f) {
                 if (isLeft && maxKpa > dailyLeftPeakPressureKpa) {
                     dailyLeftPeakPressureKpa = maxKpa
@@ -441,7 +449,6 @@ class BleSensorDataSource @Inject constructor(
                 lastLeftPacketMs = 0L
                 lastRightPacketMs = 0L
                 _sensorDataFlow.value = aggregateSensorData()
-                lastRightPacketMs = 0L
             }
         }
     }
@@ -579,6 +586,8 @@ class BleSensorDataSource @Inject constructor(
                 dailyRightSamples = existing.rightSamples
                 dailyLeftPeakPressureKpa = existing.leftPeakPressureKpa
                 dailyRightPeakPressureKpa = existing.rightPeakPressureKpa
+                existing.leftZonePeaksKpa.forEachIndexed { i, v -> dailyLeftZonePeaksKpa[i] = v }
+                existing.rightZonePeaksKpa.forEachIndexed { i, v -> dailyRightZonePeaksKpa[i] = v }
                 dailyWearSeconds = existing.wearMinutes.toLong() * 60L
 
                 dailyCleanLeftMinTemp = existing.cleanLeftMinTemp
@@ -656,6 +665,16 @@ class BleSensorDataSource @Inject constructor(
                 rightSamples = dailyRightSamples,
                 leftPeakPressureKpa = dailyLeftPeakPressureKpa,
                 rightPeakPressureKpa = dailyRightPeakPressureKpa,
+                leftPeakHalluxKpa = dailyLeftZonePeaksKpa[0],
+                leftPeakMth1Kpa = dailyLeftZonePeaksKpa[1],
+                leftPeakMth2Kpa = dailyLeftZonePeaksKpa[2],
+                leftPeakMth4Kpa = dailyLeftZonePeaksKpa[3],
+                leftPeakHeelKpa = dailyLeftZonePeaksKpa[4],
+                rightPeakHalluxKpa = dailyRightZonePeaksKpa[0],
+                rightPeakMth1Kpa = dailyRightZonePeaksKpa[1],
+                rightPeakMth2Kpa = dailyRightZonePeaksKpa[2],
+                rightPeakMth4Kpa = dailyRightZonePeaksKpa[3],
+                rightPeakHeelKpa = dailyRightZonePeaksKpa[4],
                 wearMinutes = (dailyWearSeconds / 60L).toInt(),
                 cleanLeftMinTemp = dailyCleanLeftMinTemp,
                 cleanLeftMaxTemp = dailyCleanLeftMaxTemp,
@@ -691,6 +710,8 @@ class BleSensorDataSource @Inject constructor(
         dailyRightSamples = 0
         dailyLeftPeakPressureKpa = 0f
         dailyRightPeakPressureKpa = 0f
+        dailyLeftZonePeaksKpa.fill(0f)
+        dailyRightZonePeaksKpa.fill(0f)
         dailyWearSeconds = 0L
 
         dailyCleanLeftMinTemp = 0f

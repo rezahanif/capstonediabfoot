@@ -5,6 +5,8 @@ import com.project.insole.core.ble.InsoleBleManager
 import com.project.insole.core.database.dao.DailyFootMetricDao
 import com.project.insole.core.database.dao.HourlyStepDao
 import com.project.insole.core.database.dao.StepDao
+import com.project.insole.features.sensor.domain.model.FSR_ZONE_ORDER
+import com.project.insole.features.sensor.domain.model.SensorConstants
 import com.project.insole.features.sensor.domain.model.export.*
 import com.project.insole.features.settings.data.DoctorPairingStore
 import kotlinx.coroutines.flow.firstOrNull
@@ -119,34 +121,11 @@ class GenerateCloudPayloadUseCase(
                     )
                 )
             }
-            if (metric.leftPeakPressureKpa >= 200f) {
-                episodes.add(
-                    ClinicalEpisode(
-                        type = "HIGH_PRESSURE",
-                        foot = "L",
-                        siteOrRegion = "MTH1",
-                        start = "${dateStr}T00:00:00Z",
-                        end = "${dateStr}T23:59:00Z",
-                        durationMin = effectiveWearMinutes,
-                        peakValue = metric.leftPeakPressureKpa,
-                        thresholdVersion = "v1"
-                    )
-                )
-            }
-            if (metric.rightPeakPressureKpa >= 200f) {
-                episodes.add(
-                    ClinicalEpisode(
-                        type = "HIGH_PRESSURE",
-                        foot = "R",
-                        siteOrRegion = "MTH1",
-                        start = "${dateStr}T00:00:00Z",
-                        end = "${dateStr}T23:59:00Z",
-                        durationMin = effectiveWearMinutes,
-                        peakValue = metric.rightPeakPressureKpa,
-                        thresholdVersion = "v1"
-                    )
-                )
-            }
+        }
+        if (metric != null) {
+            val pressureThresholdKpa = SensorConstants.PRESSURE_THRESHOLD_WARNING.toFloat()
+            appendPressureEpisodes(episodes, "L", metric.leftZonePeaksKpa, metric.leftPeakPressureKpa, dateStr, effectiveWearMinutes, pressureThresholdKpa)
+            appendPressureEpisodes(episodes, "R", metric.rightZonePeaksKpa, metric.rightPeakPressureKpa, dateStr, effectiveWearMinutes, pressureThresholdKpa)
         }
 
         val batch = DailyBatch(
@@ -241,5 +220,54 @@ $pad}
      */
     fun envelopesToJson(envelopes: List<UploadEnvelope>): String {
         return "[\n" + envelopes.joinToString(",\n") { envelopeToJson(it, indent = true) } + "\n]"
+    }
+
+    /**
+     * Emits one HIGH_PRESSURE episode per plantar zone (S1..S5) exceeding [thresholdKpa]
+     * so clinicians can pinpoint the exact overloaded zone. Falls back to the legacy
+     * per-foot aggregate peak ("MTH1") when a pre-v7 row has no per-zone peaks recorded.
+     */
+    private fun appendPressureEpisodes(
+        episodes: MutableList<ClinicalEpisode>,
+        foot: String,
+        zonePeaksKpa: List<Float>,
+        aggregatePeakKpa: Float,
+        dateStr: String,
+        durationMin: Int,
+        thresholdKpa: Float
+    ) {
+        val hasZoneData = zonePeaksKpa.any { it > 0f }
+        if (hasZoneData) {
+            FSR_ZONE_ORDER.forEachIndexed { index, zone ->
+                val peak = zonePeaksKpa.getOrElse(index) { 0f }
+                if (peak >= thresholdKpa) {
+                    episodes.add(
+                        ClinicalEpisode(
+                            type = "HIGH_PRESSURE",
+                            foot = foot,
+                            siteOrRegion = zone.name,
+                            start = "${dateStr}T00:00:00Z",
+                            end = "${dateStr}T23:59:00Z",
+                            durationMin = durationMin,
+                            peakValue = peak,
+                            thresholdVersion = "v1"
+                        )
+                    )
+                }
+            }
+        } else if (aggregatePeakKpa >= thresholdKpa) {
+            episodes.add(
+                ClinicalEpisode(
+                    type = "HIGH_PRESSURE",
+                    foot = foot,
+                    siteOrRegion = "MTH1",
+                    start = "${dateStr}T00:00:00Z",
+                    end = "${dateStr}T23:59:00Z",
+                    durationMin = durationMin,
+                    peakValue = aggregatePeakKpa,
+                    thresholdVersion = "v1"
+                )
+            )
+        }
     }
 }

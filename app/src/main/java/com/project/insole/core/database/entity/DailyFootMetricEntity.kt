@@ -2,6 +2,7 @@ package com.project.insole.core.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.project.insole.features.sensor.domain.model.SensorConstants
 
 /**
  * Persists daily clinical foot metrics for diabetic foot monitoring (TD-7).
@@ -22,6 +23,16 @@ data class DailyFootMetricEntity(
     val rightSamples: Int = 0,
     val leftPeakPressureKpa: Float = 0f,
     val rightPeakPressureKpa: Float = 0f,
+    val leftPeakHalluxKpa: Float = 0f,
+    val leftPeakMth1Kpa: Float = 0f,
+    val leftPeakMth2Kpa: Float = 0f,
+    val leftPeakMth4Kpa: Float = 0f,
+    val leftPeakHeelKpa: Float = 0f,
+    val rightPeakHalluxKpa: Float = 0f,
+    val rightPeakMth1Kpa: Float = 0f,
+    val rightPeakMth2Kpa: Float = 0f,
+    val rightPeakMth4Kpa: Float = 0f,
+    val rightPeakHeelKpa: Float = 0f,
     val wearMinutes: Int = 0,
 
     // Clean data metrics (wear-gated, noise-filtered)
@@ -65,6 +76,14 @@ data class DailyFootMetricEntity(
     val cleanStanceMeanPressureKpa: Float
         get() = if (cleanStanceSamples > 0) (cleanStancePressureSumKpa / cleanStanceSamples).toFloat() else 0f
 
+    /** Per-zone peaks in [com.project.insole.features.sensor.domain.model.FSR_ZONE_ORDER]. */
+    val leftZonePeaksKpa: List<Float>
+        get() = listOf(leftPeakHalluxKpa, leftPeakMth1Kpa, leftPeakMth2Kpa, leftPeakMth4Kpa, leftPeakHeelKpa)
+
+    /** Per-zone peaks in [com.project.insole.features.sensor.domain.model.FSR_ZONE_ORDER]. */
+    val rightZonePeaksKpa: List<Float>
+        get() = listOf(rightPeakHalluxKpa, rightPeakMth1Kpa, rightPeakMth2Kpa, rightPeakMth4Kpa, rightPeakHeelKpa)
+
     val isSustainedHotspot2Day: Boolean
         get() = consecutiveThermalDays >= 2 && !sustainedThermalSide.isNullOrBlank()
 
@@ -77,7 +96,10 @@ data class DailyFootMetricEntity(
         }
 
     val pressureExceed: Int
-        get() = if (leftPeakPressureKpa >= 200f || rightPeakPressureKpa >= 200f || cleanStanceMeanPressureKpa >= 100f) 1 else 0
+        get() = if (leftPeakPressureKpa >= SensorConstants.PRESSURE_THRESHOLD_WARNING.toFloat() ||
+            rightPeakPressureKpa >= SensorConstants.PRESSURE_THRESHOLD_WARNING.toFloat() ||
+            cleanStanceMeanPressureKpa >= 100f
+        ) 1 else 0
 
     val isValidSwell: Boolean
         get() = thermalExceed == 1 && pressureExceed == 1

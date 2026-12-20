@@ -1,0 +1,157 @@
+Diabetes melitus merupakan penyakit yang dapat
+menimbulkan berbagai masalah kesehatan apabila
+tidak ditangani dengan baik. Salah satu
+komplikasinya adalah \textit{Diabetic Foot
+Ulcer} (DFU), yaitu luka pada kaki penderita
+diabetes yang dapat berkembang menjadi infeksi
+serius. Pada sebagian penderita, kerusakan
+saraf menyebabkan kaki menjadi kurang peka
+terhadap rasa sakit atau tekanan. Akibatnya,
+tekanan berlebih dan perubahan kondisi kaki
+dapat tidak disadari. Pemeriksaan di fasilitas
+kesehatan tetap diperlukan, tetapi perubahan
+yang terjadi ketika seseorang beraktivitas
+sehari-hari tidak selalu dapat terpantau.
+
+Untuk membantu mengatasi masalah tersebut,
+tim \textit{Capstone Project} Universitas
+Gadjah Mada mengembangkan \textbf{DiabFoot
+Guard}, sebuah sol sepatu pintar atau
+\textit{smart insole}. Alat ini dirancang
+untuk mengukur tekanan pada telapak kaki,
+suhu kaki, dan gerakan saat berjalan.
+Tujuannya adalah memberikan informasi awal
+mengenai kondisi kaki sehingga pengguna
+dapat lebih memperhatikan perubahan yang
+berpotensi menimbulkan risiko. DiabFoot
+Guard merupakan alat bantu pemantauan,
+bukan alat untuk memastikan seseorang
+mengalami DFU atau menggantikan
+pemeriksaan dokter.
+
+Setiap sol dilengkapi \textbf{lima sensor
+tekanan} yang berada di bagian ibu jari,
+pangkal jari kaki pertama, kedua, dan
+kelima, serta tumit. Titik-titik ini
+dipilih karena merupakan beberapa
+bagian kaki yang menerima beban ketika
+berdiri atau berjalan. Ada pula satu
+sensor suhu pada bagian tengah telapak
+kaki dan satu sensor gerak untuk
+mengenali aktivitas berjalan. Data dari
+sensor diproses oleh ESP32-C3, sedangkan
+rangkaian elektronik utama ditempatkan
+dalam kotak terpisah di luar telapak
+agar sol tetap relatif tipis untuk
+digunakan di dalam sepatu.
+
+Informasi dari alat dikirim secara
+nirkabel melalui \textit{Bluetooth Low
+Energy} (BLE) ke aplikasi Android.
+Melalui aplikasi, pengguna dapat
+melihat informasi tekanan, suhu,
+dan aktivitas berjalan serta
+menerima peringatan ketika pembacaan
+menunjukkan kondisi yang perlu
+diperhatikan. Aplikasi juga dirancang
+untuk menyimpan riwayat pengukuran
+sehingga perubahan kondisi dari
+waktu ke waktu dapat ditinjau
+kembali. Dengan cara ini, pengguna
+diharapkan dapat lebih terlibat
+dalam memantau kondisi kakinya
+dan mengetahui kapan perlu
+berkonsultasi dengan tenaga
+kesehatan.
+
+Setelah prototipe dibuat, tim
+melakukan serangkaian pengujian
+untuk memastikan bahwa sensor
+dan aplikasi dapat bekerja
+sesuai rancangan. Hasil pengujian
+sensor suhu menunjukkan rata-rata
+selisih pembacaan terhadap alat
+pembanding sebesar
+\textbf{0,388~$^\circ$C}.
+Sensor tekanan menghasilkan
+rata-rata kesalahan pengukuran
+sebesar \textbf{2,90\%},
+sedangkan variasi hasil ketika
+pengukuran diulang sebesar
+\textbf{6,07\%}. Angka-angka
+tersebut menunjukkan bahwa
+performa sensor memenuhi
+kriteria pengujian teknis
+yang ditetapkan dalam proyek ini.
+
+Pada pengujian berjalan, hasil
+penghitungan langkah menunjukkan
+tingkat kesesuaian keseluruhan
+sebesar \textbf{99,00\%}.
+Sistem juga menunjukkan kesesuaian
+penentuan fase berjalan sebesar
+\textbf{96,30\%} terhadap acuan
+pengujian. Dalam pengujian
+pengiriman data, seluruh
+\textbf{223 paket} yang diamati
+berhasil diterima tanpa kehilangan
+paket. Aplikasi berhasil memproses
+\textbf{99,63\%} paket pada
+pengujian terkait. Selain itu,
+pengujian operasi kontinu mencatat
+pengiriman 31.202 paket tanpa
+gangguan aplikasi yang terdeteksi.
+Hasil ini menunjukkan bahwa fungsi
+dasar pembacaan, pengiriman, dan
+tampilan data sudah berjalan
+dengan baik pada kondisi pengujian.
+
+Sumber daya prototipe menggunakan
+baterai isi ulang berkapasitas
+\textbf{300~mAh}. Pada uji awal,
+baterai bertahan sekitar
+\textbf{1,77 jam}. Sementara itu,
+pengujian pada konfigurasi
+pengiriman data tertentu
+menghasilkan durasi operasi
+sebesar \textbf{2,97 jam},
+atau sekitar 178 menit.
+Hasil kedua ini secara perhitungan
+cukup untuk mendukung
+\textbf{satu sesi pengujian
+selama 120 menit}, sebagaimana
+direncanakan.
+
+Sistem peringatan risiko telah
+diperiksa melalui empat skenario
+simulasi dan menunjukkan hasil
+yang sesuai dengan aturan yang
+dibuat. Namun, keberhasilan
+tersebut belum berarti alat
+telah terbukti dapat mendeteksi
+atau mencegah luka kaki diabetik
+secara klinis. Hingga tahap
+laporan ini, pengujian pemakaian
+masih dilakukan pada subjek
+tanpa diabetes.
+
+Secara keseluruhan,
+\textbf{DiabFoot Guard telah
+berhasil diwujudkan sebagai
+prototipe pemantauan kaki}
+yang menggabungkan sensor,
+pengiriman data nirkabel,
+dan aplikasi ponsel.
+Hasil pengujian awal memberikan
+dasar untuk melanjutkan
+pengembangan, terutama pada
+ketahanan baterai, kenyamanan
+penggunaan, kekuatan komponen,
+dan pengujian bersama pasien.
+Dengan penyempurnaan tersebut,
+DiabFoot Guard diharapkan dapat
+menjadi pilihan alat bantu
+pemantauan kaki diabetik yang
+praktis, mudah digunakan,
+dan dapat mendukung upaya
+pencegahan komplikasi sejak dini

@@ -18,9 +18,4 @@ class ProcessStepCountUseCase @Inject constructor(
     operator fun invoke(packet: SensorPacket, isLeft: Boolean): Int {
         return stepCounterService.processPacket(packet, isLeft)
     }
-
-    /**
-     * Overload for getting the current total without processing.
-     */
-    fun getTotalSteps(): Int = stepCounterService.totalSteps
 }

@@ -1,0 +1,7 @@
+sample_idx,ref_temp_c,measured_temp_c,measured_temp_f,adc_16bit,adc_12bit,vout_v,r_ntc_kohm,abs_error_c,rel_error_pct,instrument,side
+1,31.70,31.99,89.58,15188,2356,1.898,7.382,0.290,0.91,Infrared Thermo Gun,Left
+2,32.00,31.32,88.38,15004,2327,1.875,7.596,0.680,2.13,Infrared Thermo Gun,Left
+3,34.20,35.43,95.77,16107,2498,2.013,6.390,1.230,3.60,Infrared Thermo Gun,Left
+4,51.20,49.61,121.30,19353,3002,2.419,3.642,1.590,3.11,Infrared Thermo Gun,Left
+5,44.20,44.80,112.64,18356,2847,2.294,4.382,0.600,1.36,Infrared Thermo Gun,Left
+6,38.60,38.03,100.45,16770,2601,2.096,5.742,0.570,1.48,Infrared Thermo Gun,Left

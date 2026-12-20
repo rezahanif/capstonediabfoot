@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="580" viewBox="0 0 1040 580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1040" height="580" fill="#ffffff"/>
+  <rect x="0" y="0" width="1040" height="6" fill="#2563eb"/>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="42" font-size="22" font-weight="700" fill="#0f172a">TEST-01: Absolute Error Spread (Min–Max &amp; Samples)</text>
+  <text x="80" y="66" font-size="13" fill="#475569">Session dispersion across Batch 1 (span 0.910 °C), Batches 2–5 (1.300–1.680 °C), and Combined 5x (1.750 °C)</text>
+  <line x1="80.0" y1="465.0" x2="1000.0" y2="465.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="469.0" font-size="12" fill="#64748b" text-anchor="end">0.00</text>
+  <line x1="80.0" y1="425.0" x2="1000.0" y2="425.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="429.0" font-size="12" fill="#64748b" text-anchor="end">0.25</text>
+  <line x1="80.0" y1="385.0" x2="1000.0" y2="385.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="389.0" font-size="12" fill="#64748b" text-anchor="end">0.50</text>
+  <line x1="80.0" y1="345.0" x2="1000.0" y2="345.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="349.0" font-size="12" fill="#64748b" text-anchor="end">0.75</text>
+  <line x1="80.0" y1="305.0" x2="1000.0" y2="305.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="309.0" font-size="12" fill="#64748b" text-anchor="end">1.00</text>
+  <line x1="80.0" y1="265.0" x2="1000.0" y2="265.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="269.0" font-size="12" fill="#64748b" text-anchor="end">1.25</text>
+  <line x1="80.0" y1="225.0" x2="1000.0" y2="225.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="229.0" font-size="12" fill="#64748b" text-anchor="end">1.50</text>
+  <line x1="80.0" y1="185.0" x2="1000.0" y2="185.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="189.0" font-size="12" fill="#64748b" text-anchor="end">1.75</text>
+  <line x1="80.0" y1="145.0" x2="1000.0" y2="145.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68.0" y="149.0" font-size="12" fill="#64748b" text-anchor="end">2.00</text>
+  <text x="26" y="285.0" font-size="13" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 26 285.0)">Absolute Error |T_meas − T_ref| (°C)</text>
+  <line x1="80.0" y1="305.0" x2="1000.0" y2="305.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="8,5"/>
+  <rect x="258.0" y="279.0" width="118" height="21" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="317.0" y="293.5" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">1.00 °C Limit</text>
+  <rect x="140.7" y="313.0" width="32" height="145.6" rx="6" fill="#ccfbf1" fill-opacity="0.7" stroke="#0f766e" stroke-width="1"/>
+  <line x1="134.7" y1="458.6" x2="178.7" y2="458.6" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="134.7" y1="313.0" x2="178.7" y2="313.0" stroke="#0f766e" stroke-width="2.5"/>
+  <circle cx="146.7" cy="458.6" r="4.0" fill="#0d9488" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="156.7" cy="447.4" r="4.0" fill="#0d9488" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="166.7" cy="439.4" r="4.0" fill="#0d9488" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="146.7" cy="388.2" r="4.0" fill="#0d9488" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="156.7" cy="370.6" r="4.0" fill="#0d9488" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="166.7" cy="313.0" r="4.0" fill="#0d9488" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <line x1="138.7" y1="413.8" x2="174.7" y2="413.8" stroke="#0f172a" stroke-width="2.2"/>
+  <polygon points="156.7,396.4 163.2,402.9 156.7,409.4 150.2,402.9" fill="#042f2e" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="97.7" y="278.0" width="118" height="30" rx="5" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="156.7" y="291.0" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">Δ = 0.910 °C</text>
+  <text x="156.7" y="304.5" font-size="10.5" fill="#475569" text-anchor="middle">max 0.950 / min 0.040</text>
+  <text x="156.7" y="487.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 1</text>
+  <text x="156.7" y="503.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-10-29)</text>
+  <text x="156.7" y="523.0" font-size="10.5" font-weight="600" fill="#166534" text-anchor="middle">MAE 0.388 · PASSED</text>
+  <rect x="294.0" y="188.2" width="32" height="268.8" rx="6" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1"/>
+  <line x1="288.0" y1="457.0" x2="332.0" y2="457.0" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="288.0" y1="188.2" x2="332.0" y2="188.2" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="300.0" cy="457.0" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="310.0" cy="399.4" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="320.0" cy="341.8" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="300.0" cy="335.4" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="310.0" cy="314.6" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="320.0" cy="188.2" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <line x1="292.0" y1="338.6" x2="328.0" y2="338.6" stroke="#0f172a" stroke-width="2.2"/>
+  <polygon points="310.0,332.9 316.5,339.4 310.0,345.9 303.5,339.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="251.0" y="153.2" width="118" height="30" rx="5" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="310.0" y="166.2" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">Δ = 1.680 °C</text>
+  <text x="310.0" y="179.7" font-size="10.5" fill="#475569" text-anchor="middle">max 1.730 / min 0.050</text>
+  <text x="310.0" y="487.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 2</text>
+  <text x="310.0" y="503.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-10-30)</text>
+  <text x="310.0" y="523.0" font-size="10.5" font-weight="600" fill="#166534" text-anchor="middle">MAE 0.785 · PASSED</text>
+  <rect x="447.3" y="210.6" width="32" height="208.0" rx="6" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1"/>
+  <line x1="441.3" y1="418.6" x2="485.3" y2="418.6" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="441.3" y1="210.6" x2="485.3" y2="210.6" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="453.3" cy="418.6" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="463.3" cy="373.8" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="473.3" cy="369.0" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="453.3" cy="356.2" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="463.3" cy="268.2" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="473.3" cy="210.6" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <line x1="445.3" y1="362.6" x2="481.3" y2="362.6" stroke="#0f172a" stroke-width="2.2"/>
+  <polygon points="463.3,326.2 469.8,332.7 463.3,339.2 456.8,332.7" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="404.3" y="175.6" width="118" height="30" rx="5" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="463.3" y="188.6" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">Δ = 1.300 °C</text>
+  <text x="463.3" y="202.1" font-size="10.5" fill="#475569" text-anchor="middle">max 1.590 / min 0.290</text>
+  <text x="463.3" y="487.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 3</text>
+  <text x="463.3" y="503.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-10-31)</text>
+  <text x="463.3" y="523.0" font-size="10.5" font-weight="600" fill="#166534" text-anchor="middle">MAE 0.827 · PASSED</text>
+  <rect x="600.7" y="196.2" width="32" height="256.0" rx="6" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1"/>
+  <line x1="594.7" y1="452.2" x2="638.7" y2="452.2" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="594.7" y1="196.2" x2="638.7" y2="196.2" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="606.7" cy="452.2" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="616.7" cy="373.8" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="626.7" cy="351.4" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="606.7" cy="333.8" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="616.7" cy="309.8" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="626.7" cy="196.2" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <line x1="598.7" y1="342.6" x2="634.7" y2="342.6" stroke="#0f172a" stroke-width="2.2"/>
+  <polygon points="616.7,329.7 623.2,336.2 616.7,342.7 610.2,336.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="557.7" y="161.2" width="118" height="30" rx="5" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="616.7" y="174.2" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">Δ = 1.600 °C</text>
+  <text x="616.7" y="187.7" font-size="10.5" fill="#475569" text-anchor="middle">max 1.680 / min 0.080</text>
+  <text x="616.7" y="487.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 4</text>
+  <text x="616.7" y="503.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-11-01)</text>
+  <text x="616.7" y="523.0" font-size="10.5" font-weight="600" fill="#166534" text-anchor="middle">MAE 0.805 · PASSED</text>
+  <rect x="754.0" y="178.6" width="32" height="252.8" rx="6" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1"/>
+  <line x1="748.0" y1="431.4" x2="792.0" y2="431.4" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="748.0" y1="178.6" x2="792.0" y2="178.6" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="760.0" cy="431.4" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="770.0" cy="378.6" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="780.0" cy="356.2" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="760.0" cy="329.0" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="770.0" cy="325.8" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="780.0" cy="178.6" r="4.0" fill="#3b82f6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <line x1="752.0" y1="342.6" x2="788.0" y2="342.6" stroke="#0f172a" stroke-width="2.2"/>
+  <polygon points="770.0,326.8 776.5,333.3 770.0,339.8 763.5,333.3" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="711.0" y="143.6" width="118" height="30" rx="5" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="770.0" y="156.6" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">Δ = 1.580 °C</text>
+  <text x="770.0" y="170.1" font-size="10.5" fill="#475569" text-anchor="middle">max 1.790 / min 0.210</text>
+  <text x="770.0" y="487.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Batch 5</text>
+  <text x="770.0" y="503.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(2026-11-02)</text>
+  <text x="770.0" y="523.0" font-size="10.5" font-weight="600" fill="#166534" text-anchor="middle">MAE 0.823 · PASSED</text>
+  <line x1="846.7" y1="105.0" x2="846.7" y2="513.0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="907.3" y="178.6" width="32" height="280.0" rx="6" fill="#e2e8f0" fill-opacity="0.7" stroke="#1e293b" stroke-width="1"/>
+  <line x1="901.3" y1="458.6" x2="945.3" y2="458.6" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="901.3" y1="178.6" x2="945.3" y2="178.6" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="911.3" cy="458.6" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="923.3" cy="457.0" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="935.3" cy="452.2" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="917.3" cy="447.4" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="929.3" cy="439.4" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="911.3" cy="431.4" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="923.3" cy="418.6" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="935.3" cy="399.4" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="917.3" cy="388.2" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="929.3" cy="378.6" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="911.3" cy="373.8" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="923.3" cy="373.8" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="935.3" cy="370.6" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="917.3" cy="369.0" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="929.3" cy="356.2" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="911.3" cy="356.2" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="923.3" cy="351.4" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="935.3" cy="341.8" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="917.3" cy="335.4" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="929.3" cy="333.8" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="911.3" cy="329.0" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="923.3" cy="325.8" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="935.3" cy="314.6" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="917.3" cy="313.0" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="929.3" cy="309.8" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="911.3" cy="268.2" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="923.3" cy="210.6" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="935.3" cy="196.2" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="917.3" cy="188.2" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="929.3" cy="178.6" r="4.0" fill="#475569" fill-opacity="0.78" stroke="#ffffff" stroke-width="1"/>
+  <line x1="905.3" y1="356.2" x2="941.3" y2="356.2" stroke="#0f172a" stroke-width="2.2"/>
+  <polygon points="923.3,342.4 929.8,348.9 923.3,355.4 916.8,348.9" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="864.3" y="143.6" width="118" height="30" rx="5" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="923.3" y="156.6" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">Δ = 1.750 °C</text>
+  <text x="923.3" y="170.1" font-size="10.5" fill="#475569" text-anchor="middle">max 1.790 / min 0.040</text>
+  <text x="923.3" y="487.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Combined</text>
+  <text x="923.3" y="503.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">(5x, n=30)</text>
+  <text x="923.3" y="523.0" font-size="10.5" font-weight="600" fill="#166534" text-anchor="middle">MAE 0.726 · PASSED</text>
+  <line x1="80.0" y1="465.0" x2="1000.0" y2="465.0" stroke="#334155" stroke-width="1.5"/>
+  <rect x="80" y="546.0" width="18" height="12" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="105" y="556.0" font-size="12" fill="#334155">Min–Max Range (Δ = max − min)</text>
+  <circle cx="326" cy="552.0" r="4.5" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+  <text x="338" y="556.0" font-size="12" fill="#334155">Individual Sample |Error|</text>
+  <line x1="510" y1="552.0" x2="532" y2="552.0" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="540" y="556.0" font-size="12" fill="#334155">Median |Error|</text>
+  <polygon points="658,546.0 664,552.0 658,558.0 652,552.0" fill="#f59e0b" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="672" y="556.0" font-size="12" fill="#334155">Mean (MAE)</text>
+  <line x1="766" y1="552.0" x2="796" y2="552.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="804" y="556.0" font-size="12" fill="#334155">1.00 °C MAE Limit</text>
+</svg>

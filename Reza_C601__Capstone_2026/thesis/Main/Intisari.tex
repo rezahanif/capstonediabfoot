@@ -1,0 +1,35 @@
+\mbox{}\indent Diabetes melitus merupakan salah satu penyakit kronis dengan prevalensi tertinggi di Indonesia, dengan jumlah penderita yang diperkirakan telah mencapai 20,4 juta jiwa. Kondisi yang tidak terkontrol dalam jangka panjang akan memicu komplikasi serius, salah satunya adalah ulkus kaki diabetik
+(\textit{diabetic foot ulcer}/DFU). Di Indonesia, prevalensi DFU tercatat mencapai 15\% dari total penderita diabetes dan berkontribusi terhadap 80\% angka rawat inap, dengan tingkat amputasi 30\% dan mortalitas 32\%. Kondisi pra-ulseratif seperti peningkatan tekanan plantar berlebih dan asimetri suhu kulit kaki akibat inflamasi lokal dapat terdeteksi sebelum luka terbuka terbentuk, namun metode pemeriksaan klinis yang ada bersifat episodik dan
+sangat bergantung pada kepatuhan pasien untuk melakukan kontrol rutin,
+sehingga tidak mampu memantau kondisi kaki secara kontinu dalam aktivitas
+sehari-hari.
+
+Untuk menjawab kesenjangan tersebut, proyek ini mengembangkan
+\textit{DiabFoot Guard}, yaitu sistem \textit{smart insole} berbasis
+\textit{Internet of Things} (IoT) untuk pemantauan dini risiko DFU yang
+dapat digunakan secara mandiri oleh penderita diabetes melitus. Setiap
+insole dilengkapi lima sensor \textit{Force Sensitive Resistor} (FSR) untuk
+mengukur distribusi tekanan plantar, satu termistor NTC untuk memantau suhu
+permukaan kulit, dan satu unit IMU MPU-6050 untuk analisis kinematika gaya
+jalan, kesemuanya dikendalikan oleh mikrokontroler ESP32-C3. Data dari kedua
+insole dikirimkan secara nirkabel melalui protokol BLE~5.0 ke aplikasi
+Android yang dikembangkan menggunakan Kotlin, menampilkan
+\textit{heatmap} tekanan plantar secara \textit{real-time} beserta tren
+asimetri suhu bilateral. Data kemudian disinkronkan ke \textit{cloud
+backend} berbasis Python FastAPI dan PostgreSQL melalui protokol MQTT untuk
+analisis tren jangka panjang oleh tenaga medis.
+
+Dokumen C-501 ini memaparkan hasil analisis studi pustaka, pemodelan
+matematis sistem secara menyeluruh, serta proses pemilihan dan justifikasi
+komponen. Pemodelan mencakup rantai akuisisi data dari sensor FSR dan NTC
+melalui konfigurasi pembagi tegangan dan ADC 12-bit, konversi suhu
+menggunakan persamaan Beta termistor, estimasi sudut gaya jalan melalui
+\textit{complementary filter} IMU, serta dua metode filter sinyal berupa
+\textit{Low Pass Filter} berbasis RC dan \textit{Digital Low Pass Filter}
+(DLPF). Algoritma deteksi
+risiko mengadopsi pendekatan \textit{threshold-based} berbasis panduan klinis
+IWGDF dan literatur yang relevan dengan ambang batas asimetri suhu bilateral $\Delta T \geq 2{,}2^\circ$C, tekanan plantar puncak $PP \geq 200$~kPa, integral tekanan terhadap waktu $PP \geq 105.2$~kPa dan rasio tekanan kaki depan terhadap tekanan kaki belakang $R/F \geq 2$~kPa yang mampu berjalan sepenuhnya pada ESP32-C3 dengan latensi di bawah 100~ms. Sistem dirancang
+untuk beroperasi minimal 8~jam dengan sumber daya baterai LiPo, dan
+prototipe fungsional yang dihasilkan diharapkan menjadi alternatif preventif
+yang terjangkau untuk mendukung upaya pencegahan DFU pada layanan kesehatan
+tingkat primer di Indonesia.

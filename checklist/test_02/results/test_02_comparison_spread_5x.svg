@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1120" height="650" fill="#FFFFFF"/>
+  <rect x="90" y="122" width="974" height="376" fill="#F8FAFC" rx="4"/>
+  <!-- Title -->
+  <text x="56" y="46" font-size="22" font-weight="700" fill="#0F172A">TEST-02: Relative Error Distribution &amp; Min–Max Spread per Session</text>
+  <text x="56" y="72" font-size="13.5" fill="#475569">Individual Load-Point Relative Errors (3.20–10.55 kg), Min–Max Whiskers &amp; Session Mean MRE vs. 15.00% Limit</text>
+  <!-- Legend -->
+  <g transform="translate(56, 92)" font-size="12" fill="#334155">
+    <circle cx="6" cy="-4" r="4.5" fill="#0F766E" opacity="0.85"/>
+    <text x="17" y="0">Batch 1 Load Point</text>
+    <circle cx="155" cy="-4" r="4.5" fill="#D97706" opacity="0.85"/>
+    <text x="166" y="0">Batches 2–5 Load Point</text>
+    <line x1="320" y1="-4" x2="344" y2="-4" stroke="#0F172A" stroke-width="2.5"/>
+    <text x="351" y="0">Min–Max Range Whisker</text>
+    <polygon points="515,-10 522,-4 515,2 508,-4" fill="#0F172A"/>
+    <text x="529" y="0">Session Mean MRE</text>
+    <line x1="660" y1="-4" x2="690" y2="-4" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <text x="698" y="0" fill="#991B1B" font-weight="600">Target Limit (15.00%)</text>
+  </g>
+  <line x1="90" y1="498.0" x2="1064" y2="498.0" stroke="#64748B" stroke-width="1.5"/>
+  <text x="78" y="502.0" text-anchor="end" font-size="12" fill="#475569">0%</text>
+  <line x1="90" y1="435.3" x2="1064" y2="435.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="439.3" text-anchor="end" font-size="12" fill="#475569">3%</text>
+  <line x1="90" y1="372.7" x2="1064" y2="372.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="376.7" text-anchor="end" font-size="12" fill="#475569">6%</text>
+  <line x1="90" y1="310.0" x2="1064" y2="310.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="314.0" text-anchor="end" font-size="12" fill="#475569">9%</text>
+  <line x1="90" y1="247.3" x2="1064" y2="247.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="251.3" text-anchor="end" font-size="12" fill="#475569">12%</text>
+  <line x1="90" y1="184.7" x2="1064" y2="184.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="188.7" text-anchor="end" font-size="12" fill="#475569">15%</text>
+  <line x1="90" y1="122.0" x2="1064" y2="122.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="126.0" text-anchor="end" font-size="12" fill="#475569">18%</text>
+  <text x="28" y="310.0" transform="rotate(-90 28 310.0)" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">Relative Error (%)</text>
+  <line x1="901.7" y1="122.0" x2="901.7" y2="498.0" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <rect x="149.2" y="408.8" width="44" height="51.0" rx="6" fill="#0F766E" opacity="0.12"/>
+  <line x1="171.2" y1="408.8" x2="171.2" y2="459.8" stroke="#0F766E" stroke-width="2.6"/>
+  <line x1="157.2" y1="408.8" x2="185.2" y2="408.8" stroke="#0F766E" stroke-width="2.6"/>
+  <line x1="157.2" y1="459.8" x2="185.2" y2="459.8" stroke="#0F766E" stroke-width="2.6"/>
+  <circle cx="155.2" cy="432.8" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 1 · 3.20 kg · 3.12%</title></circle>
+  <circle cx="163.2" cy="446.4" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 1 · 4.05 kg · 2.47%</title></circle>
+  <circle cx="171.2" cy="439.5" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 1 · 5.00 kg · 2.80%</title></circle>
+  <circle cx="179.2" cy="459.8" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 1 · 8.20 kg · 1.83%</title></circle>
+  <circle cx="187.2" cy="408.8" r="4.8" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 1 · 10.55 kg · 4.27%</title></circle>
+  <polygon points="171.2,429.9 178.7,437.4 171.2,444.9 163.7,437.4" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="171.2" y="398.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Max 4.27%</text>
+  <text x="171.2" y="476.8" text-anchor="middle" font-size="11" fill="#475569">Min 1.83%</text>
+  <rect x="181.2" y="429.4" width="56" height="16" rx="3" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="209.2" y="440.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">μ=2.90%</text>
+  <text x="171.2" y="522.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Batch 1</text>
+  <text x="171.2" y="538.0" text-anchor="middle" font-size="11" fill="#0F766E" font-weight="600">(2026-10-29)</text>
+  <text x="171.2" y="560.0" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">Span: 2.44%</text>
+  <text x="171.2" y="576.0" text-anchor="middle" font-size="10.5" fill="#475569">[1.83% – 4.27%]</text>
+  <text x="171.2" y="593.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Headroom: 10.73%</text>
+  <rect x="311.5" y="315.2" width="44" height="61.6" rx="6" fill="#D97706" opacity="0.12"/>
+  <line x1="333.5" y1="315.2" x2="333.5" y2="376.8" stroke="#D97706" stroke-width="2.6"/>
+  <line x1="319.5" y1="315.2" x2="347.5" y2="315.2" stroke="#D97706" stroke-width="2.6"/>
+  <line x1="319.5" y1="376.8" x2="347.5" y2="376.8" stroke="#D97706" stroke-width="2.6"/>
+  <circle cx="317.5" cy="315.2" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 2 · 3.20 kg · 8.75%</title></circle>
+  <circle cx="325.5" cy="363.9" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 2 · 4.05 kg · 6.42%</title></circle>
+  <circle cx="333.5" cy="376.8" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 2 · 5.00 kg · 5.80%</title></circle>
+  <circle cx="341.5" cy="337.6" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 2 · 8.20 kg · 7.68%</title></circle>
+  <circle cx="349.5" cy="345.5" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 2 · 10.55 kg · 7.30%</title></circle>
+  <polygon points="333.5,340.3 341.0,347.8 333.5,355.3 326.0,347.8" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="333.5" y="305.2" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Max 8.75%</text>
+  <text x="333.5" y="393.8" text-anchor="middle" font-size="11" fill="#475569">Min 5.80%</text>
+  <rect x="343.5" y="339.8" width="56" height="16" rx="3" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="371.5" y="351.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">μ=7.19%</text>
+  <text x="333.5" y="522.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Batch 2</text>
+  <text x="333.5" y="538.0" text-anchor="middle" font-size="11" fill="#D97706" font-weight="600">(2026-10-29)</text>
+  <text x="333.5" y="560.0" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">Span: 2.95%</text>
+  <text x="333.5" y="576.0" text-anchor="middle" font-size="10.5" fill="#475569">[5.80% – 8.75%]</text>
+  <text x="333.5" y="593.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Headroom: 6.25%</text>
+  <rect x="473.8" y="235.0" width="44" height="112.6" rx="6" fill="#D97706" opacity="0.12"/>
+  <line x1="495.8" y1="235.0" x2="495.8" y2="347.6" stroke="#D97706" stroke-width="2.6"/>
+  <line x1="481.8" y1="235.0" x2="509.8" y2="235.0" stroke="#D97706" stroke-width="2.6"/>
+  <line x1="481.8" y1="347.6" x2="509.8" y2="347.6" stroke="#D97706" stroke-width="2.6"/>
+  <circle cx="479.8" cy="315.2" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 3 · 3.20 kg · 8.75%</title></circle>
+  <circle cx="487.8" cy="235.0" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 3 · 4.05 kg · 12.59%</title></circle>
+  <circle cx="495.8" cy="322.5" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 3 · 5.00 kg · 8.40%</title></circle>
+  <circle cx="503.8" cy="329.8" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 3 · 8.20 kg · 8.05%</title></circle>
+  <circle cx="511.8" cy="347.6" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 3 · 10.55 kg · 7.20%</title></circle>
+  <polygon points="495.8,302.5 503.3,310.0 495.8,317.5 488.3,310.0" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="495.8" y="225.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Max 12.59%</text>
+  <text x="495.8" y="364.6" text-anchor="middle" font-size="11" fill="#475569">Min 7.20%</text>
+  <rect x="505.8" y="302.0" width="56" height="16" rx="3" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="533.8" y="313.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">μ=9.00%</text>
+  <text x="495.8" y="522.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Batch 3</text>
+  <text x="495.8" y="538.0" text-anchor="middle" font-size="11" fill="#D97706" font-weight="600">(2026-10-30)</text>
+  <text x="495.8" y="560.0" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">Span: 5.39%</text>
+  <text x="495.8" y="576.0" text-anchor="middle" font-size="10.5" fill="#475569">[7.20% – 12.59%]</text>
+  <text x="495.8" y="593.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Headroom: 2.41%</text>
+  <rect x="636.2" y="217.3" width="44" height="88.6" rx="6" fill="#D97706" opacity="0.12"/>
+  <line x1="658.2" y1="217.3" x2="658.2" y2="305.8" stroke="#D97706" stroke-width="2.6"/>
+  <line x1="644.2" y1="217.3" x2="672.2" y2="217.3" stroke="#D97706" stroke-width="2.6"/>
+  <line x1="644.2" y1="305.8" x2="672.2" y2="305.8" stroke="#D97706" stroke-width="2.6"/>
+  <circle cx="642.2" cy="217.3" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 4 · 3.20 kg · 13.44%</title></circle>
+  <circle cx="650.2" cy="224.6" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 4 · 4.05 kg · 13.09%</title></circle>
+  <circle cx="658.2" cy="305.8" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 4 · 5.00 kg · 9.20%</title></circle>
+  <circle cx="666.2" cy="258.6" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 4 · 8.20 kg · 11.46%</title></circle>
+  <circle cx="674.2" cy="290.2" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 4 · 10.55 kg · 9.95%</title></circle>
+  <polygon points="658.2,251.7 665.7,259.2 658.2,266.7 650.7,259.2" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="658.2" y="207.3" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Max 13.44%</text>
+  <text x="658.2" y="322.8" text-anchor="middle" font-size="11" fill="#475569">Min 9.20%</text>
+  <rect x="668.2" y="251.2" width="56" height="16" rx="3" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="696.2" y="262.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">μ=11.43%</text>
+  <text x="658.2" y="522.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Batch 4</text>
+  <text x="658.2" y="538.0" text-anchor="middle" font-size="11" fill="#D97706" font-weight="600">(2026-10-30)</text>
+  <text x="658.2" y="560.0" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">Span: 4.24%</text>
+  <text x="658.2" y="576.0" text-anchor="middle" font-size="10.5" fill="#475569">[9.20% – 13.44%]</text>
+  <text x="658.2" y="593.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Headroom: 1.56%</text>
+  <rect x="798.5" y="266.3" width="44" height="48.9" rx="6" fill="#D97706" opacity="0.12"/>
+  <line x1="820.5" y1="266.3" x2="820.5" y2="315.2" stroke="#D97706" stroke-width="2.6"/>
+  <line x1="806.5" y1="266.3" x2="834.5" y2="266.3" stroke="#D97706" stroke-width="2.6"/>
+  <line x1="806.5" y1="315.2" x2="834.5" y2="315.2" stroke="#D97706" stroke-width="2.6"/>
+  <circle cx="804.5" cy="315.2" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 5 · 3.20 kg · 8.75%</title></circle>
+  <circle cx="812.5" cy="276.2" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 5 · 4.05 kg · 10.62%</title></circle>
+  <circle cx="820.5" cy="314.2" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 5 · 5.00 kg · 8.80%</title></circle>
+  <circle cx="828.5" cy="284.1" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 5 · 8.20 kg · 10.24%</title></circle>
+  <circle cx="836.5" cy="266.3" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Batch 5 · 10.55 kg · 11.09%</title></circle>
+  <polygon points="820.5,283.7 828.0,291.2 820.5,298.7 813.0,291.2" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="820.5" y="256.3" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Max 11.09%</text>
+  <text x="820.5" y="332.2" text-anchor="middle" font-size="11" fill="#475569">Min 8.75%</text>
+  <rect x="830.5" y="283.2" width="56" height="16" rx="3" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="858.5" y="294.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">μ=9.90%</text>
+  <text x="820.5" y="522.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Batch 5</text>
+  <text x="820.5" y="538.0" text-anchor="middle" font-size="11" fill="#D97706" font-weight="600">(2026-10-31)</text>
+  <text x="820.5" y="560.0" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">Span: 2.34%</text>
+  <text x="820.5" y="576.0" text-anchor="middle" font-size="10.5" fill="#475569">[8.75% – 11.09%]</text>
+  <text x="820.5" y="593.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Headroom: 3.91%</text>
+  <rect x="960.8" y="217.3" width="44" height="242.5" rx="6" fill="#4F46E5" opacity="0.12"/>
+  <line x1="982.8" y1="217.3" x2="982.8" y2="459.8" stroke="#4F46E5" stroke-width="2.6"/>
+  <line x1="968.8" y1="217.3" x2="996.8" y2="217.3" stroke="#4F46E5" stroke-width="2.6"/>
+  <line x1="968.8" y1="459.8" x2="996.8" y2="459.8" stroke="#4F46E5" stroke-width="2.6"/>
+  <circle cx="975.6" cy="432.8" r="3.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 3.20 kg · 3.12%</title></circle>
+  <circle cx="1000.8" cy="446.4" r="3.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 4.05 kg · 2.47%</title></circle>
+  <circle cx="986.4" cy="439.5" r="3.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 5.00 kg · 2.80%</title></circle>
+  <circle cx="972.0" cy="459.8" r="3.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 8.20 kg · 1.83%</title></circle>
+  <circle cx="997.2" cy="408.8" r="3.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 10.55 kg · 4.27%</title></circle>
+  <circle cx="982.8" cy="315.2" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 3.20 kg · 8.75%</title></circle>
+  <circle cx="968.4" cy="363.9" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 4.05 kg · 6.42%</title></circle>
+  <circle cx="993.6" cy="376.8" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 5.00 kg · 5.80%</title></circle>
+  <circle cx="979.2" cy="337.6" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 8.20 kg · 7.68%</title></circle>
+  <circle cx="964.8" cy="345.5" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 10.55 kg · 7.30%</title></circle>
+  <circle cx="990.0" cy="315.2" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 3.20 kg · 8.75%</title></circle>
+  <circle cx="975.6" cy="235.0" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 4.05 kg · 12.59%</title></circle>
+  <circle cx="1000.8" cy="322.5" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 5.00 kg · 8.40%</title></circle>
+  <circle cx="986.4" cy="329.8" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 8.20 kg · 8.05%</title></circle>
+  <circle cx="972.0" cy="347.6" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 10.55 kg · 7.20%</title></circle>
+  <circle cx="997.2" cy="217.3" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 3.20 kg · 13.44%</title></circle>
+  <circle cx="982.8" cy="224.6" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 4.05 kg · 13.09%</title></circle>
+  <circle cx="968.4" cy="305.8" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 5.00 kg · 9.20%</title></circle>
+  <circle cx="993.6" cy="258.6" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 8.20 kg · 11.46%</title></circle>
+  <circle cx="979.2" cy="290.2" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 10.55 kg · 9.95%</title></circle>
+  <circle cx="964.8" cy="315.2" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 3.20 kg · 8.75%</title></circle>
+  <circle cx="990.0" cy="276.2" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 4.05 kg · 10.62%</title></circle>
+  <circle cx="975.6" cy="314.2" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 5.00 kg · 8.80%</title></circle>
+  <circle cx="1000.8" cy="284.1" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 8.20 kg · 10.24%</title></circle>
+  <circle cx="986.4" cy="266.3" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.0" opacity="0.92"><title>Combined 5x · 10.55 kg · 11.09%</title></circle>
+  <polygon points="982.8,321.7 990.3,329.2 982.8,336.7 975.3,329.2" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="982.8" y="207.3" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Max 13.44%</text>
+  <text x="982.8" y="476.8" text-anchor="middle" font-size="11" fill="#475569">Min 1.83%</text>
+  <rect x="992.8" y="321.2" width="56" height="16" rx="3" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="1020.8" y="332.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">μ=8.08%</text>
+  <text x="982.8" y="522.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Combined 5x</text>
+  <text x="982.8" y="538.0" text-anchor="middle" font-size="11" fill="#4F46E5" font-weight="600">(5 Sessions)</text>
+  <text x="982.8" y="560.0" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">Span: 11.61%</text>
+  <text x="982.8" y="576.0" text-anchor="middle" font-size="10.5" fill="#475569">[1.83% – 13.44%]</text>
+  <text x="982.8" y="593.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Headroom: 1.56%</text>
+  <line x1="90" y1="184.7" x2="1064" y2="184.7" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8,5"/>
+  <rect x="892.0" y="155.7" width="164" height="22" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="974.0" y="170.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">Target Limit: 15.00% MRE</text>
+  <line x1="56" y1="612.0" x2="1064.0" y2="612.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="632.0" font-size="11.5" fill="#64748B">Multi-session relative error distribution across 5 test batches (2026-10-29 to 2026-10-31). Hover points in SVG viewers for load-point details.</text>
+</svg>

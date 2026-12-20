@@ -1,0 +1,112 @@
+\section{Dampak Global}
+\label{sec:dampak-global}
+
+DFU merupakan komplikasi diabetes yang memiliki konsekuensi klinis dan ekonomi pada berbagai sistem pelayanan kesehatan di dunia. Komplikasi tersebut dapat berkembang dari kondisi berisiko menjadi ulkus, infeksi, hingga tindakan amputasi apabila tidak mendapatkan pencegahan dan penanganan yang memadai. Kondisi tersebut menjadikan pencegahan DFU sebagai permasalahan yang relevan tidak hanya pada tingkat individu, tetapi juga pada tingkat sistem kesehatan.
+
+Dalam konteks tersebut, \textit{smart insole} yang dikembangkan memiliki potensi untuk mendukung pergeseran pendekatan dari pemantauan yang bersifat periodik menuju pemantauan kondisi kaki selama aktivitas sehari-hari. Sistem memanfaatkan sensor suhu untuk mengidentifikasi perubahan temperatur kaki dan sensor tekanan untuk memantau paparan beban mekanis pada area plantar. IMU kemudian digunakan untuk mengidentifikasi aktivitas pengguna sehingga data tekanan dan suhu dapat diinterpretasikan berdasarkan kondisi pemakaian.
+
+Potensi manfaat pemantauan suhu didukung oleh studi acak terkontrol~\cite{lavery2007}, yang menunjukkan bahwa pemantauan suhu plantar yang disertai tindakan pencegahan pada pasien diabetes berisiko tinggi menghasilkan kejadian ulserasi yang lebih rendah dibandingkan terapi standar, yaitu sebesar 4,7\% dibandingkan 12,2\%, serta memperpanjang waktu hingga terjadinya ulserasi. Temuan tersebut memberikan dasar bahwa pemantauan suhu dapat menjadi bagian dari strategi pencegahan DFU. Namun, besarnya efek tersebut tidak dapat secara langsung digeneralisasikan terhadap sistem yang dikembangkan karena terdapat perbedaan perangkat, protokol pemantauan, populasi, dan mekanisme tindak lanjut.
+
+Pada aspek mekanis, pedoman IWGDF merekomendasikan alas kaki terapeutik dengan efek pengurangan tekanan plantar yang telah terbukti untuk membantu mencegah kekambuhan ulkus plantar. Salah satu kriteria \textit{pressure relief} yang memadai adalah pengurangan \textit{peak plantar pressure} sebesar setidaknya 30\% pada lokasi dengan tekanan tinggi~\cite{iwgdf_guidelines_2023}. Hal tersebut memberikan dasar bahwa pengurangan paparan tekanan plantar merupakan mekanisme yang relevan dalam pencegahan DFU.
+
+Apabila teknologi serupa diadopsi secara luas, dampak yang diharapkan adalah meningkatnya kemampuan untuk mengidentifikasi perubahan kondisi kaki sebelum berkembang menjadi komplikasi yang lebih berat. Sistem juga dapat mendukung pengumpulan data longitudinal mengenai kondisi kaki selama aktivitas sehari-hari. Namun, implementasi global menghadapi tantangan berupa perbedaan sistem pelayanan kesehatan, daya beli, infrastruktur digital, literasi teknologi, serta akses terhadap tenaga kesehatan.
+
+Oleh karena itu, pengembangan lebih lanjut perlu mempertimbangkan prinsip \textit{affordability}, \textit{usability}, \textit{reliability}, dan interoperabilitas. Perangkat yang memiliki performa teknis tinggi tetapi tidak terjangkau atau sulit digunakan oleh populasi sasaran tidak akan menghasilkan dampak populasi yang optimal. Dengan demikian, kontribusi global dari solusi ini tidak hanya ditentukan oleh kemampuan teknis perangkat, tetapi juga oleh kemampuannya untuk diadaptasikan terhadap kondisi sosial, ekonomi, dan sistem kesehatan yang berbeda.
+
+\section{Dampak Ekonomis}
+\label{sec:dampak-ekonomis}
+
+Dari aspek ekonomi, DFU memiliki konsekuensi berupa peningkatan biaya pelayanan kesehatan akibat kebutuhan pemeriksaan, perawatan luka, obat-obatan, rawat inap, tindakan bedah, hingga amputasi. Oleh karena itu, pencegahan komplikasi dan identifikasi kondisi berisiko pada tahap awal memiliki potensi nilai ekonomi apabila mampu mengurangi kebutuhan terhadap intervensi dengan biaya yang lebih tinggi.
+
+Klaim dampak ekonomi dalam penelitian ini dibedakan antara biaya sistem yang dapat diperkirakan berdasarkan komponen perangkat dan potensi biaya komplikasi yang diperoleh dari literatur. Data biaya komplikasi digunakan sebagai basis justifikasi besarnya masalah, bukan sebagai bukti bahwa penggunaan prototipe secara langsung menghasilkan penghematan.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Estimasi beban biaya komplikasi kaki diabetik sebagai basis justifikasi ekonomi}
+    \label{tab:dampak-ekonomi}
+    \begin{tabular}{|p{5.5cm}|p{5cm}|l|}
+        \hline
+        \textbf{Komponen Biaya} & \textbf{Estimasi} & \textbf{Sumber} \\
+        \hline
+        Perawatan pasien kaki diabetik yang menjalani amputasi (Indonesia) & 
+        Rp45,5 juta per pasien (rerata biaya perawatan) & 
+        \cite{zufry2018amputasi} \\
+        \hline
+        Beban biaya tambahan tahunan akibat DFU (AS, sebagai pembanding skala) & 
+        USD~11.710--16.883 per pasien per tahun & 
+        \cite{rice2014} \\
+        \hline
+        Beban sistem kesehatan akibat DFU (AS, sebagai pembanding skala) & 
+        USD~9,1--13,2 miliar per tahun & 
+        \cite{rice2014} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Pada konteks Indonesia, \cite{zufry2018amputasi} melaporkan rerata biaya perawatan sebesar Rp45,5 juta pada pasien kaki diabetik yang menjalani amputasi di RS Dr. Zainoel Abidin Banda Aceh. Data tersebut menunjukkan besarnya konsekuensi ekonomi yang dapat muncul ketika komplikasi kaki diabetik telah berkembang hingga membutuhkan amputasi.
+
+Sebagai pembanding internasional, \cite{rice2014} melaporkan tambahan biaya pelayanan kesehatan tahunan sebesar USD~11.710 pada pasien Medicare dan USD~16.883 pada pasien dengan asuransi swasta dibandingkan dengan pasien tanpa DFU yang memiliki karakteristik awal serupa. Studi tersebut juga memperkirakan beban tambahan bagi pembayar layanan kesehatan sebesar USD~9,1--13,2 miliar per tahun. Nilai tersebut tidak dapat digeneralisasikan secara langsung ke Indonesia karena terdapat perbedaan sistem pembiayaan, harga pelayanan kesehatan, pola perawatan, dan karakteristik populasi. Namun, konsistensi mengenai tingginya beban ekonomi DFU juga didukung oleh tinjauan literatur~\cite{waibel2024}, sedangkan \cite{armstrong2020} menunjukkan bahwa komplikasi kaki diabetik memiliki konsekuensi jangka panjang dan beban biaya langsung yang substansial.
+
+Potensi manfaat ekonomi \textit{smart insole} berasal dari kemungkinan mengidentifikasi perubahan kondisi kaki lebih awal sehingga pengguna dapat melakukan tindakan preventif sebelum kondisi berkembang menjadi komplikasi yang membutuhkan biaya lebih besar. Mekanisme tersebut dapat berupa pengurangan aktivitas ketika terdeteksi indikator risiko, pemeriksaan kaki secara mandiri, penyesuaian alas kaki atau \textit{offloading}, serta konsultasi dengan tenaga kesehatan apabila kondisi tetap berisiko.
+
+Dengan demikian, manfaat ekonomi sistem tidak hanya bergantung pada harga perangkat, tetapi pada kemampuannya menghasilkan \textit{cost avoidance}. Untuk memberikan gambaran proporsional tanpa mengklaim penghematan riil, digunakan rasio:
+\begin{equation}
+    R_{CA} = \frac{C_{\mathrm{sistem}}}{C_{\mathrm{komplikasi}}}
+    \label{eq:cost-avoidance}
+\end{equation}
+dengan $C_{\mathrm{sistem}}$ merupakan estimasi biaya produksi atau \textit{bill of materials} satu unit \textit{smart insole}, sedangkan $C_{\mathrm{komplikasi}}$ merupakan estimasi biaya satu episode penanganan komplikasi, seperti ulkus aktif atau amputasi.
+
+Nilai $R_{CA} \ll 1$ menunjukkan bahwa biaya perangkat secara nominal lebih kecil dibandingkan biaya penanganan satu episode komplikasi. Kondisi tersebut menunjukkan adanya potensi keunggulan biaya dari pendekatan preventif. Namun, nilai tersebut tidak dapat diinterpretasikan sebagai bukti penghematan aktual karena belum memperhitungkan probabilitas terjadinya DFU, sensitivitas dan spesifisitas sistem, kepatuhan pengguna, efektivitas tindakan setelah peringatan, biaya pemeliharaan, serta \textit{number needed to screen}.
+
+Dengan demikian, evaluasi ekonomi yang lebih komprehensif pada penelitian lanjutan perlu menggunakan pendekatan \textit{cost-effectiveness analysis} atau \textit{cost-utility analysis}. Analisis tersebut dapat membandingkan biaya implementasi sistem dengan jumlah kasus DFU yang berhasil dicegah, amputasi yang berhasil dihindari, serta perubahan \textit{quality-adjusted life years} (QALY) apabila data klinis jangka panjang telah tersedia.
+
+\section{Dampak Lingkungan}
+\label{sec:dampak-lingkungan}
+
+Implementasi \textit{smart insole} memiliki dampak lingkungan yang bersifat dua arah. Dari sisi positif, sistem berpotensi mendukung pemantauan pasien di rumah sehingga sebagian kunjungan ke fasilitas kesehatan dapat dilakukan berdasarkan kebutuhan yang teridentifikasi dari hasil pemantauan. Apabila pemantauan jarak jauh dapat mengurangi perjalanan yang sebenarnya tidak diperlukan, konsumsi energi dan emisi yang berkaitan dengan transportasi juga berpotensi berkurang.
+
+Namun, penggunaan perangkat elektronik dalam jumlah besar juga meningkatkan potensi timbulnya limbah elektronik (\textit{electronic waste}). Sistem terdiri atas sensor, mikrokontroler, modul komunikasi, baterai, kabel, dan komponen elektronik lainnya yang memiliki masa pakai tertentu. Apabila perangkat diterapkan pada populasi yang besar dan komponen tidak dapat diperbaiki atau digunakan kembali, peningkatan jumlah perangkat yang dibuang dapat menjadi konsekuensi lingkungan.
+
+Oleh karena itu, aspek lingkungan perlu dipertimbangkan sejak tahap desain. Salah satu pendekatan yang dapat diterapkan adalah \textit{design for maintenance}, \textit{design for repair}, dan \textit{design for disassembly}. Modul elektronik dapat dirancang agar dapat dilepas dari bagian insole sehingga kerusakan pada material alas kaki tidak mengharuskan seluruh perangkat dibuang. Sensor atau modul yang mengalami kerusakan juga dapat diganti secara individual.
+
+Penggunaan baterai isi ulang serta komponen modular dapat memperpanjang masa penggunaan perangkat dan mengurangi frekuensi penggantian. Dengan demikian, dampak lingkungan dari implementasi tidak hanya ditentukan oleh manfaat pemantauan jarak jauh, tetapi juga oleh keseluruhan siklus hidup perangkat, mulai dari produksi, penggunaan, pemeliharaan, hingga pembuangan.
+
+Apabila perangkat dikembangkan lebih lanjut untuk produksi massal, analisis \textit{life-cycle assessment} (LCA) dapat dilakukan untuk membandingkan dampak lingkungan antara penggunaan \textit{smart insole} dan metode pemantauan konvensional. Analisis tersebut dapat mempertimbangkan penggunaan material, konsumsi energi, umur perangkat, frekuensi penggantian komponen, dan pengelolaan limbah elektronik.
+
+\section{Dampak Sosial}
+\label{sec:dampak-sosial}
+
+Dari aspek sosial, \textit{smart insole} berpotensi meningkatkan keterlibatan pasien dalam pemantauan kondisi kaki dan mendukung \textit{self-management}. Pengguna dapat memperoleh informasi mengenai kondisi kaki selama aktivitas sehari-hari, sehingga perubahan kondisi yang berpotensi meningkatkan risiko dapat diketahui lebih awal dibandingkan apabila pemantauan hanya dilakukan ketika pasien datang ke fasilitas kesehatan.
+
+Manfaat tersebut memiliki relevansi dengan strategi pencegahan DFU karena pemantauan suhu plantar yang disertai tindakan preventif telah menunjukkan manfaat klinis pada pasien diabetes berisiko tinggi~\cite{lavery2007}. Dalam sistem yang diusulkan, hasil pemantauan tidak berhenti pada proses pengukuran, tetapi diharapkan menjadi dasar untuk tindakan pengguna. Ketika sistem mengidentifikasi kondisi berisiko, pengguna dapat memperoleh peringatan untuk mengurangi aktivitas, melakukan pemeriksaan kaki, atau melakukan tindakan \textit{offloading}. Apabila indikator risiko menetap atau ditemukan kelainan pada kaki, pengguna dapat diarahkan untuk melakukan konsultasi dengan tenaga kesehatan.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/alur_bab6.png}
+\caption{Alur Sistem}
+\label{fig:alur_bab6}
+\end{figure}
+
+Pada gambar~\ref{fig:alur_bab6}, alur tersebut menunjukkan bahwa sistem bukan ditujukan untuk menggantikan diagnosis dokter, tetapi sebagai alat bantu pemantauan yang menghubungkan kondisi pengguna sehari-hari dengan kebutuhan tindak lanjut. Dalam konteks Indonesia, sistem dapat dikembangkan agar informasi risiko dapat digunakan oleh pengguna sebagai dasar untuk melakukan konsultasi pada fasilitas pelayanan kesehatan, termasuk puskesmas atau fasilitas kesehatan lainnya.
+
+Dampak sosial juga berkaitan dengan peningkatan akses terhadap pemantauan. Pemantauan yang dilakukan selama aktivitas sehari-hari dapat memberikan informasi tambahan bagi pengguna yang memiliki keterbatasan untuk melakukan pemeriksaan kaki secara rutin. Namun, manfaat tersebut dapat berkurang apabila perangkat membutuhkan smartphone, koneksi internet, atau literasi digital yang tidak tersedia pada seluruh kelompok pengguna.
+
+Oleh karena itu, desain sistem perlu mempertimbangkan \textit{usability} dan aksesibilitas. Antarmuka harus memberikan informasi risiko dengan cara yang mudah dipahami oleh pengguna dan tidak mengharuskan pengguna memiliki pengetahuan teknis mengenai sensor atau algoritma. Selain itu, mekanisme peringatan perlu dirancang agar tidak menghasilkan terlalu banyak alarm yang tidak diperlukan karena \textit{false positive} dan \textit{alarm fatigue} dapat menurunkan kepercayaan serta kepatuhan pengguna.
+
+Aspek sosial lainnya adalah privasi dan keamanan data. Apabila data pemantauan dikirimkan kepada pihak lain, sistem perlu menerapkan mekanisme pengamanan yang sesuai agar informasi kesehatan pengguna tidak dapat diakses oleh pihak yang tidak berwenang. Implementasi pada skala luas juga perlu menentukan pihak yang bertanggung jawab dalam menerima dan menindaklanjuti informasi risiko agar data yang dihasilkan perangkat tidak berhenti sebagai informasi tanpa tindakan.
+
+\section{Kesimpulan Analisis Dampak}
+\label{sec:kesimpulan-dampak}
+
+Berdasarkan empat dimensi analisis, \textit{smart insole} memiliki potensi dampak positif pada pengelolaan risiko DFU, tetapi besarnya dampak masih bergantung pada validasi lebih lanjut dan keberhasilan implementasi.
+
+Pada dimensi global, sistem berpotensi mendukung pergeseran pendekatan dari pemantauan yang bersifat periodik menuju pemantauan selama aktivitas sehari-hari. Pemantauan suhu memiliki dasar bukti klinis sebagai bagian dari strategi pencegahan DFU, sedangkan pengurangan tekanan plantar melalui \textit{offloading} memiliki dasar dalam pedoman pencegahan kekambuhan ulkus~\cite{lavery2007,iwgdf_guidelines_2023}. Namun, penerapan global perlu mempertimbangkan perbedaan akses teknologi, sistem kesehatan, dan kemampuan ekonomi.
+
+Pada dimensi ekonomi, tingginya biaya penanganan komplikasi kaki diabetik memberikan dasar bahwa strategi preventif memiliki potensi nilai ekonomi. Rasio $R_{CA}$ dapat digunakan untuk memberikan gambaran awal mengenai perbandingan biaya perangkat dengan biaya komplikasi. Namun, rasio tersebut belum merupakan bukti penghematan aktual karena efektivitas klinis dan biaya implementasi belum divalidasi.
+
+Pada dimensi lingkungan, pemantauan jarak jauh berpotensi mengurangi sebagian kebutuhan perjalanan pasien, tetapi implementasi perangkat elektronik secara luas juga meningkatkan potensi limbah elektronik. Oleh karena itu, desain modular, dapat diperbaiki, dan dapat dibongkar menjadi aspek penting dalam pengembangan lebih lanjut.
+
+Pada dimensi sosial, sistem berpotensi meningkatkan keterlibatan pasien dalam \textit{self-management} dan menyediakan informasi tambahan bagi tenaga kesehatan. Namun, keberhasilan manfaat tersebut bergantung pada kemampuan pengguna memahami hasil deteksi dan melakukan tindakan yang tepat. Sistem juga perlu memperhatikan aksesibilitas, \textit{alarm fatigue}, privasi, dan keamanan data.
+
+Secara keseluruhan, dampak utama yang dapat diklaim dari penelitian ini adalah kemampuan teknis prototipe dalam melakukan pemantauan parameter yang relevan dengan risiko DFU. Sementara itu, dampak jangka panjang berupa penurunan insidensi ulkus, pengurangan amputasi, peningkatan \textit{ulcer-free days}, maupun penghematan biaya masih merupakan potensi yang didukung oleh literatur dan belum dapat dianggap sebagai hasil langsung penelitian. Pembuktian dampak tersebut memerlukan penelitian lanjutan berupa uji klinis prospektif atau terkontrol serta evaluasi ekonomi yang mempertimbangkan biaya dan \textit{outcome} klinis secara bersamaan.

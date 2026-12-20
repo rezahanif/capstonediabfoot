@@ -27,12 +27,6 @@ class DualFootStepCounter(
         return totalSteps
     }
 
-    /** Convenience helper to process raw string. */
-    fun processBleString(raw: String, isLeft: Boolean): Int? {
-        val packet = SensorPacket.fromBleString(raw) ?: return null
-        return if (isLeft) processLeft(packet) else processRight(packet)
-    }
-
     /** WALKING > TRANSITION > STANDING — whichever foot is more active wins. */
     val dominantState: WalkState
         get() {

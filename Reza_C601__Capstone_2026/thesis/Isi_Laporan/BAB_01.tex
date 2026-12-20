@@ -1,0 +1,136 @@
+    \section{Latar Belakang}
+    \label{sec:Latar_Belakang}
+
+    Diabetes melitus (DM) telah berkembang menjadi salah satu krisis kesehatan terbesar di era modern. Menurut data \textit{International Diabetes Federation} (IDF) pada tahun 2024, sebanyak 589 juta orang di seluruh dunia hidup dengan kondisi diabetes, dengan proyeksi peningkatan yang mengkhawatirkan mencapai 783 juta jiwa pada tahun 2045. Beban kesehatan ini tidak hanya dirasakan secara medis dari sisi penurunan kualitas hidup pasien, tetapi juga memberikan tekanan makro yang sangat besar pada sistem jaminan kesehatan publik serta produktivitas ekonomi global. Di negara-negara berkembang, situasi ini diperparah oleh keterbatasan akses terhadap layanan kesehatan preventif, persebaran fasilitas medis yang tidak merata, serta rendahnya kesadaran awal masyarakat terhadap risiko penyakit metabolik ini. 
+    
+    Dalam lanskap global tersebut, Indonesia berada pada posisi yang sangat mengkhawatirkan. Data statistik internasional mencatat bahwa jumlah penderita diabetes di Indonesia telah menembus angka sekitar 20,4 juta jiwa dengan tingkat prevalensi mencapai 11,3\% pada kelompok usia dewasa, yang menempatkan Indonesia di peringkat ke-5 dunia dengan jumlah penderita terbanyak \cite{idf_atlas_2024}. Tren peningkatan ini juga tercermin secara linear dalam data epidemiologi nasional, di mana prevalensi diabetes di Indonesia mengalami lonjakan signifikan dari 5,7\% menjadi 11,7\% berdasarkan laporan Survei Kesehatan Indonesia (SKI) \cite{ski_kemenkes_2023}. Kondisi kritis ini semakin diperparah oleh fenomena \textit{unaware cases} di masyarakat; hanya satu dari lima penderita yang menyadari bahwa mereka mengidap diabetes, dan tingkat pasien yang mendapatkan tatalaksana klinis secara rutin di fasilitas pelayanan kesehatan masih sangat rendah. Jika tidak ada intervensi preventif yang terukur, jumlah penderita diabetes di Indonesia diproyeksikan melonjak hingga mencapai 28,6 juta jiwa pada tahun 2045 \cite{idf_atlas_2024}.
+
+    Kondisi diabetes yang tidak terkontrol dengan baik dalam jangka panjang akan memicu serangkaian komplikasi kronis yang merusak. Salah satu komplikasi yang paling dominan mengancam mobilitas pasien adalah neuropati diabetik perifer. Gula darah yang tinggi secara terus-menerus (\textit{kronis}) akan merusak struktur pembuluh darah mikro dan serabut saraf di seluruh tubuh, terutama pada ekstremitas bawah. Hampir 50\% dari total penderita diabetes dipastikan akan mengalami manifestasi neuropati ini sepanjang hidupnya \cite{iwgdf_guidelines_2023}. Dampak klinis utama dari kondisi ini adalah hilangnya sensasi protektif alami kaki terhadap nyeri, tekanan mekanis, maupun perubahan suhu (mati rasa). Akibatnya, penderita tidak lagi memiliki mekanisme pertahanan sensorik yang dapat memperingatkan mereka ketika terjadi cedera fisik pada kaki.
+
+    Ketidakmampuan merasakan stimulasi nyeri inilah yang menjadi akar dari komplikasi berantai yang fatal. Luka kecil yang timbul akibat gesekan alas kaki, kerikil, atau benda tajam dapat luput dari perhatian pasien, berkembang menjadi ulkus terbuka (\textit{diabetic foot ulcer}), mengalami infeksi parah, hingga berakhir pada kerusakan jaringan yang tidak dapat dipulihkan. Berdasarkan data \textit{International Working Group on the Diabetic Foot} (IWGDF), satu dari empat penderita diabetes akan mengalami ulkus pada kaki sepanjang masa hidupnya \cite{iwgdf_guidelines_2023}. Di Indonesia, manifestasi klinis ini tercatat sangat berat dengan tingkat prevalensi ulkus kaki diabetik mencapai 15\%, di mana kondisi tersebut berkontribusi terhadap 80\% dari total angka rawat inap pasien diabetes, serta memicu tingkat amputasi sebesar 30\% dan tingkat kematian yang menyentuh angka 32\% \cite{kemenkes_dfu_report_2022}. Lebih jauh lagi, 85\% dari seluruh tindakan amputasi tungkai bawah pada pasien diabetes dipicu secara langsung oleh komplikasi ulkus ini.
+
+    Dampak dari tindakan amputasi ini meluas secara masif melampaui aspek klinis semata. Pasien yang kehilangan anggota gerak bawah mengalami penurunan kemandirian fisik secara drastis, hilangnya kapasitas produktivitas kerja, serta beban psikologis traumatik yang berat. Angka mortalitas dalam kurun waktu satu tahun pasca-tindakan amputasi pada pasien ulkus kaki diabetik di Indonesia tercatat mencapai 14,8\% \cite{setiawan_dfu_mortality_2021}. Secara ekonomi, pembiayaan prosedur bedah, perawatan pasca-amputasi, dan rehabilitasi memerlukan biaya yang sangat besar, padahal sebagian besar penderita di Indonesia berada pada segmen ekonomi menengah ke bawah yang tidak memiliki ketahanan finansial berkelanjutan. Ironisnya, tingkat kekambuhan (\textit{rekurensi}) ulkus kaki pasca-penyembuhan juga sangat tinggi, yakni mencapai 40\% dalam waktu satu tahun dan meningkat hingga 65\% dalam waktu tiga tahun \cite{iwgdf_guidelines_2023}.
+
+    Permasalahan mendasar yang menjadi simpul utama dari seluruh rantai komplikasi fatal ini adalah ketiadaan sistem peringatan dini mekanis yang bertugas menggantikan fungsi sensasi nyeri tubuh yang telah hilang. Karena tidak adanya rasa sakit, intervensi medis sering kali terlambat dilakukan oleh pasien. Padahal, jika anomali dan luka awal pada jaringan plantar kaki dapat dideteksi sejak dini sebelum berkembang menjadi infeksi dalam, prosedur perawatan luka sederhana yang non-invasif sudah sangat cukup untuk mencegah risiko amputasi. Oleh karena itu, diperlukan sebuah solusi teknologi alternatif yang mampu melakukan pemantauan kondisi fisiologis dan parameter fisik pada kaki pasien diabetes secara aktif, kontinu, dan mandiri, sehingga risiko luka tersembunyi dapat dimitigasi dan tindakan preventif dapat segera diambil sebelum kerusakan jaringan sekunder terjadi.
+
+    \section{Penjabaran Masalah Umum Menjadi Masalah Teknis} \label{sec:Penjabaran_Masalah_Umum_Menjadi_Masalah_Teknis}
+
+
+Permasalahan yang diangkat pada Capstone Project ini adalah kebutuhan akan pendeteksian dini risiko \textit{Diabetic Foot Ulcer} (DFU) pada penderita diabetes melitus, khususnya sebelum terbentuk luka terbuka pada telapak kaki. Pada tahap sebelum terbentuknya ulkus, kaki penderita diabetes dapat mengalami kondisi pra-ulseratif berupa peningkatan tekanan mekanis pada area tertentu, pembentukan kalus, perubahan suhu lokal akibat inflamasi, maupun pola pembebanan kaki yang abnormal. Dalam klasifikasi Wagner, kondisi kaki dengan kulit yang masih utuh tetapi memiliki risiko ulserasi termasuk dalam \textit{grade 0}, sedangkan \textit{grade 1} telah menunjukkan adanya ulkus superfisial. Oleh karena itu, fokus dari proyek ini bukan untuk menggantikan proses diagnosis klinis DFU, melainkan untuk membantu mendeteksi indikator risiko sebelum kondisi berkembang menjadi luka terbuka.
+
+Pencegahan DFU secara klinis umumnya dilakukan melalui inspeksi kaki secara berkala, pemeriksaan hilangnya sensasi protektif menggunakan \textit{Semmes-Weinstein monofilament} atau garpu tala, evaluasi kondisi vaskular, edukasi perawatan kaki, serta penggunaan alas kaki yang sesuai. Selain itu, pada pasien dengan risiko sedang hingga tinggi, pemantauan suhu kulit kaki secara mandiri dapat digunakan untuk mengidentifikasi tanda awal inflamasi. Metode-metode tersebut memiliki peran penting dalam pelayanan kesehatan, tetapi penerapannya masih sangat bergantung pada frekuensi pemeriksaan, ketersediaan fasilitas, serta kepatuhan pasien dalam melakukan pemeriksaan mandiri secara rutin. Pemeriksaan sesaat juga belum dapat secara langsung menggambarkan perubahan tekanan plantar yang terjadi ketika pengguna sedang berdiri atau berjalan dalam aktivitas sehari-hari. Berdasarkan kondisi tersebut, diperlukan suatu alternatif sistem pemantauan yang dapat digunakan secara lebih praktis dalam aktivitas harian dan mampu mengamati indikator risiko DFU secara berkala.
+
+Topik ini termasuk dalam permasalahan rekayasa kompleks karena melibatkan berbagai kebutuhan teknis dan nonteknis yang saling berkaitan. Kompleksitas tersebut dijabarkan sebagai berikut.
+
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Pertimbangan ergonomi dan efektivitas pengukuran (Aspek A5).}  
+   Dalam mendeteksi diabetes ulkus, sistem ini mencangkup sub-permasalahan dalam mempertimbangkan aspek ergonomi dan efektivitas pengukuran sensor yang digunakan. Sistem ini dirancang untuk digunakan di dalam alas kaki, sehingga perangkat harus tetap tipis dan  nyaman pada telapak kaki pengguna. Aspek kenyamanan beririsan langsung dengan efektivitas pemantauan karena perangkat yang tidak nyaman cenderung tidak digunakan secara konsisten. Di sisi lain, sensor deteksi komersial memiliki keterbatasan berupa respons yang tidak sepenuhnya linear, kemungkinan perubahan karakteristik akibat pembebanan berulang, serta akurasi yang dipengaruhi oleh posisi pemasangan dan luas kontak.
+
+    \item \textbf{Keterlibatan berbagai disiplin ilmu dalam perancangan sistem (Aspek A6).}  
+    Pengembangan alat membutuhkan kolaborasi beberapa bidang ilmu. Anatomi dan fisiologi diperlukan untuk menentukan area telapak kaki yang berisiko mengalami pembebanan tinggi serta memahami hubungan diabetes, neuropati perifer, inflamasi, dan pembentukan ulkus. Fisika mekanika dan biomekanika digunakan untuk menganalisis data \textit{input } dari siklus berjalan. Instrumentasi biomedis dan elektronika diperlukan untuk mengubah keluaran sensor menjadi data pengukuran yang dapat diproses, termasuk proses kalibrasi dan pengurangan derau sinyal. Selain itu, aspek perancangan berbasis pengguna diperlukan untuk mengevaluasi kenyamanan, kemudahan penggunaan, dan penerimaan pengguna terhadap alat sebagai perangkat pemantauan harian.
+    
+    \item \textbf{Dampak dan Konsekuensi dalam Berbagai Konteks (Aspek A7).}
+    Sistem dirancang dengan mempertimbangkan dampak dan konsekuensi penerapannya dalam berbagai konteks, khususnya pada aspek klinis, ekonomi, sosial, dan aksesibilitas. Dalam konteks klinis, sistem ini berpotensi membantu deteksi dini risiko ulkus kaki diabetik sebelum berkembang menjadi luka terbuka yang lebih serius. Pemantauan parameter tekanan plantar, suhu kulit, dan aktivitas berjalan memungkinkan kondisi berisiko dikenali lebih awal sehingga tindakan pencegahan dapat dilakukan secara lebih cepat.
+    Dalam konteks ekonomi, sistem ini dirancang sebagai solusi pemantauan yang lebih terjangkau dibandingkan beberapa metode atau alat pemantauan sebelumnya, seperti pemeriksaan klinis berkala maupun sistem pengukuran tekanan plantar berbasis platform stasioner yang umumnya membutuhkan fasilitas khusus. Pemilihan komponen sistem dilakukan dengan mempertimbangkan keseimbangan antara biaya, fungsi, dan kelayakan implementasi. Dengan biaya pengembangan yang lebih rendah, sistem ini diharapkan dapat menjadi alternatif preventif yang lebih mudah diakses oleh pengguna, sekaligus berpotensi mengurangi beban biaya perawatan jangka panjang akibat komplikasi kaki diabetik, seperti perawatan luka kronis, rawat inap, maupun tindakan amputasi. Selain itu, dari sisi sosial dan aksesibilitas, sistem ini mendukung pemantauan mandiri yang lebih mudah dilakukan oleh pasien dalam aktivitas sehari-hari. Hal ini memungkinkan pengguna di berbagai daerah, termasuk wilayah dengan keterbatasan akses layanan kesehatan, tetap memperoleh informasi awal mengenai kondisi kaki secara lebih praktis, berkelanjutan, dan inklusif.
+
+    \item \textbf{Kebutuhan pemodelan matematis untuk menginterpretasikan risiko (Aspek A8).}  
+    Data mentah yang diperoleh dari sensor tidak dapat secara langsung digunakan untuk menentukan adanya peningkatan risiko pada kaki pengguna. Setiap data pengukuran perlu diolah dan dimodelkan agar dapat merepresentasikan kondisi fisik yang sebenarnya, seperti perubahan suhu, distribusi pembebanan pada telapak kaki, serta keterkaitannya dengan aktivitas pengguna. Selain itu, hasil pengukuran juga perlu dianalisis secara terintegrasi karena perubahan pada satu parameter belum tentu cukup untuk menggambarkan kondisi berisiko. Oleh karena itu, diperlukan pemodelan matematis dan metode interpretasi data yang sesuai agar sistem mampu membedakan kondisi normal selama aktivitas sehari-hari dengan kondisi yang berpotensi mengarah pada kerusakan jaringan atau risiko pembentukan ulkus kaki diabetik. 
+
+
+\end{enumerate}
+
+
+    \section{Kendala-Kendala yang Perlu Dipertimbangkan} 
+    \label{sec:Kendala-Kendala_yang_Perlu_Dipertimbangkan}
+    
+    Untuk mengembangkan solusi deteksi dini risiko ulkus diabetikum berbasis perangkat \textit{wearable}, terdapat beberapa kendala yang perlu dipertimbangkan agar implementasinya dapat berjalan secara efektif dan berkelanjutan. Pemilihan solusi tidak hanya didasarkan pada efektivitas teknis, tetapi juga harus mempertimbangkan aspek ekonomi, lingkungan, keselamatan, hukum dan legalitas, serta aspek teknis dan pengguna. Berikut adalah kendala-kendala utama yang perlu diperhatikan.
+
+\begin{enumerate}
+    \item \textbf{Aspek Ekonomi}\\
+    Solusi yang dikembangkan harus mempertimbangkan keterjangkauan biaya, mengingat sebagian besar penderita diabetes melitus di Indonesia berasal dari segmen ekonomi menengah ke bawah. Pemilihan komponen perangkat keras harus menyeimbangkan antara harga dan performa agar sistem dapat diproduksi dengan biaya yang wajar tanpa mengorbankan keandalan. Sistem yang terlalu mahal berpotensi sulit diadopsi secara luas, sehingga tujuan pencegahan dini ulkus diabetikum menjadi kurang optimal dari sisi dampak kesehatan masyarakat.
+    \item \textbf{Aspek Lingkungan}\\
+    Perangkat yang dirancang harus memperhatikan dampak lingkungan, baik dari segi material yang digunakan maupun konsumsi energi selama operasional. Penggunaan komponen elektronik harus meminimalkan potensi limbah elektronik (\textit{e-waste}) pada akhir masa pakai, serta memanfaatkan strategi efisiensi daya agar baterai tidak perlu diganti terlalu sering. Material yang bersentuhan langsung dengan kulit pengguna juga diharapkan aman secara hayati (\textit{biocompatible}) dan tidak menimbulkan dampak negatif bagi lingkungan maupun pengguna.
+    \item \textbf{Aspek Keselamatan}\\
+    Keamanan pengguna merupakan faktor kritis dalam perancangan perangkat yang digunakan dalam jangka waktu lama dan bersentuhan langsung dengan tubuh. Perangkat harus dirancang agar tidak menyebabkan iritasi kulit, panas berlebih, maupun risiko kelistrikan. Selain itu, sistem harus mampu memberikan informasi yang akurat untuk menghindari kesalahan interpretasi seperti \textit{false alarm} yang berulang dapat menyebabkan pengguna mengabaikan peringatan, sedangkan \textit{false negative} yang tidak terdeteksi merupakan risiko klinis yang jauh lebih berbahaya karena kondisi berisiko luput dari perhatian.
+    \item \textbf{Aspek Hukum, Legal, dan Perizinan}\\
+    Pengembangan perangkat pemantauan kesehatan harus mempertimbangkan regulasi yang berlaku di Indonesia. Penggunaan komunikasi nirkabel pada pita frekuensi 2,4~GHz harus sesuai dengan ketentuan yang ditetapkan oleh Kementerian Komunikasi dan Informatika terkait pita ISM (\textit{Industrial, Scientific, and Medical}). Apabila dikembangkan lebih lanjut sebagai alat kesehatan, perangkat wajib memenuhi persyaratan registrasi yang ditetapkan oleh Badan Pengawas Obat dan Makanan (BPOM) sesuai Peraturan Menteri Kesehatan Nomor 62 Tahun 2017 tentang Izin Edar Alat Kesehatan.
+    \item \textbf{Aspek Teknis dan Pengguna}\\
+    Di luar kategori-kategori umum di atas, terdapat kendala teknis dan faktor pengguna yang secara langsung memengaruhi kinerja sistem. Akurasi sensor menjadi kendala kritis dalam mengukur paramater klinis untuk mengindikasikan inflamasi pra-ulseratif. Desain perangkat pun harus tetap tipis dan nyaman agar tingkat kepatuhan pemakaian harian (\textit{user compliance}) pengguna tetap terjaga, karena rendahnya kepatuhan akan mengurangi efektivitas sistem secara keseluruhan meskipun kinerja teknis perangkat sudah optimal.
+
+\end{enumerate}
+
+Dengan mempertimbangkan seluruh kendala tersebut, diharapkan solusi yang dikembangkan tidak hanya unggul secara teknis, tetapi juga layak secara implementatif, aman digunakan, serta memiliki potensi untuk diterapkan secara luas dalam upaya pencegahan ulkus kaki diabetik di Indonesia.
+
+    \section{Mata Kuliah dan Kemampuan yang Mendukung} \label{sec:Mata_Kuliah_dan_Kemampuan_yang_Mendukung}
+Mata kuliah dan kemampuan yang mendukung penyelesaian \textit{Capstone Project} ini antara lain sebagai berikut.
+    \begin{enumerate}[label=\alph*.]
+    \item Pemrograman Dasar\\
+Mata kuliah ini berperan sebagai fondasi penulisan firmware MCU untuk membaca ADC sensor dan mengimplementasikan logika untuk parameter yang dipilih. Topik yang mendukung fungsi tersebut antara lain algoritma sekuensial, kondisional, looping serta iterasi.
+
+\item Kalkulus Variabel Tunggal\\
+Topik yang mendukung perancangan proyek yaitu integral tentu serta turunan. Spesifiknya pada bagian menghitung parameter tren atau mengolah data sensor untuk menghasilkan besaran tertentu. Secara matematis dapat didefinisikan sebagai integral tentu terhadap waktu dan turunan digunakan untuk mendeteksi laju perubahan.
+
+\item Fisika Mekanika Klasik\\
+Mata kuliah ini melibatkan hukum newton, tekanan, distribusi gaya, gerak dan kinematika. Termasuk konsep konversi satuan ke satuan lainnya untuk menyederhanakan masalah dan membuat parameter tersebut interpretatif.  
+
+\item Fisika Fluida, Kalor, dan Gelombang \\
+Mata kuliah fisika fluida, kalor, dan gelombang memberikan pemahaman mengenai konsep perpindahan energi, khususnya mekanisme perambatan kalor pada medium tertentu. Pemahaman ini menjadi dasar dalam menganalisis distribusi dan perubahan kalor pada suatu sistem, sehingga mendukung proses pengukuran serta interpretasi data termal
+
+\item Biologi\\
+Dasar pemahaman mekanisme biologis terutama fisiologi kulit dan jaringan lunak yang sangat berkaitan dengan materi respons inflamasi atau ulserasi pada kaki diabetes. Materi sistem saraf perifer juga menjelaskan neuropati perifer diabetik yang merupakan justifikasi utama kebutuhan perangkat wearable. 
+
+\item Metode Numeris\\
+Memberikan pemahaman mengenai aproksimasi numerik, integrasi numerik, dan metode iteratif yang digunakan dalam penyelesaian permasalahan komputasi secara efisien. Konsep tersebut mendukung implementasi pemrosesan sinyal dan perhitungan parameter analitik secara numerik pada sistem embedded dengan sumber daya yang terbatas, sehingga proses komputasi dapat dilakukan secara optimal dan akurat.
+
+\item Statistika\\
+memberikan dasar dalam pengolahan dan analisis data melalui statistik deskriptif, analisis rata-rata berbobot, serta penetapan nilai referensi klinis. Pengetahuan ini mendukung proses penentuan nilai ambang batas berbasis data populasi serta analisis dan validasi performa sistem monitoring agar hasil pengukuran memiliki tingkat keandalan yang baik.
+
+\item Isyarat dan Sistem\\
+Memberikan pemahaman representasi sinyal, respons sistem, domain frekuensi, dan karakteristik filter dalam pengolahan sinyal. Konsep-konsep tersebut menjadi landasan teori utama dalam analisis dan pemrosesan sinyal sensor, termasuk dalam memahami respons sistem terhadap sinyal masukan serta karakteristik noise yang memengaruhi kualitas sinyal.
+
+\item Analisis Untai Elektrik DC\\
+Mata kuliah analisis untai elektrik DC memberikan pemahaman mengenai hukum Kirchhoff, rangkaian pembagi tegangan, dan analisis rangkaian resistif sebagai dasar dalam perancangan sistem elektronik. Pengetahuan tersebut mendukung proses perancangan dan analisis rangkaian antarmuka sensor dengan sistem akuisisi data, termasuk dalam pengembangan rangkaian pengkondisi sinyal dasar agar keluaran sensor dapat diproses secara optimal.
+
+\item Sistem Mikroprosesor\\
+Mata kuliah sistem mikroprosesor memberikan pemahaman mengenai arsitektur mikrokontroler, komunikasi serial seperti I2C, SPI, dan UART, manajemen interupsi, serta pemrograman low-level dalam sistem tertanam. Pengetahuan tersebut menjadi dasar dalam memahami dan mengoperasikan unit pemrosesan utama pada sistem, termasuk proses komunikasi antar perangkat keras serta pengelolaan data secara real-time agar sistem dapat bekerja secara efisien dan terintegrasi.
+
+\item Elektronika Dasar\\
+Elektronika dasar memberikan pemahaman mengenai karakteristik komponen pasif seperti resistor dan kapasitor, rangkaian RC, serta prinsip dasar penguatan sinyal dalam sistem elektronik. Pengetahuan tersebut menjadi landasan dalam perancangan rangkaian antarmuka dan pengkondisi sinyal antara sensor dan unit pemrosesan digital agar sinyal yang dihasilkan dapat diproses secara stabil dan optimal.
+
+\item Jaringan Komunikasi dan Data\\
+Mata kuliah jaringan komunikasi dan data memberikan pemahaman mengenai mekanisme pertukaran data antar perangkat, termasuk komunikasi serial, transmisi data nirkabel, serta penggunaan protokol komunikasi seperti BLE, Wi-Fi, UART, I2C, dan SPI. Pengetahuan tersebut mendukung implementasi sistem monitoring yang mampu melakukan pengiriman dan penerimaan data sensor secara efisien, terintegrasi, dan real-time antar perangkat dalam suatu sistem embedded.
+
+\item Teknik Pengolahan Isyarat Biomedis\\
+Teknik pengolahan isyarat biomedis memberikan pemahaman mengenai filter digital, ekstraksi fitur sinyal biologis, dan reduksi artefak dalam proses pengolahan sinyal. Pengetahuan tersebut secara langsung mendukung implementasi algoritma pemfilteran serta ekstraksi parameter kuantitatif dari sinyal sensor dalam konteks biomedis agar informasi yang diperoleh representatif.
+
+\item Pengukuran dan Instrumentasi Biomedis\\
+pengukuran dan instrumentasi biomedis memberikan pemahaman mengenai prinsip transduksi, kalibrasi sensor, pengkondisian sinyal, dan akurasi pengukuran dalam sistem instrumentasi medis. Pengetahuan tersebut menjadi dasar dalam penerapan metodologi pengukuran yang valid dan andal, termasuk prosedur kalibrasi serta konversi satuan besaran fisik yang terukur agar hasil pengukuran memiliki ketelitian yang cukup.
+
+\item Elektronika Analog\\
+Elektronika analog memberikan pemahaman mengenai karakteristik dan analisis rangkaian analog, termasuk penguatan sinyal dan filter analog. Pengetahuan tersebut mendukung perancangan rangkaian pengkondisi sinyal agar keluaran sensor dapat diproses secara stabil dan sesuai dengan kebutuhan sistem digital.
+
+\item Anatomi dan Fisiologi\\
+Mata kuliah anatomi fisiologi memberikan pemahaman mengenai sistem muskuloskeletal, biomekanika gerak manusia, dan fisiologi aktivitas yang menjadi dasar dalam menganalisis kondisi tubuh manusia. Pengetahuan tersebut memberikan konteks klinis dan biologis dalam menentukan parameter monitoring yang relevan serta bermakna secara fisiologis, sehingga data yang diperoleh dapat diinterpretasikan sesuai dengan kondisi dan fungsi tubuh manusia.
+
+\item Teknik Biomekanika\\
+teknik biomekanika memberikan pemahaman mengenai analisis gaya pada tubuh, distribusi beban, kinematika, dan kinetika gerak manusia. Pengetahuan tersebut secara langsung mendukung pemahaman terhadap parameter biomekanika yang diukur dan dianalisis oleh sistem, serta membantu interpretasi hasil monitoring dalam konteks gerak dan fungsi tubuh manusia secara  tepat.
+
+\item Sensor dan Transduser\\
+Sensor dan transduser merupakan mata kuliah yang berperan untuk memberi pemahaman cara mendeteksi besaran fisik dan mengubahnya menjadi sinyal yang dapat diproses serta mengenai prinsip kerja sensor, karakteristik statik dan dinamik, sensitivitas, serta linearitas diperlukan agar keluaran sensor dapat diinterpretasikan secara tepat. Dengan memahami karakteristik dan keterbatasan sensor yang digunakan, proses pengukuran dan analisis data dapat dilakukan secara lebih akurat.
+
+\item Jaringan Komputer\\
+Mata kuliah jaringan komputer memberikan pemahaman mengenai konsep komunikasi data, protokol jaringan, dan mekanisme pertukaran informasi antar perangkat. Pengetahuan tersebut mendukung implementasi sistem komunikasi data pada perangkat monitoring, termasuk proses pengiriman dan pertukaran data secara nirkabel maupun melalui jaringan komputer.
+    \end{enumerate}
+
+\subsection{Usulan Solusi Potensial} 
+\label{subsec:Solusi Potensial}
+Berbagai solusi untuk pencegahan ulkus diabetikum telah dikembangkan sebelumnya, namun masing-masing masih memiliki keterbatasan yang signifikan. Pendekatan pemeriksaan klinis periodik seperti inspeksi visual, evaluasi sensasi kaki, dan pemeriksaan vaskular memiliki validitas diagnostik yang baik, tetapi bersifat episodik dan sangat bergantung pada kepatuhan pasien untuk melakukan kontrol rutin ke fasilitas kesehatan. Dalam konteks Indonesia, kepatuhan pemeriksaan berkala pada penderita diabetes melitus masih relatif rendah, terutama pada wilayah dengan keterbatasan akses layanan kesehatan spesialis.
+ 
+Selain itu, sistem pemantauan berbasis platform stasioner yang digunakan di laboratorium atau klinik mampu memberikan data tekanan plantar dengan resolusi tinggi, namun penggunaannya terbatas pada durasi pengukuran singkat dan kondisi lingkungan terkontrol. Kondisi tersebut menyebabkan data yang diperoleh kurang merepresentasikan pola pembebanan kaki pada aktivitas sehari-hari pengguna. Di sisi lain, beberapa perangkat wearable yang telah tersedia di pasaran umumnya lebih difokuskan untuk kebutuhan olahraga atau pemantauan aktivitas umum dan belum dirancang secara khusus untuk mendukung pemantauan risiko ulkus diabetikum pada penderita diabetes melitus.
+ 
+Berdasarkan berbagai solusi yang telah ada, masih terdapat celah berupa belum tersedianya sistem pemantauan yang dapat digunakan secara kontinu dalam aktivitas sehari-hari, nyaman digunakan tanpa mengganggu mobilitas, serta memiliki kemampuan untuk mendukung pemantauan kondisi kaki secara lebih komprehensif dan mudah diakses oleh pengguna. Selain itu, kebutuhan akan solusi dengan biaya yang lebih terjangkau dan sesuai dengan kondisi layanan kesehatan di Indonesia juga masih menjadi tantangan penting dalam implementasi teknologi pencegahan ulkus diabetikum.
+ 
+Untuk menjawab kebutuhan tersebut, proyek capstone ini mengusulkan \textbf{DiabFoot Guard,} yaitu sistem wearable berbasis insole untuk membantu pemantauan dini risiko ulkus diabetikum pada penderita diabetes melitus. Sistem dirancang agar dapat digunakan pada aktivitas harian secara praktis dengan tetap mempertahankan kenyamanan pengguna saat menggunakan alas kaki standar. Selain mendukung pemantauan mandiri, sistem juga diharapkan mampu menyediakan informasi kondisi kaki yang dapat digunakan sebagai pendukung evaluasi kesehatan secara berkala.
+
+Pada tahap pengembangan capstone, target utama proyek adalah menghasilkan prototipe fungsional yang mampu menunjukkan kelayakan penggunaan sistem dalam pemantauan risiko secara kontinu pada penderita diabetes melitus dengan neuropati perifer. Dengan demikian, solusi yang diusulkan diharapkan dapat menjadi alternatif preventif yang feasible untuk membantu menurunkan risiko komplikasi ulkus diabetikum, khususnya pada layanan kesehatan tingkat primer dan penggunaan mandiri di lingkungan sehari-hari.
+

@@ -1,0 +1,64 @@
+\section{Kesimpulan}
+\label{sec:kesimpulan}
+
+\subsection{Ringkasan Proses Desain dan Implementasi Produk}
+\label{subsec:ringkasan_desain}
+
+Sistem \textit{smart insole} \textbf{DiabFoot} telah berhasil dirancang dan diimplementasikan sebagai perangkat pemantauan kesehatan kaki diabetik secara kontinu untuk mendeteksi faktor risiko dini \textit{Diabetic Foot Ulcer} (DFU). Arsitektur produk mencakup empat lapisan terintegrasi:
+\begin{enumerate}
+    \item \textbf{Perangkat Keras (\textit{Hardware}):} Modul sol pintar bilateral (kaki kiri dan kanan) berbasis mikrokontroler ESP32-C3 yang terintegrasi dengan sensor suhu termistor NTC $10\,\mathrm{k}\Omega$ melalui ADC eksternal 16-bit ADS1115, matriks 5 zona sensor tekanan piezoresistif \textit{Force Sensitive Resistor} (FSR), serta sensor inersia 6-sumbu IMU MPU-6050 yang ditenagai baterai Li-Po 1-sel.
+    \item \textbf{Perangkat Lunak Tertanam (\textit{Firmware}):} Sistem akuisisi data \textit{real-time} pada ESP32-C3 yang menerapkan persamaan Steinhart-Hart ($\beta = 3950\,\mathrm{K}$) untuk konversi suhu, tabel kalibrasi linier \textit{piecewise} 11-titik (\textit{Look-Up Table}) dengan filter \textit{oversampling} 8-sampel dan kalibrasi tara awal untuk linearisasi tekanan FSR, pengaturan laju cuplik dinamis IMU ($50\,\mathrm{Hz}$ aktif / $20\,\mathrm{Hz}$ saat mobilitas rendah), serta protokol transmisi \textit{Bluetooth Low Energy} (BLE) GATT pada laju $5\,\mathrm{Hz}$.
+    \item \textbf{Aplikasi Mobile Android:} Dibangun menggunakan bahasa Kotlin dan Jetpack Compose dengan prinsip \textit{Clean Architecture} (lapisan \textit{presentation}, \textit{domain}, dan \textit{data}). Pemrosesan sinyal mencakup mesin status penghitung langkah dan fase gait (\texttt{WalkingFSM.kt}), persistensi lokal berbasis basis data Room, serta mesin inferensi klinis (\texttt{PromptRuleEngine.kt} dan \texttt{ClinicalScoringVariables.kt}) yang mengadopsi ambang asimetri termal $\Delta T \ge 2{,}2\,^\circ\mathrm{C}$ (Armstrong/IWGDF) dan tekanan plantar terkalibrasi berat badan ($P_{\mathrm{eff}} \ge 950\,\mathrm{kPa}$) dengan antarmuka ramah pasien (\textit{All Clear}, \textit{Attention}, \textit{No Data}).
+    \item \textbf{Layanan Awan (\textit{Cloud Backend}):} Server penyimpan data telemetri berbasis bahasa Go dan basis data PostgreSQL yang berfungsi sebagai repositori penyimpanan riwayat terstruktur tanpa memindahkan logika klinis dari perangkat pengguna.
+\end{enumerate}
+
+\subsection{Ringkasan Hasil Pengujian Produk}
+\label{subsec:hasil_pengujian}
+
+Berdasarkan pengujian empiris dan pembahasan rinci pada Bab~5 (Bagian~\ref{sec:pengujian}), seluruh parameter fungsional dan keandalan sistem DiabFoot telah terverifikasi memenuhi spesifikasi desain sebagaimana dirangkum pada Tabel~\ref{tab:master_verification_matrix}.
+
+\begin{table}[htbp]
+\centering
+\caption{Ringkasan Matriks Verifikasi Hasil Pengujian Sistem DiabFoot}
+\label{tab:master_verification_matrix}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|p{4.2cm}|p{3.8cm}|p{3.4cm}|c|}
+\hline
+\textbf{ID Uji} & \textbf{Parameter Pengujian} & \textbf{Spesifikasi / Target} & \textbf{Hasil Terukur} & \textbf{Status} \\ \hline
+\textbf{UJI-01} & Akurasi Suhu NTC & $\text{MAE} < 1{,}00\,^\circ\mathrm{C}$ ($26{,}80 - 51{,}20\,^\circ\mathrm{C}$) & $\text{MAE} = 0{,}388\,^\circ\mathrm{C}$ ($R^2 = 0{,}9977$) & Terpenuhi \\ \hline
+\textbf{UJI-02} & Akurasi Beban Tekanan FSR & $\text{MRE} < 15{,}0\%$ ($0{,}00 - 10{,}55\,\mathrm{kg}$) & $\text{MRE} = 2{,}90\%$ (Akurasi $97{,}10\%$) & Terpenuhi \\ \hline
+\textbf{UJI-03} & Konsistensi Berulang FSR & $\text{CV} < 10{,}0\%$ ($N=5$ siklus) & $\text{CV} = 6{,}07\%$ ($s = 0{,}129\,\mathrm{kg}$) & Terpenuhi \\ \hline
+\textbf{UJI-04} & Akurasi Penghitungan Langkah & Galat langkah $< 10{,}0\%$ vs manual & Galat $0{,}00\%$ (Agregat $99{,}00\%$) & Terpenuhi \\ \hline
+\textbf{UJI-05} & Klasifikasi Fase Gait & Kesesuaian rentang klinis $> 80{,}0\%$ & Akurasi $96{,}30\%$ vs Perry-Burnfield & Terpenuhi \\ \hline
+\textbf{UJI-06} & Keandalan Paket BLE & \textit{Packet Loss} $< 10{,}0\%$ & \textit{Packet Loss} $0{,}00\%$ (223/223 pkt) & Terpenuhi \\ \hline
+\textbf{UJI-07} & Latensi Komunikasi BLE & Latensi pipa aplikasi $< 5{,}0\,\mathrm{ms}$ & Rata-rata pipa $1{,}27\,\mathrm{ms}$ (P95 $1{,}61\,\mathrm{ms}$) & Terpenuhi \\ \hline
+\textbf{UJI-08} & Laju Cuplik Dinamis IMU & Cuplik $50 \pm 5\,\mathrm{Hz}$ \& \textit{throttling} & $47{,}43\,\mathrm{Hz}$ \& $22{,}09\,\mathrm{Hz}$ (\textit{throttled}) & Terpenuhi \\ \hline
+\textbf{UJI-09} & Tingkat Pemrosesan Aplikasi & Sukses proses data $\ge 95{,}0\%$ & Sukses $99{,}63\%$ (267/268 pkt) & Terpenuhi \\ \hline
+\textbf{UJI-10} & Stabilitas Operasi \& Uptime & 0 \textit{crash}, uptime monotonik & 31.202 pkt kontinu, 0 \textit{crash}, 0 \textit{leak} & Terpenuhi \\ \hline
+\textbf{UJI-11} & Karakterisasi Daya Tahan & Operasi kontinu $\ge 2{,}0\,\mathrm{jam}$ & $2{,}97\,\mathrm{jam}$ (300 mAh)& Terpenuhi \\ \hline
+\textbf{UJI-12} & Logika Deteksi Risiko DFU & Kesesuaian \textit{rule engine} $100\%$ & $100\%$ deterministik pada 4 skenario & Terpenuhi \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+Secara garis besar, poin-poin utama hasil pengujian dan kesimpulan produk adalah sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Presisi Akuisisi Sensor Fisiologis dan Biomekanik:} Sistem mampu mengukur suhu plantar dengan $\mathrm{MAE} = 0{,}388\,^\circ\mathrm{C}$ ($R^2 = 0{,}9977$) serta beban tekanan plantar dengan $\mathrm{MRE} = 2{,}90\%$ pada rentang $0{,}00 - 10{,}55\,\mathrm{kg}$ dan keterulangan $\mathrm{CV} = 6{,}07\% < 10{,}0\%$.
+    \item \textbf{Akurasi Kinematik Langkah dan Fase Gait:} Algoritma fusi sensor \texttt{WalkingFSM} mencapai galat langkah $0{,}00\%$ (akurasi rata-rata $99{,}00\%$ pada 100 langkah) dan kesesuaian fase gait $96{,}30\%$ terhadap norma Perry \& Burnfield dengan laju cuplik IMU adaptif ($47{,}43\,\mathrm{Hz}$ aktif / $22{,}09\,\mathrm{Hz}$ \textit{throttled}).
+    \item \textbf{Keandalan Komunikasi Nirkabel dan Stabilitas Sistem:} Transmisi BLE mencapai $0{,}00\%$ \textit{packet loss} dengan latensi pipa aplikasi $1{,}27\,\mathrm{ms}$, sukses pemrosesan $99{,}63\%$, serta 0 \textit{crash} dan 0 kebocoran memori selama pengiriman $31.202$ paket kontinu.
+    \item \textbf{Validitas Logika Klinis dan Karakterisasi Daya:} Mesin aturan deteksi risiko DFU terverifikasi $100\%$ deterministik pada 4 skenario multi-hari, sementara uji baterai $300\,\mathrm{mAh}$ menghasilkan operasi kontinu $2{,}97\,\mathrm{jam}$ ($101{,}5\,\mathrm{mA}$).
+\end{enumerate}
+
+\section{Saran}
+\label{sec:saran}
+
+Sebagai penutup dan acuan pengembangan lanjutan untuk meningkatkan kualitas serta kesiapan klinis produk DiabFoot, disarankan beberapa hal sebagai berikut:
+\begin{enumerate}
+    
+\item \textbf{Peningkatan Kapasitas Baterai dan Pemantauan Daya Perangkat Keras:}
+Peningkatan kapasitas baterai dari $300\,\mathrm{mAh}$ ke kapasitas yang lebih tinggi dapat dipertimbangkan untuk mendukung durasi operasional yang lebih panjang.
+
+    \item \textbf{Penerapan Manajemen Daya Adaptif pada \textit{Firmware}:} Mengimplementasikan skema \textit{adaptive BLE duty cycling} dan \textit{deep sleep} otomatis berbasis status pemakaian (\textit{wear-gating} FSR), sehingga sistem menghemat energi saat pengguna duduk atau saat insole dilepas untuk memperpanjang masa pakai .
+    \item \textbf{Penguatan Ketahanan Mekanik Interkoneksi Sensor:} Menggunakan sirkuit cetak fleksibel (\textit{Flexible Printed Circuit} / FPC) berbahan poliamida lengkap dengan penguat regangan (\textit{strain relief}) dan enkapsulasi silikon medis pada jalur matriks FSR guna mencegah kelelahan mekanik akibat tekukan berulang.
+    \item \textbf{Pelaksanaan Uji Klinis Observasional Berizin Etik (IRB):} Mengajukan persetujuan komite etik penelitian kesehatan (IRB) guna melaksanakan uji klinis observasional pada subjek pasien diabetes melitus di fasilitas layanan kesehatan untuk memvalidasi sensitivitas dan spesifisitas ambang risiko DFU terhadap kondisi patologis riil.
+\end{enumerate}

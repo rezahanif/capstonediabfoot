@@ -1,0 +1,342 @@
+\section{Fisika Mekanika Klasik}
+\label{sec:mekanika_teknik}
+
+Fisika mekanika klasik merupakan cabang ilmu fisika yang mempelajari perilaku benda maupun sistem fisik ketika dikenai gaya. Fisika mekanika klasik menjadi landasan fundamental dalam memahami bagaimana gaya yang ditimbulkan oleh berat tubuh manusia terdistribusi ke seluruh permukaan telapak kaki. 
+
+\subsection{Gaya dan Tekanan Plantar}
+\label{subsec:gaya_tekanan_plantar}
+
+Gaya merupakan besaran vektor yang menggambarkan interaksi antara dua benda atau lebih, yang dapat menyebabkan perubahan kecepatan, bentuk, atau posisi suatu benda. Dalam dinamika berjalan manusia, gaya yang paling relevan adalah gaya reaksi tanah (\textit{ground reaction force}), yaitu gaya yang diberikan lantai terhadap telapak kaki sebagai respons terhadap berat tubuh yang bertumpu di atasnya. Hubungan gaya reaksi tanah (\textit{ground reaction force}) dinyatakan oleh Hukum Ketiga Newton:
+
+\begin{equation}
+    \label{eqn:newton_third_law}
+    \sum F_{\text{aksi}} = -\sum F_{\text{reaksi}}
+\end{equation}
+
+\noindent Dalam kondisi berdiri diam, gaya reaksi tanah secara keseluruhan setara dengan berat badan pengguna.
+
+Tekanan plantar didefinisikan sebagai distribusi gaya yang bekerja per satuan luas permukaan telapak kaki. Secara matematis, tekanan dinyatakan sebagai:
+
+\begin{equation}
+    \label{eqn:plantar_pressure}
+    P = \frac{F}{A}
+\end{equation}
+
+\noindent dengan $P$ adalah tekanan (Pascal atau N/m\textsuperscript{2}), $F$ adalah gaya tegak lurus yang bekerja pada permukaan (Newton), dan $A$ adalah luas area kontak (m\textsuperscript{2}). Dalam praktik klinis, tekanan plantar menggunakan satuan kiloPascal (kPa), di mana 1~kPa = 1000~Pa. 
+
+\subsection{Kinematika dan Dinamika Rotasi}
+\label{subsec:kinematika_rotasi}
+
+Kinematika adalah cabang mekanika yang mempelajari gerak benda tanpa mempertimbangkan penyebab gerak tersebut. Dalam analisis gerakan kaki, besaran kinematika yang paling relevan adalah percepatan linear dan kecepatan sudut. Percepatan linear $a$ didefinisikan sebagai turunan pertama kecepatan $v$ terhadap waktu:
+
+\begin{equation}
+    \label{eqn:linear_acceleration}
+    a = \frac{dv}{dt}
+\end{equation}
+
+\noindent Karena kecepatan merupakan turunan posisi $s$ terhadap waktu, maka percepatan juga dapat dinyatakan sebagai turunan kedua dari posisi:
+
+\begin{equation}
+    \label{eqn:acceleration_position}
+    a = \frac{d^2s}{dt^2}
+\end{equation}
+
+\noindent Sementara itu, kecepatan sudut $\omega$ menggambarkan laju perubahan sudut $\theta$ suatu benda terhadap waktu dalam gerak rotasi:
+
+\begin{equation}
+    \label{eqn:angular_velocity}
+    \omega = \frac{d\theta}{dt}
+\end{equation}
+
+\noindent Dalam ruang tiga dimensi, kecepatan sudut dinyatakan sebagai vektor dengan tiga komponen yang masing-masing merepresentasikan rotasi terhadap sumbu $x$, $y$, dan $z$:
+
+\begin{equation}
+    \label{eqn:angular_velocity_vector}
+    \vec{\omega} = \begin{bmatrix} \omega_x \\ \omega_y \\ \omega_z \end{bmatrix}
+\end{equation}
+
+\noindent Besarnya kecepatan sudut total dihitung sebagai norma vektor:
+
+\begin{equation}
+    \label{eqn:angular_velocity_magnitude}
+    |\vec{\omega}| = \sqrt{\omega_x^2 + \omega_y^2 + \omega_z^2}
+\end{equation}
+
+
+% =============================================
+\section{Fisika Kalor}
+\label{sec:fisika_kalor}
+
+Fisika kalor adalah cabang ilmu fisika yang mempelajari hubungan antara energi panas, kerja, dan sifat-sifat termal suatu sistem. Prinsip fisika kalor menjelaskan bagaimana energi dalam bentuk panas berpindah dari satu benda ke benda lain, bagaimana suhu suatu materi berubah sebagai respons terhadap pertukaran energi tersebut, dan bagaimana sifat-sifat termal material menentukan karakteristik perpindahan panasnya. Terdapat tiga mekanisme perpindahan kalor yang dikenal, yaitu konduksi, konveksi, dan radiasi, yang masing-masing berlaku pada kondisi dan medium yang berbeda.
+
+Konduksi merupakan mekanisme perpindahan kalor yang terjadi melalui kontak langsung antarpartikel dalam suatu material tanpa disertai perpindahan massa zat secara keseluruhan. Proses ini umumnya terjadi pada benda padat, di mana energi panas berpindah dari daerah bersuhu lebih tinggi menuju daerah bersuhu lebih rendah akibat tumbukan partikel atau perpindahan elektron bebas. Konveksi adalah perpindahan kalor yang berlangsung bersamaan dengan pergerakan fluida, baik dalam bentuk cair maupun gas, sehingga distribusi panas dipengaruhi oleh pola aliran medium tersebut. Mekanisme ini dapat terjadi secara alami akibat perbedaan massa jenis maupun secara paksa dengan bantuan alat tertentu. Sementara itu, radiasi merupakan perpindahan kalor dalam bentuk gelombang elektromagnetik yang tidak memerlukan medium penghantar, sehingga energi panas dapat ditransfer melalui ruang hampa. Ketiga mekanisme perpindahan kalor tersebut memiliki karakteristik yang berbeda dan berperan penting dalam berbagai fenomena termal di lingkungan maupun pada sistem rekayasa.
+
+% =============================================
+\section{Teori Rangkaian Listrik}
+\label{sec:rangkaian_listrik}
+
+Teori rangkaian listrik menjadi jembatan antara fenomena fisika yang diukur oleh sensor dengan representasi digital yang dapat diproses oleh mikrokontroler. Sebagian sensor pada dasarnya menghasilkan sinyal analog berupa tegangan atau arus yang kemudian harus dikonversi ke domain digital. Pemahaman terhadap prinsip pembagi tegangan dan konversi analog-ke-digital menjadi prasyarat fundamental dalam merancang akuisisi data yang akurat.
+
+\subsection{Pembagi Tegangan}
+\label{subsec:voltage_divider}
+
+Pembagi tegangan adalah konfigurasi dua resistor yang dihubungkan secara seri, di mana tegangan keluaran diambil dari titik tengah antara keduanya. Konfigurasi ini digunakan untuk mengubah variasi resistansi sensor menjadi variasi tegangan yang dapat dibaca oleh pin ADC mikrokontroler. Tegangan keluaran dari pembagi tegangan dinyatakan sebagai:
+
+\begin{equation}
+    \label{eqn:voltage_divider}
+    V_{out} = V_{cc} \times \frac{R_{ref}}{R_{ref} + R_{sensor}}
+\end{equation}
+
+\noindent dengan $V_{cc}$ adalah tegangan sumber dari mikrokontroller, $R_{ref}$ adalah resistor referensi bernilai tetap (Ohm), dan $R_{sensor}$ adalah resistansi sensor yang berubah sesuai besaran fisika yang diukur (Ohm). Dengan mengukur $V_{out}$, nilai $R_{sensor}$ dapat dihitung balik:
+
+\begin{equation}
+    \label{eqn:sensor_resistance}
+    R_{sensor} = R_{ref} \times \left(\frac{V_{cc}}{V_{out}} - 1\right)
+\end{equation}
+
+\subsection{Konversi Analog ke Digital (ADC)}
+\label{subsec:adc}
+
+Beberapa mikrokontroler dilengkapi dengan ADC (\textit{Analog-to-Digital Converter}) yang mengkonversi tegangan analog menjadi nilai integer diskrit. Resolusi ADC menentukan tegangan terkecil yang dapat dibedakan oleh sistem:
+
+\begin{equation}
+    \label{eqn:adc_resolution}
+    V_{res} = \frac{V_{ref}}{2^n - 1}
+\end{equation}
+
+\noindent dengan $V_{ref}$ adalah tegangan referensi ADC dan $n$ adalah jumlah bit resolusi. Nilai ADC yang terbaca dapat dikonversi kembali ke tegangan aktual:
+
+\begin{equation}
+    \label{eqn:adc_to_voltage}
+    V_{ADC} = ADC_{value} \times \frac{V_{ref}}{2^n - 1}
+\end{equation}
+
+\noindent Perlu dicatat bahwa $V_{ADC}$ pada Persamaan~(\ref{eqn:adc_to_voltage}) merepresentasikan tegangan yang direkonstruksi dari nilai ADC, sedangkan $V_{out}$ pada Persamaan~(\ref{eqn:voltage_divider}) adalah tegangan keluaran rangkaian pembagi secara fisis. Dalam implementasi sistem, $V_{ADC} \approx V_{out}$ dengan akurasi yang bergantung pada resolusi ADC. 
+
+\section{Anatomi Telapak Kaki}
+\label{sec:anatomi_kaki}
+
+Penempatan sensor yang tepat secara anatomis menentukan relevansi klinis data yang diperoleh sensor yang ditempatkan tanpa mempertimbangkan distribusi beban anatomis akan menghasilkan data yang tidak bermakna secara medis. Kaki manusia adalah struktur biomekanis yang kompleks, terdiri dari 26 tulang, 33 sendi, dan lebih dari 100 tendon, otot, serta ligamen yang bekerja secara sinergis untuk menopang berat tubuh, menyerap beban kejut, dan menghasilkan propulsi saat berjalan.
+
+\subsection{Struktur Tulang dan Regio Anatomis}
+\label{subsec:struktur_tulang}
+
+Secara anatomis, tulang-tulang kaki dibagi menjadi tiga regio utama berdasarkan posisi longitudinalnya, yaitu \textit{tarsus} (kaki belakang), \textit{metatarsus} (kaki tengah), dan \textit{phalanges} (jari-jari kaki). \textit{Tarsus} terdiri dari tujuh tulang tarsal, di antaranya kalkaneus (\textit{calcaneus}) yang membentuk tumit dan merupakan tulang terbesar di kaki, serta talus yang menghubungkan kaki dengan tungkai bawah melalui sendi pergelangan kaki (\textit{ankle joint}). \textit{Metatarsus} terdiri dari lima tulang metatarsal yang memanjang dari tengah kaki menuju pangkal jari, dengan kepala metatarsal (\textit{metatarsal heads}) khususnya metatarsal pertama hingga ketiga sebagai titik tumpuan utama saat fase \textit{push-off} dalam siklus berjalan. \textit{Phalanges} terdiri dari 14 tulang yang membentuk jari-jari kaki, dengan \textit{hallux} (ibu jari) tersusun dari dua falang dan keempat jari lainnya masing-masing tersusun dari tiga falang.
+
+\subsection{Titik Tekanan Tinggi (\textit{High-Pressure Zones})}
+\label{subsec:high_pressure_zones}
+
+Distribusi tekanan plantar tidak merata di seluruh permukaan telapak kaki. Penelitian pedobarografi menunjukkan bahwa tekanan plantar terkonsentrasi pada beberapa titik anatomis spesifik yang dikenal sebagai \textit{high-pressure zones}. Regio \textbf{tumit (kalkaneus)} menanggung beban terbesar pada fase awal kontak (\textit{heel strike}), dengan tekanan yang dapat mencapai 110--120\% dari berat badan. Regio \textbf{kepala metatarsal pertama} menanggung beban puncak tertinggi selama fase \textit{push-off}. Regio \textbf{kepala metatarsal kedua dan ketiga} juga menanggung beban signifikan, terutama pada individu dengan deformitas jari kaki. Regio \textit{\textbf{hallux}} berkontribusi besar pada propulsi akhir sebelum fase ayun, dengan tekanan yang berkorelasi langsung dengan kecepatan berjalan.
+
+Indeks distribusi tekanan plantar dapat dinyatakan sebagai rasio tekanan pada suatu titik terhadap tekanan rata-rata seluruh permukaan kontak, dengan mengacu pada definisi tekanan yang telah ditetapkan pada Persamaan~(\ref{eqn:plantar_pressure}):
+
+\begin{equation}
+    \label{eqn:pressure_index}
+    I_{distribusi} = \frac{P_{titik}}{P_{rata\text{-}rata}} = \frac{P_{titik} \cdot A_{total}}{F_{total}}
+\end{equation}
+
+
+
+\subsection{Arcus Pedis dan Distribusi Beban}
+\label{subsec:arcus_pedis}
+
+Telapak kaki manusia memiliki tiga arcus (lengkungan) yang berfungsi sebagai sistem suspensi alami untuk mendistribusikan beban dan menyerap energi kejut. \textbf{Arcus longitudinal medial} adalah lengkungan terbesar antara kalkaneus dan kepala metatarsal pertama, memberikan fleksibilitas dan penyerapan kejut utama. \textbf{Arcus longitudinal lateral} adalah lengkungan yang lebih rendah di sisi lateral kaki sebagai titik kontak tambahan untuk stabilitas. \textbf{Arcus transversal} adalah lengkungan melintang yang terbentuk oleh kepala metatarsal, membantu mendistribusikan tekanan secara lateral.
+% =============================================
+\section{Mikrokontroler}
+\label{sec:mikrokontroler}
+
+Mikrokontroler adalah sebuah sistem komputasi tertanam (\textit{embedded system}) yang mengintegrasikan unit pemroses (\textit{Central Processing Unit}/CPU), memori, dan berbagai antarmuka \textit{input/output} (I/O) dalam satu keping semikonduktor tunggal. Berbeda dengan mikroprosesor yang memerlukan komponen eksternal pendukung, mikrokontroler dirancang untuk menjalankan satu tugas spesifik secara mandiri sehingga menjadi pilihan utama dalam sistem akuisisi data berbasis sensor.
+
+\subsection{Arsitektur Dasar Mikrokontroler}
+\label{subsec:arsitektur_mikrokontroler}
+
+Arsitektur mikrokontroler umumnya mengikuti model \textit{Harvard} atau \textit{Von Neumann}. Pada arsitektur Harvard, memori program dan memori data dipisahkan secara fisik sehingga instruksi dan data dapat diakses secara bersamaan, meningkatkan throughput pemrosesan. Komponen inti mikrokontroler meliputi:
+
+\begin{itemize}
+    \item \textbf{CPU}: Mengeksekusi instruksi dari memori program, melakukan operasi aritmetika dan logika.
+    \item \textbf{Flash Memory}: Menyimpan kode program secara non-volatil sehingga program tetap tersimpan ketika daya diputus.
+    \item \textbf{SRAM (\textit{Static Random Access Memory})}: Menyimpan variabel dan data sementara selama program berjalan.
+    \item \textbf{Pin GPIO (\textit{General Purpose Input/Output})}: Antarmuka digital yang dapat dikonfigurasi sebagai masukan atau keluaran untuk berkomunikasi dengan sensor dan aktuator.
+    \item \textbf{ADC (\textit{Analog-to-Digital Converter})}: Mengonversi sinyal tegangan analog dari sensor menjadi nilai digital diskrit, sebagaimana telah diuraikan pada Persamaan~(\ref{eqn:adc_resolution}) dan (\ref{eqn:adc_to_voltage}).
+    \item \textbf{Antarmuka Komunikasi Serial}: Modul perangkat keras bawaan untuk protokol seperti UART, SPI, dan I\textsuperscript{2}C yang akan dibahas pada Bagian~\ref{sec:protokol_komunikasi}.
+\end{itemize}
+
+\subsection{Siklus Kerja dan Pemrosesan Data Sensor}
+\label{subsec:siklus_kerja}
+
+Dalam sistem akuisisi data, mikrokontroler menjalankan siklus pembacaan sensor secara periodik yang dikendalikan oleh \textit{timer} internal. Frekuensi pencuplikan (\textit{sampling rate}) $f_s$ harus memenuhi teorema Nyquist, yaitu minimal dua kali frekuensi sinyal tertinggi yang diukur:
+
+\begin{equation}
+    \label{eqn:nyquist}
+    f_s \geq 2 f_{max}
+\end{equation}
+
+\noindent dengan $f_{max}$ adalah frekuensi komponen tertinggi dari sinyal sensor (Hz). Pelanggaran terhadap kondisi ini menyebabkan \textit{aliasing}, yaitu distorsi sinyal yang membuat rekonstruksi data menjadi tidak akurat. Nilai ADC yang diperoleh pada setiap siklus pencuplikan kemudian diproses sesuai Persamaan~(\ref{eqn:adc_to_voltage}) dan (\ref{eqn:sensor_resistance}) untuk mendapatkan besaran fisika yang sesungguhnya.
+
+\section{Finite State Machine (FSM)}
+\label{sec:FSM}
+
+Finite State Machine (FSM) atau Mesin Keadaan Hingga merupakan model komputasi matematis yang digunakan untuk merepresentasikan perilaku suatu sistem melalui sejumlah keadaan (\textit{state}) terbatas dan perpindahan antar keadaan tersebut. FSM banyak digunakan dalam bidang elektronika digital, sistem kendali, ilmu komputer, robotika, serta sistem tertanam (\textit{embedded system}) karena mampu memodelkan proses yang berjalan secara berurutan dan terstruktur.
+
+Secara umum, FSM bekerja berdasarkan konsep bahwa suatu sistem hanya dapat berada pada satu keadaan tertentu pada suatu waktu. Perubahan keadaan terjadi akibat adanya masukan (\textit{input}) atau kondisi tertentu yang memicu perpindahan (\textit{transition}) menuju keadaan lain. Setiap keadaan dapat memiliki aksi atau keluaran (\textit{output}) yang berbeda sesuai dengan logika sistem yang dirancang.
+
+Secara matematis, FSM dapat direpresentasikan sebagai himpunan:
+\[
+M = (S, I, O, f, g, s_0)
+\]
+dengan:
+\begin{itemize}
+    \item $S$ : himpunan hingga dari \textit{state},
+    \item $I$ : himpunan masukan (\textit{input}),
+    \item $O$ : himpunan keluaran (\textit{output}),
+    \item $f$ : fungsi transisi keadaan,
+    \item $g$ : fungsi keluaran,
+    \item $s_0$ : keadaan awal (\textit{initial state}).
+\end{itemize}
+
+Fungsi transisi keadaan umumnya dinyatakan sebagai:
+\[
+f : S \times I \rightarrow S
+\]
+yang berarti setiap kombinasi keadaan saat ini dan masukan tertentu akan menghasilkan keadaan berikutnya. Sedangkan fungsi keluaran dapat dinyatakan sebagai:
+\[
+g : S \rightarrow O
+\]
+pada model \textit{Moore}, atau:
+\[
+g : S \times I \rightarrow O
+\]
+pada model \textit{Mealy}.
+
+FSM dibedakan menjadi dua jenis utama, yaitu \textit{Moore Machine} dan \textit{Mealy Machine}. Pada \textit{Moore Machine}, keluaran sistem hanya dipengaruhi oleh keadaan saat ini, sehingga perubahan output terjadi ketika state berubah. Sebaliknya, pada \textit{Mealy Machine}, keluaran dipengaruhi oleh keadaan dan masukan secara bersamaan, sehingga respons sistem dapat berubah lebih cepat terhadap perubahan input.
+
+
+% =============================================
+\section{Siklus Gait dan Gaya Reaksi Tanah}
+\label{sec:gait_grf}
+
+Analisis gait merupakan studi sistematis tentang pola gerak manusia saat berjalan, yang mencakup parameter kinematika, kinetika, dan aktivitas otot.
+
+% =============================================
+\subsection{Siklus Gait}
+\label{subsec:siklus_gait}
+
+Siklus gait (\textit{gait cycle}) didefinisikan sebagai interval waktu antara dua kejadian berurutan yang identik pada satu kaki, umumnya diukur dari \textit{heel strike} (kontak tumit pertama) hingga \textit{heel strike} berikutnya pada kaki yang sama. Satu siklus gait penuh terbagi menjadi dua fase utama, yaitu fase tumpu (\textit{stance phase}) dan fase ayun (\textit{swing phase}).
+
+\textbf{Fase tumpu (\textit{stance phase})} berlangsung selama sekitar 60\% dari satu siklus gait dan merupakan interval ketika telapak kaki berkontak dengan lantai. Fase ini dibagi lebih lanjut menjadi lima sub-fase:
+
+\begin{enumerate}
+    \item \textbf{\textit{Initial Contact} (Kontak Awal)}: Tumit menyentuh permukaan lantai, menandai awal siklus gait. Pada sub-fase ini terjadi benturan impulsif yang menghasilkan puncak pasif (\textit{passive peak}) pada kurva vGRF.
+    \item \textbf{\textit{Loading Response} (Respons Pembebanan)}: Berat tubuh ditransfer secara penuh ke kaki tumpuan. Tekanan pada regio kalkaneus mencapai nilai tertinggi, dapat melebihi 110--120\% berat badan.
+    \item \textbf{\textit{Mid-Stance} (Tumpuan Tengah)}: Tubuh bergerak maju di atas kaki tumpuan. Lengkungan kaki menyerap energi kejut melalui deformasi elastis, dan tekanan bergeser dari tumit menuju kepala metatarsal.
+    \item \textbf{\textit{Terminal Stance} (Tumpuan Akhir)}: Tumit terangkat dan berat tubuh beralih ke bagian anterior kaki. Kepala metatarsal pertama dan \textit{hallux} menanggung beban propulsi yang signifikan.
+    \item \textbf{\textit{Pre-Swing} / \textit{Push-Off}}: Jari-jari kaki mendorong dari permukaan lantai untuk memulai fase ayun. Sub-fase ini menghasilkan puncak aktif (\textit{active peak}) pada kurva vGRF yang berkorelasi dengan kekuatan propulsi.
+\end{enumerate}
+
+\textbf{Fase ayun (\textit{swing phase})} berlangsung selama sekitar 40\% siklus gait, dimulai sejak jari kaki meninggalkan lantai (\textit{toe-off}) hingga tumit kembali menyentuh lantai. Selama fase ini, tidak terjadi kontak kaki dengan lantai sehingga gaya reaksi tanah bernilai nol.
+
+\subsection{Gaya Reaksi Tanah Vertikal (\textit{vGRF})}
+\label{subsec:vgrf}
+
+Gaya reaksi tanah vertikal (vGRF) merupakan komponen terbesar dari gaya reaksi tanah selama berjalan normal, menghasilkan gaya yang melebihi satu kali berat badan per langkah. Berdasarkan Hukum Ketiga Newton yang telah dinyatakan pada Persamaan~(\ref{eqn:newton_third_law}), vGRF merupakan respons lantai terhadap gaya yang diberikan kaki ke bawah selama fase tumpu.
+
+Kurva vGRF yang normal selama satu siklus gait memiliki profil karakteristik berbentuk dua puncak yang dipisahkan oleh satu lembah, sebagaimana diilustrasikan dalam Gambar berikut. Secara matematis, hubungan antara vGRF dan percepatan pusat massa tubuh dapat dinyatakan berdasarkan Hukum Kedua Newton:
+
+\begin{equation}
+    \label{eqn:vgrf_newton}
+    F_{vGRF}(t) = m \cdot a_{CoM}(t) + m \cdot g
+\end{equation}
+
+\noindent dengan $m$ adalah massa tubuh (kg), $a_{CoM}(t)$ adalah percepatan vertikal pusat massa tubuh (m/s\textsuperscript{2}), dan $g$ adalah percepatan gravitasi (m/s\textsuperscript{2}). Persamaan ini menjadi dasar teoritis estimasi vGRF dari data IMU, karena percepatan vertikal pusat massa dapat diperkirakan dari sinyal akselerometer yang dipasang pada segmen tubuh tertentu.
+
+Dua puncak karakteristik pada kurva vGRF adalah:
+
+\begin{itemize}
+    \item \textbf{Puncak Pasif (\textit{Passive Peak} / \textit{Weight Acceptance Peak})}: Terjadi pada awal fase tumpu saat tumit menyentuh lantai. Puncak ini dihasilkan oleh tumbukan impulsif kaki dengan permukaan lantai dan besarnya berkisar antara 100--130\% berat badan. Penurunan atau penghilangan puncak ini mengindikasikan strategi \textit{heel strike} yang berubah, yang lazim dijumpai pada neuropati diabetik.
+    \item \textbf{Puncak Aktif (\textit{Active Peak} / \textit{Push-Off Peak})}: Terjadi pada akhir fase tumpu saat fase \textit{push-off}. Puncak ini dihasilkan oleh gaya aktif otot betis dan berkisar antara 100--120\% berat badan. Penurunan puncak aktif berkorelasi dengan penurunan kekuatan propulsi, yang merupakan biomarker penting dalam deteksi gait abnormal pada pasien diabetes.
+\end{itemize}
+
+\noindent Di antara dua puncak tersebut terdapat lembah yang disebut \textit{mid-stance valley}, yang merepresentasikan fase ketika tubuh bertumpu di atas kaki dengan beban minimal.
+
+\section{Sensor}
+\label{sec:sensor}
+
+Sensor adalah transduser yang mengonversi besaran fisika dari lingkungan, seperti gaya, tekanan, suhu, atau percepatan, menjadi sinyal listrik yang dapat diproses oleh sistem elektronik. Pemilihan sensor yang tepat bergantung pada besaran yang diukur, rentang pengukuran, resolusi yang dibutuhkan, serta kesesuaian antarmuka dengan mikrokontroler yang digunakan.
+
+
+
+\subsection{Karakteristik Umum Sensor}
+\label{subsec:karakteristik_sensor}
+
+Terlepas dari jenis besaran yang diukur, setiap sensor memiliki karakteristik metrologi yang perlu dipahami untuk memastikan keakuratan sistem, di antaranya:
+
+\begin{itemize}
+    \item \textbf{Sensitivitas}: Rasio perubahan keluaran sensor terhadap perubahan besaran masukan.
+    \item \textbf{Rentang (\textit{Range})}: Batas minimum dan maksimum besaran yang dapat diukur secara akurat.
+    \item \textbf{Linearitas}: Tingkat kedekatan hubungan antara keluaran sensor dengan besaran yang diukur terhadap kurva linear ideal.
+    \item \textbf{Resolusi}: Perubahan terkecil besaran masukan yang masih dapat terdeteksi oleh sensor, yang dalam sistem digital dibatasi oleh resolusi ADC sebagaimana ditetapkan pada Persamaan~(\ref{eqn:adc_resolution}).
+    \item \textbf{Histeresis}: Perbedaan keluaran sensor ketika besaran masukan meningkat dibandingkan saat menurun pada nilai yang sama.
+\end{itemize}
+
+
+% =============================================
+\section{Jaringan Komunikasi Nirkabel}
+\label{sec:jaringan_komunikasi}
+
+Jaringan komunikasi nirkabel memungkinkan pertukaran data antara perangkat keras tertanam dengan sistem pemrosesan data yang lebih tinggi, seperti \textit{smartphone} atau server, tanpa memerlukan koneksi fisik berupa kabel. Pemilihan teknologi nirkabel didasarkan pada faktor jangkauan, konsumsi daya, laju transfer data, dan ketersediaan infrastruktur.
+
+
+
+
+% =============================================
+\section{Protokol Komunikasi Data}
+\label{sec:protokol_komunikasi}
+
+Protokol komunikasi data adalah seperangkat aturan dan konvensi yang mendefinisikan format, urutan, dan penanganan kesalahan dalam pertukaran data antara dua atau lebih perangkat. Pada sistem berbasis mikrokontroler, terdapat dua lapisan protokol yang relevan, yaitu protokol komunikasi antarmuka perangkat keras dan protokol komunikasi jaringan tingkat tinggi.
+
+\subsection{Protokol Antarmuka Perangkat Keras}
+\label{subsec:protokol_hardware}
+
+Komunikasi antara mikrokontroler dengan sensor atau modul periferal umumnya menggunakan salah satu dari tiga protokol serial berikut.
+
+\textbf{UART (\textit{Universal Asynchronous Receiver-Transmitter})} adalah protokol komunikasi serial asinkron yang menggunakan dua jalur, yaitu TX (\textit{transmit}) dan RX (\textit{receive}). Tidak diperlukan sinyal \textit{clock} bersama karena kedua perangkat menggunakan kecepatan \textit{baud rate} yang disepakati sebelumnya. Laju transfer data pada UART ditentukan oleh \textit{baud rate} $B$ yang menyatakan jumlah simbol per detik.
+
+\textbf{SPI (\textit{Serial Peripheral Interface})} adalah protokol sinkron \textit{full-duplex} yang menggunakan empat jalur: SCLK (\textit{clock}), MOSI (\textit{Master Out Slave In}), MISO (\textit{Master In Slave Out}), dan CS (\textit{Chip Select}). Protokol ini menawarkan kecepatan transfer yang lebih tinggi dan cocok untuk sensor dengan kebutuhan data tinggi seperti IMU.
+
+\textbf{I\textsuperscript{2}C (\textit{Inter-Integrated Circuit})} adalah protokol sinkron \textit{half-duplex} yang hanya memerlukan dua jalur, yaitu SDA (\textit{Serial Data}) dan SCL (\textit{Serial Clock}). Protokol ini mendukung topologi \textit{multi-master multi-slave} dengan penomoran alamat 7-bit atau 10-bit, sehingga beberapa sensor dapat berbagi bus yang sama, menghemat pin mikrokontroler.
+
+\subsection{Format Data}
+\label{subsec:format_data}
+
+Dalam arsitektur sistem digital dan perangkat keras tertanam (\textit{embedded system}), data mentah yang dihasilkan oleh sensor fisis tidak dapat langsung digunakan oleh aplikasi pengguna tanpa adanya standardisasi struktur. Format data secara umum didefinisikan sebagai aturan atau konvensi baku yang mengatur bagaimana informasi digital disusun, dikemas, dan diinterpretasikan oleh berbagai subsistem yang saling berinteraksi. Pada pengembangan perangkat \textit{wearable} pemantauan kesehatan, format data bertindak sebagai jembatan sintaksis yang memastikan subsistem akuisisi data (\textit{microcontroller}) dan subsistem pemroses (\textit{mobile application}) memiliki kesepahaman yang sama terhadap struktur bit yang dikirimkan.
+
+Secara umum, implementasi format data dalam sistem instrumentasi elektronik memiliki tiga fungsi krusial:
+\begin{enumerate}
+    \item \textbf{Interoperabilitas:} Menjamin bahwa dua atau lebih sistem yang memiliki arsitektur perangkat keras dan bahasa pemrograman berbeda (misalnya, firmware ESP32-C3 berbasis C/C++ dan dashboard Android berbasis Kotlin) dapat saling bertukar informasi secara presisi tanpa kehilangan makna semantik dari data tersebut.
+    \item \textbf{Efisiensi Transmisi:} Mengoptimalkan ukuran \textit{payload} (beban data) yang dikirimkan melalui media komunikasi (seperti \textit{Bluetooth Low Energy}). Format data yang dirancang dengan baik harus mampu meminimalkan karakter non-informasi (\textit{overhead}) agar menghemat bandwidth, menurunkan latensi pengiriman, serta mereduksi konsumsi daya pemancar radio pada perangkat.
+    \item \textbf{Integritas dan Dokumentasi Data:} Mempermudah proses pengujian (\textit{debugging}), audit data mentah, serta pemetaan parameter fisis ke dalam basis data atau penyimpanan awan (\textit{cloud storage}) untuk analisis jangka panjang.
+\end{enumerate}
+
+Dalam praktiknya, pemilihan format data pada komunikasi nirkabel jarak dekat umumnya terbagi menjadi dua kategori utama, yaitu format berbasis teks (\textit{text-based/human-readable}) seperti CSV (\textit{Comma-Separated Values}) dan JSON (\textit{JavaScript Object Notation}), serta format berbasis biner (\textit{binary-based}) seperti \textit{Protocol Buffers} atau struktur \textit{Hexadecimal} murni. 
+
+
+% =============================================
+\section{Aplikasi Mobile}
+\label{sec:aplikasi_mobile}
+
+Aplikasi \textit{mobile} berfungsi sebagai antarmuka utama antara sistem pengukuran berbasis sensor dengan pengguna akhir. Aplikasi ini bertanggung jawab untuk menerima data dari mikrokontroler melalui koneksi nirkabel, memvisualisasikan data secara \textit{real-time}, menyimpan rekam jejak pengukuran, dan menyajikan hasil analisis dalam bentuk yang mudah diinterpretasi.
+
+\subsection{Arsitektur Aplikasi Mobile}
+\label{subsec:arsitektur_aplikasi}
+
+Secara umum, arsitektur aplikasi \textit{mobile} untuk sistem akuisisi data mengikuti pola \textit{Model-View-ViewModel} (MVVM) atau \textit{Model-View-Presenter} (MVP). Pada pola MVVM, lapisan \textit{Model} bertanggung jawab atas akuisisi dan penyimpanan data, lapisan \textit{ViewModel} mengelola logika bisnis dan transformasi data, sedangkan lapisan \textit{View} menangani presentasi dan interaksi antarmuka pengguna (\textit{User Interface}/UI). Pemisahan tanggung jawab ini meningkatkan kemampuan pengujian (\textit{testability}) dan pemeliharaan kode.
+
+\subsection{Antarmuka Pengguna dan Visualisasi Data}
+\label{subsec:visualisasi_data}
+
+Komponen utama antarmuka pengguna pada aplikasi pengukuran meliputi tampilan data \textit{real-time}, peta distribusi tekanan (\textit{pressure map}), dan grafik riwayat pengukuran. Peta distribusi tekanan plantar diimplementasikan dengan memetakan nilai tekanan $P$ dari setiap sensor ke representasi warna pada gambar anatomi telapak kaki, menggunakan skema warna \textit{heatmap} di mana warna dingin (biru) merepresentasikan tekanan rendah dan warna hangat (merah) merepresentasikan tekanan tinggi.
+
+\subsection{Penyimpanan Data Lokal dan Sinkronisasi}
+\label{subsec:penyimpanan_data}
+
+Data pengukuran yang diterima aplikasi disimpan secara lokal menggunakan basis data relasional ringan seperti SQLite, yang memungkinkan kueri data historis secara efisien. Setiap rekam data menyimpan setidaknya pengenal sesi, \textit{timestamp}, nilai dari setiap kanal sensor, dan metadata pengguna. Sinkronisasi ke \textit{cloud} dapat dilakukan secara asinkron menggunakan koneksi internet melalui API (\textit{Application Programming Interface}) berbasis HTTP/HTTPS, sehingga tidak mengganggu fungsionalitas utama aplikasi ketika koneksi tidak tersedia.

@@ -22,8 +22,6 @@ open class SessionManager(
 
     open fun getPseudoId(): String? = prefs?.getString(KEY_PSEUDO_ID, null)
 
-    open fun getRole(): String? = prefs?.getString(KEY_ROLE, null)
-
     open fun isAuthenticated(): Boolean = !getToken().isNullOrBlank()
 
     open fun saveSession(token: String, role: String, pseudoId: String) {

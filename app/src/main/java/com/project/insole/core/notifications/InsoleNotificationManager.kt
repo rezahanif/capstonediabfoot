@@ -237,20 +237,6 @@ class InsoleNotificationManager(private val context: Context) {
         )
     }
 
-    /**
-     * Cancels a notification by ID.
-     */
-    fun cancelNotification(notificationId: Int) {
-        notificationManager.cancel(notificationId)
-    }
-
-    /**
-     * Cancels all notifications from the app.
-     */
-    fun cancelAllNotifications() {
-        notificationManager.cancelAll()
-    }
-
     companion object {
         private const val CHANNEL_CRITICAL_ALERTS = "critical_alerts"
         private const val CHANNEL_GENERAL = "general_notifications"

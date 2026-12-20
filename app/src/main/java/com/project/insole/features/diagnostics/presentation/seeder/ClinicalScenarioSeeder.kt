@@ -29,16 +29,8 @@ class ClinicalScenarioSeeder @Inject constructor(
 
     fun getYesterdayDate(): String = LocalDate.now().minusDays(1).toString()
 
-    fun getTodayDate(): String = LocalDate.now().toString()
-
     fun getYesterdayRecordFlow(): Flow<DailyFootMetricEntity?> {
         return dailyFootMetricDao.getMetricsFlowForDate(getYesterdayDate())
-    }
-
-    suspend fun getYesterdayRecord(): DailyFootMetricEntity? {
-        return withContext(Dispatchers.IO) {
-            dailyFootMetricDao.getMetricsForDate(getYesterdayDate())
-        }
     }
 
     /**

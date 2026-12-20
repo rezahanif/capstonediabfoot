@@ -167,17 +167,6 @@ class InsoleBleManager(private val context: Context) : BluetoothGattCallback() {
     private val _isBluetoothEnabled = MutableStateFlow(false)
     val isBluetoothEnabledFlow: StateFlow<Boolean> = _isBluetoothEnabled
 
-    /**
-     * Internal helper to initiate bonding.
-     * Currently not called in the connection flow to maintain "Just Works" compatibility.
-     */
-    private fun bondDevice(device: BluetoothDevice) {
-        if (device.bondState == BluetoothDevice.BOND_NONE) {
-            Log.i("InsoleBleManager", "Initiating bond with ${device.address}")
-            device.createBond()
-        }
-    }
-
     init {
         _isBluetoothEnabled.value = isBluetoothEnabled()
         startDebugBridgeServer()
@@ -567,10 +556,5 @@ class InsoleBleManager(private val context: Context) : BluetoothGattCallback() {
         } else {
             Log.i("DIABFOOT_TEST", "GATT_NOTIFY addr=$address side=${if(isLeft) "LEFT" else "RIGHT"} bytes=${value.size} ts_ns=$rxTimestampNs")
         }
-    }
-
-    // Deprecated but maintained for multi-listener transition
-    fun setOnCharacteristicChangedListener(listener: (ByteArray, Boolean, String) -> Unit) {
-        // No longer used, but kept to avoid compile errors until callers migrate
     }
 }

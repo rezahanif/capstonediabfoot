@@ -202,20 +202,4 @@ class BleConnectionManager @Inject constructor(
     /** Get previously saved device address for one foot. */
     fun getSavedDeviceAddress(isLeft: Boolean): String? =
         prefs().getString(if (isLeft) SAVED_LEFT_ADDRESS else SAVED_RIGHT_ADDRESS, null)
-
-    /** Clear both saved devices. */
-    fun clearSavedDevice() {
-        prefs().edit().clear().apply()
-        leftRetryPolicy.reset()
-        rightRetryPolicy.reset()
-        Log.d(TAG, "Cleared saved device connections")
-    }
-
-    /** Disconnect from device. */
-    fun disconnectDevice() {
-        scope.launch {
-            bleManager.disconnect()
-            Log.d(TAG, "Disconnected from device")
-        }
-    }
 }

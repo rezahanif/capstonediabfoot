@@ -27,12 +27,6 @@ class DataExportManager @Inject constructor(
 ) {
     private val dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
-    suspend fun exportTodayJson(): String {
-        val today = LocalDate.now().format(dateFormatter)
-        val envelope = generateCloudPayloadUseCase.generateDailyEnvelope(today)
-        return generateCloudPayloadUseCase.envelopeToJson(envelope)
-    }
-
     suspend fun exportWeeklyJson(): String {
         val envelopes = generateCloudPayloadUseCase.generateWeeklyEnvelopes()
         return generateCloudPayloadUseCase.envelopesToJson(envelopes)

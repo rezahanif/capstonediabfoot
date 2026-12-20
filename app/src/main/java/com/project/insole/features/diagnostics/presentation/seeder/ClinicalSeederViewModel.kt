@@ -147,8 +147,4 @@ class ClinicalSeederViewModel @Inject constructor(
             }
         }
     }
-
-    fun clearStatusMessage() {
-        _uiState.update { it.copy(statusMessage = null) }
-    }
 }

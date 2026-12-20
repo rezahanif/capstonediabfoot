@@ -36,11 +36,3 @@ class LogoutUseCase @Inject constructor(
         return Result.success(Unit)
     }
 }
-
-class CheckSessionUseCase @Inject constructor(
-    private val sessionManager: SessionManager
-) {
-    operator fun invoke(): Boolean {
-        return sessionManager.isAuthenticated()
-    }
-}
